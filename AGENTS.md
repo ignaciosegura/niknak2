@@ -70,6 +70,8 @@ Content is organized by type:
 
 Deployment tooling lives outside the site, in `scripts/`.
 
+`mockups/` (repo root, outside `src/`, never deployed) holds the design mockup PDFs: one for mobile and one for desktop. Use them as the visual reference once they arrive.
+
 Note: git does not track empty folders. Add a `.gitkeep` to any folder that must exist before it has files.
 
 ## Fonts
