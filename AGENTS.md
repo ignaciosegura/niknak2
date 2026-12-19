@@ -29,6 +29,7 @@ This file is the source of truth for project rules and decisions. Update it when
 - Images are served as **WebP, with no JPEG fallback** (supported by all current browsers; only very old ones like Safari before 14 / iOS before 14 lack it). The video `poster` attribute accepts a single URL anyway.
 - Encode with audio stripped (`-an`), H.264 MP4 for compatibility, tuned for small size since mobile downloads the same file. Optional WebM/AV1 can be added later via `<source type>`.
 - File in `src/video/` (e.g. `hero.mp4`); static image in `src/images/`.
+- **Recommended export format** (DaVinci Resolve, Deliver page): MP4 / H.264 (Main or High profile), 1280×720 (16:9), same frame rate as the source, restricted to about 1,800 Kb/s (about 1.5-2 Mbps), key frame every ~2 s (48-60 frames), **Export Audio off** (no audio track), **Network Optimization on** (moov atom first, so playback starts before the download ends). Expect about 3.5-4.5 MB for ~17 s. File name: `nik-nak-hero-720.mp4` (changed media gets a new name). Length is whatever the source is (currently 16.7 s; ~20 s was only an approximation).
 - Revisit two files only if the single file proves too heavy on mobile.
 
 ## Priorities
@@ -70,11 +71,13 @@ Content is organized by type:
 
 Deployment tooling lives outside the site, in `scripts/`.
 
-`mockups/` (repo root, outside `src/`, never deployed) holds the design mockup PDFs: one for mobile and one for desktop. Use them as the visual reference once they arrive.
+`mockups/` (repo root, outside `src/`, never deployed) holds the design mockups as **SVG** (not PDF): one for mobile (`mobile.svg`, delivered) and one for desktop (pending). Use them as the visual reference once they arrive.
 
 Note: git does not track empty folders. Add a `.gitkeep` to any folder that must exist before it has files.
 
 ## Fonts
+
+- **Early local visual test only (not to be released): the original OTF/TTF files are used directly from `src/fonts/` via `@font-face`**, with no WOFF2 conversion or subsetting, and no license check. Before any public release: convert to subset WOFF2, keep only the used weights, move the originals out of `src/`, and confirm the Gotham web license. The rules below apply to the release version.
 
 - **Righteous** (display) and **Gotham Narrow** (text). Font files are supplied by the user.
 - Self-hosted only, no third-party font requests. Serve as **WOFF2**, subset to the characters needed (English/Latin), with `font-display: swap` and `<link rel="preload">` for the critical ones.
@@ -105,6 +108,7 @@ Record the final decisions here once agreed.
 - **Documentation lives in `docs/`** (repo root, outside `src/`, never deployed):
   - One plan document per task or feature (e.g. `docs/plans/hero-video.md`), stating goal, approach, files affected, open questions and approval status (draft / approved).
   - An implementation status document (e.g. `docs/status.md`) tracking what is planned, in progress and done. Update it as work progresses and whenever a plan is approved or completed.
+- **Design information lives in `docs/design-guidelines.md`** (palette, typography, spacing, components). Record every future design decision there.
 - Keep plans and status in sync with `AGENTS.md`: decisions made in a plan are recorded here once agreed.
 
 ## General guidelines
