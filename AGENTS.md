@@ -77,9 +77,12 @@ Note: git does not track empty folders. Add a `.gitkeep` to any folder that must
 - Gotham is a commercial font: confirm the license covers web use before deploying. Righteous is open source (SIL OFL).
 - Only include the weights actually used by the design.
 
+Animation complexity ceiling: the reference animation is `Raging speaker.json` (Lottie 5.12.2, 2400×2400, 60 fps, 1401 frames, 10 shape layers, no assets, no effects, no mattes, no expressions, ~286 KB raw / ~14 KB gzipped). No animation on the site will be more complex than that one.
+
+- **Animations: Cavalry exports as Lottie JSON** in `src/animations/`, played with **lottie-web light build, SVG renderer** (self-hosted file, e.g. `src/js/lottie_light.min.js`; never the canvas renderer, which rasterizes). Player script and JSON are loaded lazily via `IntersectionObserver` when the animation nears the viewport, and playback pauses when off-screen. With `prefers-reduced-motion: reduce` (or no JS) a static frame is shown and the player is not downloaded. Enable gzip/brotli for `.json` and `.js` in `.htaccess`.
+
 Open questions:
 
-- Cavalry animations are exported as **Lottie** (stored in `src/animations/`). Still open: which Lottie player (e.g. lottie-web light build vs. dotLottie/other) and how to keep it vector and small
 - Audio player: native `<audio>` vs custom UI (no library preferred)
 - Cache headers and compression on SiteGround (`.htaccess`), and whether to use its CDN
 - Font conversion/subsetting details (see Fonts)
