@@ -1,0 +1,57 @@
+# Nik Nak Studio - SiteGround (Apache). Compression and cache rules.
+
+# --- MIME types (make sure these are known) ---
+<IfModule mod_mime.c>
+  AddType application/json .json
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType video/mp4 .mp4
+  AddType text/plain .txt
+  AddCharset UTF-8 .html .css .js .json .txt .svg
+</IfModule>
+
+# --- Compression (text only; mp4/webp/audio/woff2 are already compressed) ---
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# --- Cache lifetimes ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+
+  # HTML and llms.txt: short, so edits show up quickly
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+
+  # CSS, JS, Lottie JSON: 1 week
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType application/json "access plus 1 week"
+
+  # Fonts, images, video, audio: 1 year. Rename the file when its content changes.
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType video/webm "access plus 1 year"
+  ExpiresByType audio/mpeg "access plus 1 year"
+  ExpiresByType audio/mp4 "access plus 1 year"
+  ExpiresByType audio/ogg "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Long-cached assets never change under the same name
+  <FilesMatch "\.(woff2|webp|svg|ico|mp4|webm|mp3|m4a|ogg)$">
+    Header append Cache-Control "public, immutable"
+  </FilesMatch>
+  # Caches must keep compressed and plain variants apart
+  <FilesMatch "\.(html|css|js|json|txt|svg)$">
+    Header append Vary "Accept-Encoding"
+  </FilesMatch>
+</IfModule>

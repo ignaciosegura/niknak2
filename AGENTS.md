@@ -53,6 +53,8 @@ Decided:
 - Implemented in `scripts/deploy.js` (run `npm run deploy`; config in `.env`, see `.env.example`). Uses `ssh2-sftp-client`. Safeguards: refuses a shallow/relative `SFTP_REMOTE_DIR`, refuses to run if `src/` has no files, never deletes `.well-known` or `cgi-bin` at the remote root (host/SSL-managed), ignores `.DS_Store` and `.gitkeep`. Optional host key check via `SFTP_HOST_FINGERPRINT`.
 - Change detection is deliberately simple: compare file size and modification time against the remote, with no manifest or hashing. Occasional unnecessary re-uploads (e.g. after a fresh checkout) are acceptable.
 - Never commit SFTP credentials. Read them from environment variables or an ignored local file (e.g. `.env`, listed in `.gitignore`).
+- **Animations: Cavalry exports as Lottie JSON** in `src/animations/`, played with **lottie-web light build, SVG renderer** (self-hosted file, e.g. `src/js/lottie_light.min.js`; never the canvas renderer, which rasterizes). Player script and JSON are loaded lazily via `IntersectionObserver` when the animation nears the viewport, and playback pauses when off-screen. With `prefers-reduced-motion: reduce` (or no JS) a static frame is shown and the player is not downloaded. Enable gzip/brotli for `.json` and `.js` in `.htaccess`.
+- Animation complexity ceiling: the reference animation is `Raging speaker.json` (Lottie 5.12.2, 2400×2400, 60 fps, 1401 frames, 10 shape layers, no assets, no effects, no mattes, no expressions, ~286 KB raw / ~14 KB gzipped). No animation on the site will be more complex than that one.
 
 ## Project structure
 
@@ -77,14 +79,19 @@ Note: git does not track empty folders. Add a `.gitkeep` to any folder that must
 - Gotham is a commercial font: confirm the license covers web use before deploying. Righteous is open source (SIL OFL).
 - Only include the weights actually used by the design.
 
-Animation complexity ceiling: the reference animation is `Raging speaker.json` (Lottie 5.12.2, 2400×2400, 60 fps, 1401 frames, 10 shape layers, no assets, no effects, no mattes, no expressions, ~286 KB raw / ~14 KB gzipped). No animation on the site will be more complex than that one.
+Decided (audio):
 
-- **Animations: Cavalry exports as Lottie JSON** in `src/animations/`, played with **lottie-web light build, SVG renderer** (self-hosted file, e.g. `src/js/lottie_light.min.js`; never the canvas renderer, which rasterizes). Player script and JSON are loaded lazily via `IntersectionObserver` when the animation nears the viewport, and playback pauses when off-screen. With `prefers-reduced-motion: reduce` (or no JS) a static frame is shown and the player is not downloaded. Enable gzip/brotli for `.json` and `.js` in `.htaccess`.
+- **Audio reels use the native `<audio controls>` element**, no custom UI, no library. The reels are showcase files of the studio's work; nothing plays without an explicit user action (no autoplay). Use `preload="none"` (or `metadata` at most), and a small inline script pauses any other reel when one starts playing (only one at a time).
+
+Decided (caching and compression):
+
+- `src/.htaccess` enables brotli/gzip for text types only (HTML, CSS, JS, JSON, SVG, TXT). Video, audio, WebP and WOFF2 are already compressed and are left alone.
+- Cache lifetimes: HTML and `llms.txt` 1 hour; CSS, JS and Lottie JSON 1 week; fonts, images, video and audio 1 year with `immutable`. **A changed media file must get a new filename**, otherwise returning visitors keep the old one.
+- **No CDN for now.** Files rarely change; if a stale file ever needs clearing, purge the cache manually in SiteGround. Revisit if tests from far-away locations are slow.
+- After first deploy, verify with `curl -I -H "Accept-Encoding: br,gzip"` that compression and `Cache-Control` headers are actually sent.
 
 Open questions:
 
-- Audio player: native `<audio>` vs custom UI (no library preferred)
-- Cache headers and compression on SiteGround (`.htaccess`), and whether to use its CDN
 - Font conversion/subsetting details (see Fonts)
 
 Record the final decisions here once agreed.
