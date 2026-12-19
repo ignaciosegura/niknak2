@@ -71,7 +71,7 @@ Content is organized by type:
 
 Deployment tooling lives outside the site, in `scripts/`.
 
-`mockups/` (repo root, outside `src/`, never deployed) holds the design mockups as **SVG** (not PDF): one for mobile (`mobile.svg`, delivered) and one for desktop (pending). Use them as the visual reference once they arrive.
+`mockups/` (repo root, outside `src/`, never deployed) holds the design mockups as **SVG** (not PDF): one for mobile (`mobile.svg`, delivered) and one for desktop (pending). Use them as the visual reference once they arrive. Mockup preparation rules (layer/group naming, live text, structure notes) are in `docs/design-guidelines.md`.
 
 Note: git does not track empty folders. Add a `.gitkeep` to any folder that must exist before it has files.
 

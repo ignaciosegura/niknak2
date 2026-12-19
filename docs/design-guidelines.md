@@ -17,3 +17,52 @@ Extracted from `mockups/mobile.svg`.
 Notes:
 - The hero background is a photo darkened to roughly 70% black.
 - Contrast to verify when building: blue `#0080FF` on white (bubble titles) is about 3.8:1, fine only for large text (the titles are large display type).
+
+## Mockup rules (how to prepare SVG mockups)
+
+Mockups are SVG files exported from Affinity, one per breakpoint (`mobile.svg`, `desktop.svg`, ...). An SVG shows only one drawn size; it cannot say what should stretch, wrap or stack at other widths. These rules give the structure and behavior that the drawing can't. Follow them for every new mockup so layouts can be built as normal flow layout (stacking, grid) instead of guessed positions.
+
+### 1. Name layers and groups: the names are the structure
+Affinity exports each layer/group name as an `id` on the SVG `<g>` element. That is the only structural information that survives the export (custom attributes are not supported), so name everything that matters.
+
+- **One group per structural block**, nested to mirror the page:
+  ```
+  hero
+  services
+    service-qa
+      bubble
+      illustration
+      text
+    service-sound-design
+      bubble-1, bubble-2, illustration-mic, illustration-synth, text
+    service-implementation
+  footer
+  ```
+- Nesting means "belongs together" (e.g. bubble + illustration + text form one service block).
+- **Repeated components use the same child names** (`bubble`, `illustration`, `text`), so it is clear they are the same component.
+- **Same names across breakpoints.** Mobile and desktop mockups use identical group names, so the two can be compared directly.
+- Optional: a **no-fill container rectangle** per block (e.g. `service-qa-box`) to show where the block starts and ends, including its padding and the gap to the next block.
+- Put the **role in the name when it matters**: `row` (side by side) or `stack` (vertical), `fixed` or `fills-width` for sizing.
+- Name items that must **align** (same left edge, same baseline) explicitly, e.g. `align-left-qa`, so near-misses are not mistaken for intent.
+
+### 2. Keep text live
+Do not convert text to outlines/paths. Live text keeps its content, font and weight readable from the file. (In `mobile.svg` the tagline was outlined; the text was then taken from the user.) If text must be outlined, state its content, font and size in the structure notes below.
+
+### 3. Keep the design file clean
+- The design artboard lives in its own file (or at least its own artboard), with **no scratch copies** and no unused artboards.
+- Illustrations/assets that are reused go in a separate library file or page, each in a named group (`illustration-microphone`, ...), vector only. Illustrations used in the design should be vector paths, not embedded rasters.
+- Photos may stay embedded; name them (`hero-photo`) and say which file in `src/images/` is the final one.
+
+### 4. Describe behavior in words (per block, in this document)
+For each block, add a short "structure and behavior" note under a heading here, covering:
+- **Layout** at the mockup's size (e.g. "illustration left, text right").
+- **What stretches/wraps** (e.g. "text column takes the remaining width").
+- **Overlaps and anchors** (e.g. "bubble overlaps the top of the illustration; tail points at it").
+- **Other breakpoints** (e.g. "desktop: the three service blocks sit side by side").
+- **Fixed vs flexible** sizes, and minimum/maximum sizes if they matter.
+
+### 5. Measurements
+The SVG is the source for sizes and spacing. Take them from the file (artboard units); record the ones that become design tokens (font sizes, gaps, radii) in this document. Artboard width = viewport width unless stated otherwise.
+
+### Block notes
+_(none yet; add them here as mockups are restructured)_
