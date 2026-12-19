@@ -1,0 +1,94 @@
+# AGENTS.md
+
+Project: website for **Nik Nak Studio**, a creative sound design studio for videogames.
+
+This file is the source of truth for project rules and decisions. Update it whenever a decision is made or changed.
+
+## Status
+
+- Design mockup: **pending** (to be delivered later). Do not invent visual design before it arrives.
+- Tech stack: **under discussion**. No code is written until it is agreed (see "Tech stack" below).
+
+## Core requirements
+
+1. **Responsive, mobile first.** Base styles target small screens; larger breakpoints enhance them (`min-width` queries). Test on mobile viewports first.
+2. **Hero background video, no audio.** The header (hero) has a background video that is always silent: no audio track in the file (strip it at encode time), and the element is `muted`, `autoplay`, `loop`, `playsinline`. Provide a poster image fallback, respect `prefers-reduced-motion`, and keep file size mobile-friendly (compressed, ideally multiple formats/resolutions).
+3. **Playable audio reels.** The site includes audio reels that visitors can play. Audio must never autoplay. Only one reel plays at a time. Controls must be accessible (keyboard, labels), and files should be web-optimized with lazy loading/preload kept minimal.
+4. **Cavalry animations, fully vector.** The site includes animations created in Cavalry, exported as vector graphics (no raster fallbacks baked into the animation). Export format and playback method (e.g. Lottie/SVG/other) are to be decided, and must preserve vector fidelity at any size.
+
+5. **LLM-friendly info file.** The site ships a file for LLM agents (e.g. `/llms.txt`, Markdown) with a clear, accurate summary of the studio, services, reels and contact info. Keep it in sync with the site content.
+
+### Hero video delivery
+
+- **One video file**, 16:9 master (e.g. 1280×720 or 1920×1080). No separate mobile version.
+- Cropping is done purely in **CSS**: the hero container has responsive rules (a **square 1:1** container on mobile, wider on desktop) and the `<video>` uses `object-fit: cover` with `object-position: center`, so the sides are cropped on small screens. Keep the important action in the center square of the frame.
+- The video is **20 seconds** long (loops). Size matters: target roughly 3-5 MB total (about 1.5-2 Mbps at 720p), and check it on throttled mobile connections.
+- Markup: `<video muted loop playsinline poster="...">` with the poster image so the hero paints immediately.
+- **Accessibility:** users with `prefers-reduced-motion: reduce` get a **static image** instead of the video (image supplied by the user, stored in `src/images/`). The video must not even download for them. A tiny inline script checks `matchMedia('(prefers-reduced-motion: reduce)')` before setting the video `src` and calling `play()`; otherwise only the static image is shown. Without JS, the static image is shown.
+- The same static image can double as the poster.
+- Images are served as **WebP, with no JPEG fallback** (supported by all current browsers; only very old ones like Safari before 14 / iOS before 14 lack it). The video `poster` attribute accepts a single URL anyway.
+- Encode with audio stripped (`-an`), H.264 MP4 for compatibility, tuned for small size since mobile downloads the same file. Optional WebM/AV1 can be added later via `<source type>`.
+- File in `src/video/` (e.g. `hero.mp4`); static image in `src/images/`.
+- Revisit two files only if the single file proves too heavy on mobile.
+
+## Priorities
+
+- **Fastest possible load times** is the top technical priority.
+- **As little framework as possible.** Interactivity is limited to the items above (video, audio reels, Cavalry animations). Anything else needs justification.
+
+## Scope
+
+- One-page site, English only. No i18n. At most a few sub-pages.
+
+## Tech stack
+
+Decided:
+
+- **Plain static HTML + CSS + minimal vanilla JS. No framework, no build step, no runtime dependencies.** Hand-written `index.html` (and the few sub-pages, if any).
+- `llms.txt` is a hand-written Markdown file at the site root.
+
+- **Hosting: SiteGround.** Deployed by plain SFTP.
+- **Node.js is used only for deployment tooling** (a small script that uploads the site over SFTP). It is never part of the site, never shipped, and adds no runtime or build step to the site itself. Keep it in a separate folder (e.g. `scripts/`), with minimal dev dependencies.
+- Deploy behavior: **upload only changed files** and **delete orphan remote files** (files on the server that no longer exist locally). No dry-run mode. Because deletion is automatic, the script must only ever touch the configured remote site directory, never above it, and must never delete anything outside it.
+- Implemented in `scripts/deploy.js` (run `npm run deploy`; config in `.env`, see `.env.example`). Uses `ssh2-sftp-client`. Safeguards: refuses a shallow/relative `SFTP_REMOTE_DIR`, refuses to run if `src/` has no files, never deletes `.well-known` or `cgi-bin` at the remote root (host/SSL-managed), ignores `.DS_Store` and `.gitkeep`. Optional host key check via `SFTP_HOST_FINGERPRINT`.
+- Change detection is deliberately simple: compare file size and modification time against the remote, with no manifest or hashing. Occasional unnecessary re-uploads (e.g. after a fresh checkout) are acceptable.
+- Never commit SFTP credentials. Read them from environment variables or an ignored local file (e.g. `.env`, listed in `.gitignore`).
+
+## Project structure
+
+**`src/` is the site root.** Its contents are exactly what gets deployed to SiteGround (the deploy script uploads `src/` and nothing else). Put `index.html`, `llms.txt`, CSS, JS, `.htaccess` and any sub-pages directly in `src/`. Nothing that must not be public (credentials, notes, tooling) may live inside `src/`.
+
+Content is organized by type:
+
+- `src/animations/` Lottie animations (Cavalry exports)
+- `src/images/` images
+- `src/audio/` audio reels
+- `src/video/` hero video
+- `src/fonts/` WOFF2 fonts
+
+Deployment tooling lives outside the site, in `scripts/`.
+
+Note: git does not track empty folders. Add a `.gitkeep` to any folder that must exist before it has files.
+
+## Fonts
+
+- **Righteous** (display) and **Gotham Narrow** (text). Font files are supplied by the user.
+- Self-hosted only, no third-party font requests. Serve as **WOFF2**, subset to the characters needed (English/Latin), with `font-display: swap` and `<link rel="preload">` for the critical ones.
+- Gotham is a commercial font: confirm the license covers web use before deploying. Righteous is open source (SIL OFL).
+- Only include the weights actually used by the design.
+
+Open questions:
+
+- Cavalry animations are exported as **Lottie** (stored in `src/animations/`). Still open: which Lottie player (e.g. lottie-web light build vs. dotLottie/other) and how to keep it vector and small
+- Audio player: native `<audio>` vs custom UI (no library preferred)
+- Cache headers and compression on SiteGround (`.htaccess`), and whether to use its CDN
+- Font conversion/subsetting details (see Fonts)
+
+Record the final decisions here once agreed.
+
+## General guidelines
+
+- Accessibility: semantic HTML, keyboard navigation, alt text, sufficient contrast, reduced-motion support.
+- Performance: heavy media (video, audio, animations) must not block first render; lazy-load below the fold.
+- Keep dependencies minimal and justified.
+- Confirm with the user before major architectural decisions.
