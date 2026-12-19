@@ -98,6 +98,15 @@ Open questions:
 
 Record the final decisions here once agreed.
 
+## Implementation workflow
+
+- **Plan first, code later.** Every piece of work starts with a written plan. Do not write code until the user explicitly requests it.
+- **Every plan needs explicit user approval before any coding starts.** Approval of one plan does not cover other plans or later changes to the plan; if the plan changes materially, get approval again.
+- **Documentation lives in `docs/`** (repo root, outside `src/`, never deployed):
+  - One plan document per task or feature (e.g. `docs/plans/hero-video.md`), stating goal, approach, files affected, open questions and approval status (draft / approved).
+  - An implementation status document (e.g. `docs/status.md`) tracking what is planned, in progress and done. Update it as work progresses and whenever a plan is approved or completed.
+- Keep plans and status in sync with `AGENTS.md`: decisions made in a plan are recorded here once agreed.
+
 ## General guidelines
 
 - Accessibility: semantic HTML, keyboard navigation, alt text, sufficient contrast, reduced-motion support.
