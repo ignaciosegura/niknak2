@@ -83,4 +83,4 @@ Approved by the user on 2026-12-21. Implemented on 2026-12-21.
 - Footer side padding is 12 px instead of 20 px so the 320 px line does not wrap at 360 px with Encode Sans Condensed Black; the e-mail part never breaks (`nowrap`), the rest wraps on narrower screens.
 - Footer cube image has `alt="@"`, so the accessible text is "banana@niknak.es".
 - Hero video: `src` is set by the inline script only without `prefers-reduced-motion: reduce`; otherwise (and without JS) only the static image loads.
-- Mockup copy typos kept as-is: "otherwordly", "whavever" (to confirm).
+- Mockup copy typos fixed on the site: "otherwordly" → "otherworldly", "whavever" → "whatever".
