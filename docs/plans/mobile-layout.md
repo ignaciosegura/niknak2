@@ -1,68 +1,76 @@
-# Plan: mobile layout (from `mockups/mobile.svg`)
+# Plan: mobile layout (from `mockups/Mobile 360CSSpx.svg`)
 
-**Status: DRAFT, awaiting approval.** No code written.
+**Status: APPROVED (2026-12-21).** No code written yet; implementation starts when the user asks.
+
+Replaces the earlier plan based on `mockups/mobile.svg` (removed).
 
 ## Goal
-Implement the mobile (base, `min-width`-first) layout of the one-page site as hand-written HTML + CSS, matching `mockups/mobile.svg`. Desktop comes later, when its mockup arrives.
+Implement the mobile (base, `min-width`-first) layout of the one-page site as hand-written HTML + CSS, matching `mockups/Mobile 360CSSpx.svg`. This is an **early proof of concept** for a local visual test, not a release. Desktop comes later, when its mockup arrives.
 
-## What the mockup shows
-Artboard 1080 × 2821 px (treat 1080 px = 100% width, i.e. 2x of a ~390-540 px phone). Top to bottom:
+## Mockup basics
+- Artboard **360 × 2232**, portrait. **1 artboard unit = 1 CSS px** (designed for a 360 CSS px wide phone).
+- Objects are named with their function (Affinity IDs, e.g. `text: hero section`, `icon: tv`). Those names are used below and as hints for class names.
+- **Behavior** (from the user):
+  - Text objects are **responsive** (they reflow with the width; sizes are not scaled with `vw`).
+  - **Section backgrounds are 100% wide.**
+  - **Footer** text and image are **horizontally centered, fixed width**.
+  - The hero image is the **fallback** for the video (video provided later).
+- Grid at 360 px: **20 px side gutters**; icon column 40 px (x 20-60); text column from x 80 to x 340 (20 px gap after the icon). Speech-bubble titles start at about x 54, tail pointing down at the icon.
 
-1. **Hero** (~0-720 px tall, roughly 1:1 as per AGENTS.md): dark photo background (mixing desk, darkened ~70%), logo text "NIK NAK studio" (Righteous, white), tagline "Creative sound design for videogames" (outlined to paths in the mockup), then two justified paragraphs in Gotham (replaced Helvetica Light) ~36 px: *"We are Nik Nak Studio and we can build the whole audio system for your game, from idea to code."* and *"Our company will start working in January 2027."* (wording fixed)
-2. **"What we do"**: grey (#DBDCDE) section. Heading on black label, Righteous, white.
-3. **Three service blocks**, each: blue (#0080FF) Righteous speech-bubble title (white bubble with tail pointing at the illustration), a blue/orange line illustration, bold lead line + body text (Gotham Narrow Medium/Black, ~24 px, left aligned) on the right.
-   - Quality Assurance: headphones/robot illustration.
-   - Creative sound design: microphone + synth illustration (title split in two bubbles: "Creative" over the mic, "sound design" over the synth).
-   - Implementation: TV + speaker illustration.
-4. **Footer** (black): "Questions? Contact us at banana [orange cube icon] niknak.es" (Gotham Narrow Black, white).
+## Sections (top to bottom, y in mockup px)
+1. **Hero** (`section hero video/image container`, 0-400, i.e. **360 × 400**, not 1:1): background video / fallback image `src/images/maschine+aloy.webp`, **cropped centered** (`object-fit: cover; object-position: center`). Dark shade over it (embedded JPEG gradient in the mockup; **rebuilt as a CSS gradient**).
+   - `logo and tagline`: "NIK NAK studio" (Righteous, white, ~36 px) and tagline "Creative sound design for video games" (Open Sans Italic, orange, ~28 units in the file, check visually).
+   - `text: hero section`: "**HOWDY!** We are **Nik Nak Studio** and we offer audio related services for your upcoming video game." / "Our company will start working in **January 2027**." Encode Sans Condensed Medium/Bold, 20 px, white.
+2. **Intro** (white, `text: intro header` 400-~575): `icon: talking speaker` left, `icon: speaker` right, blue (#0080FF) Encode Sans Condensed Bold text in between: "We cover the full path from idea to the finished product. Sound design and music, audio middleware, in-game code."
+3. **Services** (grey #D8D8D8, ~575-1460). Hidden `<h2>` "What we do" (visually hidden, for screen readers). Three `<article>`s, each: speech-bubble title (`subtitle: …`, Righteous, blue on white bubble), icon in the left column, bold lead line + body text (Encode Sans Condensed, 12 px, black) in the text column, optional button.
+   - **Quality Check** (`icon: speaker with headphones`, `text: quality`, `button: tell me more` "Tell me more -->").
+   - **Creative sound design** (`icon: synthesizer`, `text: creative sound design`, `button: prove it` "Prove it -->").
+   - **Implementation** (`icon: tv`, `text: implementation`, no button).
+   - Buttons: orange outline, rounded, orange text. **They go nowhere for now** (proof of concept): rendered as non-functional elements (e.g. `<a>` without `href`, or `aria-disabled`), to be wired later.
+4. **How we work** (white, ~1460-1903): `icon: sequencer` + `title: how we work` (white Righteous text on a blue label), then `text: how we work` as an `<ol>` with 6 steps (Encode Sans Condensed, 12 px).
+5. **How to find us** (grey, ~1903-2138): `title: find us` (blue label), `text: contact` "Just throw us a good 'ole e-mail:" + `banana@niknak.es` (plain text), `image: gear and cables` illustration on the right.
+6. **Footer** (`section: footer`, black, 2138-2232): `footer email` "Questions? Contact us at banana [orange cube icon] niknak.es", centered, fixed width, Encode Sans Condensed Black, white.
 
-Palette: blue `#0080FF`, orange `#FF5200`, grey `#DBDCDE`, black, white.
+Ignore: `Synth icons` (empty group), `section background` rects (used only as section fills).
 
 ## Approach
-- **Semantic structure**: `<header>` (hero) / `<main>` with `<section>` "What we do" containing three `<article>`s / `<footer>`. One `<h1>`, `<h2>` for "What we do", `<h3>` per service.
-- **Layout in CSS**, fluid units (`rem`/`%`/`clamp`), not fixed pixels from the artboard. Each service block is a two-column grid (illustration left, text right); bubble title absolutely/grid-positioned over the illustration. The "Creative sound design" block needs a bespoke arrangement (two bubbles, two illustrations).
-- **Speech bubbles**: pure CSS (background + `clip-path` or pseudo-element tail), text is real text, not an image.
-- **Illustrations**: extract the vector paths from the mockup SVG into separate optimised SVG files in `src/images/` (inline SVG or `<img>`, decided per file; `<img>` preferred for cacheability). Note: the mockup contains them as vector paths, which is good. If they become Cavalry/Lottie animations later, the static SVG is the reduced-motion frame.
-- **Hero**: per AGENTS.md "Hero video delivery" (1:1 container, `object-fit: cover`, poster/static WebP, reduced-motion handling). Text overlay with a dark gradient/scrim for contrast. The mockup's background is the still image; the video replaces it.
-- **Footer contact**: plain text address (not a link), with the cube icon as an inline SVG standing in for "@".
-- **Fonts**: Righteous, Gotham Narrow (Medium, Black), Gotham for the hero paragraphs (Helvetica dropped). Self-hosted WOFF2 subsets, `font-display: swap`, preload the 1-2 critical ones.
-- **No JS** needed for this layout beyond the hero inline script already planned.
+- **Semantic structure**: `<header>` (hero, one `<h1>` for the studio name) / `<main>` with intro `<section>`, services `<section>` (hidden `<h2>` "What we do", `<h3>` per service), "How we work" `<section>` (`<h2>`), "How to find us" `<section>` (`<h2>`) / `<footer>`.
+- **Layout in CSS**: normal flow + CSS grid for the icon/text columns. Sizes in `rem` taken from the mockup at 360 px (1 unit = 1 px); text wraps naturally at other widths. Section backgrounds full width; content uses the 20 px gutter. Font sizes in CSS custom properties so they are easy to change.
+- **Speech bubbles and labels**: pure CSS (background + pseudo-element tail), real text.
+- **Icons and illustrations**: extracted from the mockup SVG into separate SVG files in `src/images/` (`<img>`, cacheable). Icons used twice (speakers, synth, tv) are reused files.
+  - `image: gear and cables` contains **two embedded PNGs by mistake** (mic and synth). Used **as-is** for now; the user will provide a clean vector export later.
+  - `Reel L` / `Reel R` in that illustration are **static** for now.
+- **Hero**: per AGENTS.md "Hero video delivery": container 360 × 400 (`aspect-ratio: 9 / 10`), `object-fit: cover`, centered; `maschine+aloy.webp` as poster and reduced-motion/no-JS static image. Video: `src/video/nik-nak-hero-720.mp4` (final encode).
+- **Emails**: plain text, not links (both in "How to find us" and in the footer). The footer cube icon stands in for "@" (decorative; accessible text reads the full address).
+- **Fonts** (originals used directly for the local test, per AGENTS.md): Righteous, Encode Sans Condensed (Medium, Bold, Black), Open Sans Italic (`src/fonts/OpenSans-Italic.ttf`). All SIL OFL.
+- **No JS** beyond the hero inline script already planned.
 
 ## Files affected
-`src/index.html`, `src/css/style.css` (inline critical CSS is an option given the load-time priority), `src/images/*.svg` (illustrations, icon), `src/images/hero*.webp`, `src/fonts/*.woff2`, `src/llms.txt` (content from the mockup), `docs/status.md`.
+`src/index.html`, `src/css/style.css`, `src/images/*.svg` (icons, illustration, cube), `src/llms.txt` (content from the mockup), `docs/status.md`, `docs/design-guidelines.md`.
 
 ## Decisions (from user feedback)
-- **Contact**: `banana@niknak.es`, shown as **plain text, not a link** (no `mailto:`). The cube icon stands in for "@" (decorative; the accessible text must read as the full address).
-- **Font sizes**: scale exactly as in the mockup (artboard 1080 px wide = viewport width, so sizes in `vw`/`rem` proportional to the artboard). Final sizes are decided after seeing it in the browser; keep them in CSS custom properties so they are easy to change.
-- **Missing sections** (menu, reels, animations, etc.) are fine: this is an **early version**. The final version comes later.
-- **Date wording fixed**: "Our company will start working in January 2027."
-- **Palette** documented in `docs/design-guidelines.md`, which is the home for all future design info.
+- Grey is now **#D8D8D8** (palette updated).
+- Buttons go nowhere for now.
+- Emails stay plain text (scrambling later).
+- `maschine+aloy.webp` is the hero fallback, cropped centered.
+- Reels in the gear illustration: static.
+- Raster images inside "gear and cables": used as-is; clean version to come.
+- `Synth icons` group ignored.
+- Hidden `<h2>` "What we do" added.
+- Gotham dropped; Encode Sans Condensed replaces it (also in the footer). Open Sans Italic for the tagline.
+- Contrast and body font size: **deferred** (see "Deal with later").
 
-## Assets received and what they imply
-- **Fonts** (`src/fonts/`): Righteous (TTF) and the Gotham Narrow family (18 OTFs, all weights/italics, plus two small `Gotham-MSN-Narrow*` TTFs). Helvetica is **replaced by Gotham** (hero paragraphs use Gotham, weight to match the mockup; Book/Light to be checked visually). Needed weights: Medium, Black, Book (+ Righteous). The mockup's tagline is converted to paths, so no XNarrow file is needed: the tagline is real text in Gotham Narrow Book (close match, check visually).
-  - **Decision: the original OTF/TTF files are used directly** from `src/fonts/` for the local test (no WOFF2, no subsetting, no tools needed). Release version: WOFF2 subsets, originals out of `src/`.
-- **Hero image**: `src/images/maschine+aloy.webp` (1920×1280, 3:2, 92 KB) is the poster/static image for now.
-- **Hero video**: `src/video/nik-nak-hero.mp4` is used as is for the visual test. Measured: 1920×1080 H.264, **16.7 s, 18.4 MB (~8.8 Mbps)**, no audio track. This is far above the 3-5 MB target in AGENTS.md and is 16.7 s, not 20 s. Fine for local visual test, **must be re-encoded before deploying** (e.g. 1280×720, ~1.5-2 Mbps, `-an`, `+faststart`). Needs `ffmpeg` (not installed).
-
-**Pending task (before any public release): font licensing.** Gotham is commercial. Resolve it by one of: (a) clarify/obtain a web license for Gotham; (b) replace it with an open-source alternative (e.g. SIL OFL fonts from Google Fonts; **Open Sans** is a viable candidate, but it is much wider than Gotham Narrow, so text wrapping and sizes would need re-checking against the mockup; test the current **variable** Open Sans, which has a width axis (75-100, i.e. Condensed/Semi-Condensed) and weights 300-800 in one file; do not use the old separate "Open Sans Condensed" family, which only has Light, Light Italic and Bold. Even at width 75 it may still be wider than Gotham Narrow, so verify wrapping visually); (c) use fonts included with the owner's Affinity Designer v2 license (acceptable, but check that the license allows web embedding). Righteous is SIL OFL and needs no action. Record the outcome in `docs/design-guidelines.md` and AGENTS.md.
-
-## Early version (visual test) scope
-Build the mobile layout with everything above, accepting missing pieces: no menu, reels or animations; illustrations extracted as static SVG; unoptimized video. Each missing piece is listed in `docs/status.md`.
-
-## Missing pieces (do not block the visual test)
-1. Re-encoded hero video (user will export from DaVinci Resolve; 16.7 s length is fine). Specs below.
-2. (resolved) XNarrow font not needed.
-3. Cavalry animations, audio reels, navigation (not designed yet).
-4. No dev tools needed (fonts used as-is, video via Resolve).
-
-The visual test is local only and will not be released, so the Gotham web license is not an issue for now (revisit before any public release).
-
-### Video export spec (DaVinci Resolve; also recorded in AGENTS.md)
-MP4, H.264, 1280x720, source frame rate, no audio, ~1.5-2 Mbps, Network Optimization on, key frame every ~2 s. Details in the reply to the user; file name `nik-nak-hero-720.mp4`.
-
-## Workflow notes
-- AGENTS.md currently says `mockups/` holds PDFs; mockups are now **SVG** (changed). Updated in AGENTS.md.
-- Tooling: I can render the SVG to PNG with macOS `qlmanage` for visual checks; no extra dependencies needed.
+## Deal with later
+Also tracked in `docs/status.md`.
+1. **Contrast (WCAG AA fails)**: orange button text on grey (~2.3:1); blue #0080FF text on white and white text on blue labels (~3.8:1) at small/medium sizes.
+2. **Body font size**: 12 px body text is small for mobile (14-16 px suggested); longer text once enlarged.
+3. **Email scrambling**: protect `banana@niknak.es` from scrapers (both occurrences) without hurting accessibility.
+4. **Buttons**: decide destinations (sub-pages or anchors) and wire them up.
+5. **Gear and cables illustration**: replace with the clean vector export (no embedded PNGs).
+6. **Reels** in the illustration: possibly animated (Cavalry) later.
+7. ~~Hero video~~: delivered, `src/video/nik-nak-hero-720.mp4` (3.7 MB, no audio, meets spec).
+8. **Fonts for release**: subset WOFF2, only used weights, originals out of `src/`.
+9. Navigation, audio reels, Cavalry animations, desktop mockup: not designed yet.
 
 ## Approval
-Draft. Awaiting the open items and explicit approval before coding.
+Approved by the user on 2026-12-21. Coding not started; waiting for the user's go.

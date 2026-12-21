@@ -4,19 +4,39 @@ Single home for all design information (palette, typography, spacing, components
 
 ## Color palette
 
-Extracted from `mockups/mobile.svg`.
+Extracted from `mockups/Mobile 360CSSpx.svg`.
 
 | Name | Value | Use |
 |---|---|---|
-| Blue | `#0080FF` (rgb 0,128,255) | Illustrations (strokes/fills), speech-bubble titles |
-| Orange | `#FF5200` (rgb 255,82,0) | Illustration accents, footer cube icon |
-| Grey | `#DBDCDE` (rgb 219,220,222) | "What we do" section background |
-| Black | `#000000` | Section heading label, footer background, body text |
-| White | `#FFFFFF` | Hero text, speech-bubble backgrounds, text on black |
+| Blue | `#0080FF` (rgb 0,128,255) | Illustrations, speech-bubble titles, intro text, title labels |
+| Orange | `#FF5200` (rgb 255,82,0) | Illustration accents, tagline, buttons, footer cube icon |
+| Grey | `#D8D8D8` (rgb 216,216,216) | Services and "How to find us" backgrounds (was `#DBDCDE`) |
+| Black | `#000000` | Footer background, body text |
+| White | `#FFFFFF` | Hero text, speech-bubble backgrounds, section backgrounds, text on black/blue |
 
 Notes:
-- The hero background is a photo darkened to roughly 70% black.
-- Contrast to verify when building: blue `#0080FF` on white (bubble titles) is about 3.8:1, fine only for large text (the titles are large display type).
+- The hero background is a photo with a dark shade over it (CSS gradient).
+- **Contrast (deferred, to fix later):** orange text on grey is ~2.3:1; blue `#0080FF` on white and white on blue are ~3.8:1. Both fail WCAG AA for normal-size text.
+
+## Typography
+
+All fonts are SIL OFL. Local test uses the original TTF files in `src/fonts/`.
+
+| Font | Use |
+|---|---|
+| Righteous | Logo, speech-bubble titles, section title labels |
+| Open Sans Italic | Hero tagline |
+| Encode Sans Condensed (Medium 500, Bold 700, Black 900) | All other text (hero, intro, body, buttons, footer) |
+
+Sizes at 360 px (mockup): hero text 20 px, body text 12 px (**too small, deferred**: 14-16 px suggested). Gotham is no longer used.
+
+## Layout (mobile, 360 px)
+
+- 1 mockup unit = 1 CSS px. Text reflows; sizes are not scaled with `vw`.
+- Section backgrounds 100% wide. 20 px side gutters.
+- Icon column 40 px (x 20-60), text column x 80-340.
+- Hero 360 × 400 (9:10), fallback image cropped centered.
+- Footer content horizontally centered, fixed width.
 
 ## Mockup rules (how to prepare SVG mockups)
 

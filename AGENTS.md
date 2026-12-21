@@ -21,7 +21,7 @@ This file is the source of truth for project rules and decisions. Update it when
 ### Hero video delivery
 
 - **One video file**, 16:9 master (e.g. 1280×720 or 1920×1080). No separate mobile version.
-- Cropping is done purely in **CSS**: the hero container has responsive rules (a **square 1:1** container on mobile, wider on desktop) and the `<video>` uses `object-fit: cover` with `object-position: center`, so the sides are cropped on small screens. Keep the important action in the center square of the frame.
+- Cropping is done purely in **CSS**: the hero container has responsive rules (a **9:10** container on mobile, 360 × 400 in the mockup; wider on desktop) and the `<video>` uses `object-fit: cover` with `object-position: center`, so the sides are cropped on small screens. Keep the important action in the center square of the frame.
 - The video is **20 seconds** long (loops). Size matters: target roughly 3-5 MB total (about 1.5-2 Mbps at 720p), and check it on throttled mobile connections.
 - Markup: `<video muted loop playsinline poster="...">` with the poster image so the hero paints immediately.
 - **Accessibility:** users with `prefers-reduced-motion: reduce` get a **static image** instead of the video (image supplied by the user, stored in `src/images/`). The video must not even download for them. A tiny inline script checks `matchMedia('(prefers-reduced-motion: reduce)')` before setting the video `src` and calling `play()`; otherwise only the static image is shown. Without JS, the static image is shown.
@@ -71,17 +71,17 @@ Content is organized by type:
 
 Deployment tooling lives outside the site, in `scripts/`.
 
-`mockups/` (repo root, outside `src/`, never deployed) holds the design mockups as **SVG** (not PDF): one for mobile (`mobile.svg`, delivered) and one for desktop (pending). Use them as the visual reference once they arrive. Mockup preparation rules (layer/group naming, live text, structure notes) are in `docs/design-guidelines.md`.
+`mockups/` (repo root, outside `src/`, never deployed) holds the design mockups as **SVG** (not PDF): one for mobile (`Mobile 360CSSpx.svg`, delivered; 360 × 2232, 1 unit = 1 CSS px; objects named by function via Affinity IDs) and one for desktop (pending). Use them as the visual reference once they arrive. Mockup preparation rules (layer/group naming, live text, structure notes) are in `docs/design-guidelines.md`.
 
 Note: git does not track empty folders. Add a `.gitkeep` to any folder that must exist before it has files.
 
 ## Fonts
 
-- **Early local visual test only (not to be released): the original OTF/TTF files are used directly from `src/fonts/` via `@font-face`**, with no WOFF2 conversion or subsetting, and no license check. Before any public release: convert to subset WOFF2, keep only the used weights, move the originals out of `src/`, and confirm the Gotham web license. The rules below apply to the release version.
+- **Early local visual test only (not to be released): the original OTF/TTF files are used directly from `src/fonts/` via `@font-face`**, with no WOFF2 conversion or subsetting, and no license check. Before any public release: convert to subset WOFF2, keep only the used weights, move the originals out of `src/`. The rules below apply to the release version.
 
-- **Righteous** (display) and **Gotham Narrow** (text). Font files are supplied by the user.
+- **Righteous** (display), **Encode Sans Condensed** (text; replaces Gotham Narrow, which is no longer used) and **Open Sans Italic** (hero tagline only). Font files are supplied by the user.
 - Self-hosted only, no third-party font requests. Serve as **WOFF2**, subset to the characters needed (English/Latin), with `font-display: swap` and `<link rel="preload">` for the critical ones.
-- Gotham is a commercial font: confirm the license covers web use before deploying. Righteous is open source (SIL OFL).
+- All fonts are open source (SIL OFL); no web license issue.
 - Only include the weights actually used by the design.
 
 Decided (audio):
