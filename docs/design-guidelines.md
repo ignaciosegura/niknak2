@@ -13,7 +13,7 @@ Extracted from `mockups/Mobile 360CSSpx.svg`.
 | Grey | `#D8D8D8` (rgb 216,216,216) | Services and "How to find us" backgrounds (was `#DBDCDE`) |
 | Black | `#000000` | Footer background, body text |
 | White | `#FFFFFF` | Hero text, speech-bubble backgrounds, section backgrounds, text on black/blue |
-| Dark Orange | `#9A3100` | (rgb 154,49,0) | Buttons' borders |
+| Dark Orange | `#9A3100` (rgb 154,49,0) | Button borders (desktop mockup) |
 
 Notes:
 - The hero background is a photo with a dark shade over it (CSS gradient).
@@ -38,9 +38,9 @@ Sizes at 360 px (mockup), all with line-height 1.25 unless noted. Defined as cus
 | Hero text | Encode Sans Condensed 500/700 | 20 px |
 | Intro text | Encode Sans Condensed 700 | 16 px, blue |
 | Body text, list | Encode Sans Condensed 500 (lead line 700) | 14 px (mockup has 12 px; enlarged for readability) |
-| Buttons | Encode Sans Condensed 700 | 16 px, orange |
+| Buttons | Encode Sans Condensed 700 | 16 px mobile, 20 px desktop, white on orange |
 | Speech-bubble titles | Righteous | 20 px, blue |
-| Title labels | Righteous | 20 px ("How we work"), 24 px ("How to find us") |
+| Title labels | Righteous | 24 px (both; the 20 px in the mobile mockup was an error), 48 px on desktop |
 | Footer | Encode Sans Condensed 500, letter-spacing 0.025em | 16 px, white (900 in the mockup was hard to read) |
 
 Gotham is no longer used.
@@ -54,11 +54,27 @@ Gotham is no longer used.
 - Footer content horizontally centered, fixed width.
 - Spacing: paragraphs 12 px apart; sections ~40 px vertical padding; 40 px between service blocks.
 
+## Layout (desktop, 1920 px)
+
+From `mockups/Desktop FullHD.svg` (1920 × 4463, 1 unit = 1 CSS px) and the user:
+- Same design as mobile, sized up, except "How we work".
+- **Content column max width 1600 px**, centered (x 160-1760 at 1920). Section backgrounds 100% wide.
+- **Hero 1920 × 1080** in the mockup: fills the viewport height, max 1080 px, no fixed ratio.
+- Breakpoints: mobile layout below 1024 px; desktop from 1024 px with sizes scaling (`clamp()`) to the mockup values at 1920; workflow 3 × 2 below 1280 px.
+- Microphone next to the synthesizer: desktop only.
+- **"How we work"**: a workflow diagram (numbered circles 1-6 joined by arrows) replaces the numeric bullets; six text boxes, one per step, in 6 columns of 200 px with 80 px gaps.
+- Services: 3 columns of 480 px with 80 px gaps.
+- Desktop sizes at 1920 (scaled by `--u = min(1px, 100vw / 1920)` below that, with minimums): tagline 52, hero text 48 (line 60), intro 48 bold blue, body 24 (line 30), buttons 20, bubbles 36, labels 48, contact text 36, workflow numbers 48 bold blue, footer 30.
+- Icons: intro speakers 160 wide; headphones 246, synth 190 + mic 83, tv 190; gear-and-cables 1040.
+- Workflow circles 87 px, ~6.7 px blue border, white fill; arrows 4 px blue line with a 16 px head.
+- Speech bubbles right-aligned in their column on desktop.
+- Full measurement table: `docs/plans/desktop-layout.md`.
+
 ## Components (mobile)
 
 - **Speech bubble** (service titles): white box, 35 px tall, 12 px side padding, 5 px radius, starts at x 54. Tail: 20 × 20 right triangle below the box, vertical edge 16 px from the box's left edge, pointing down at the icon.
 - **Title label**: blue box, 40 px tall, 20 px side padding, 5 px radius, white Righteous text.
-- **Button**: 2 px orange border, 8 px radius, 36 px tall, 10 px side padding, orange bold text. Non-functional for now.
+- **Button** (all sizes, from the desktop mockup): filled orange `#FF5200`, dark orange `#9A3100` border, white bold text; 8 px radius, 36 px tall, 10 px side padding on mobile. Non-functional for now.
 - **Icons**: 40 px wide column, SVG files in `src/images/`, decorative (`alt=""`).
 
 ## Mockup rules (how to prepare SVG mockups)

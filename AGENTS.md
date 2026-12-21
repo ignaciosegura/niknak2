@@ -6,7 +6,7 @@ This file is the source of truth for project rules and decisions. Update it when
 
 ## Status
 
-- Design mockup: **pending** (to be delivered later). Do not invent visual design before it arrives.
+- Design mockups: **delivered** for mobile (360) and desktop (1920), in `mockups/`. Do not invent visual design that the mockups do not show; ask instead.
 - Tech stack: **under discussion**. No code is written until it is agreed (see "Tech stack" below).
 
 ## Core requirements
@@ -21,7 +21,7 @@ This file is the source of truth for project rules and decisions. Update it when
 ### Hero video delivery
 
 - **One video file**, 16:9 master (e.g. 1280×720 or 1920×1080). No separate mobile version.
-- Cropping is done purely in **CSS**: the hero container has responsive rules (360 × 400 in the mobile mockup; wider on desktop). **No `aspect-ratio` on the hero**: it made the hero too tall on slightly wider devices (Galaxy Note, iPad Mini); its height comes from its content and the `<video>` uses `object-fit: cover` with `object-position: center`, so the sides are cropped on small screens. Keep the important action in the center square of the frame.
+- Cropping is done purely in **CSS**: the hero container has responsive rules (360 × 400 in the mobile mockup; 1920 × 1080 in the desktop mockup, which keeps that height). **No `aspect-ratio` on the hero**: it made the hero too tall on slightly wider devices (Galaxy Note, iPad Mini); its height comes from its content and the `<video>` uses `object-fit: cover` with `object-position: center`, so the sides are cropped on small screens. Keep the important action in the center square of the frame.
 - The video is **20 seconds** long (loops). Size matters: target roughly 3-5 MB total (about 1.5-2 Mbps at 720p), and check it on throttled mobile connections.
 - Markup: `<video muted loop playsinline poster="...">` with the poster image so the hero paints immediately.
 - **Accessibility:** users with `prefers-reduced-motion: reduce` get a **static image** instead of the video (image supplied by the user, stored in `src/images/`). The video must not even download for them. A tiny inline script checks `matchMedia('(prefers-reduced-motion: reduce)')` before setting the video `src` and calling `play()`; otherwise only the static image is shown. Without JS, the static image is shown.
@@ -71,7 +71,7 @@ Content is organized by type:
 
 Deployment tooling lives outside the site, in `scripts/`.
 
-`mockups/` (repo root, outside `src/`, never deployed) holds the design mockups as **SVG** (not PDF): one for mobile (`Mobile 360CSSpx.svg`, delivered; 360 × 2232, 1 unit = 1 CSS px; objects named by function via Affinity IDs) and one for desktop (pending). Use them as the visual reference once they arrive. Mockup preparation rules (layer/group naming, live text, structure notes) are in `docs/design-guidelines.md`.
+`mockups/` (repo root, outside `src/`, never deployed) holds the design mockups as **SVG** (not PDF): one for mobile (`Mobile 360CSSpx.svg`, delivered; 360 × 2232, 1 unit = 1 CSS px; objects named by function via Affinity IDs) and one for desktop (`Desktop FullHD.svg`, delivered; 1920 × 4463, 1 unit = 1 CSS px; content column max 1600 px wide). Use them as the visual reference once they arrive. Mockup preparation rules (layer/group naming, live text, structure notes) are in `docs/design-guidelines.md`.
 
 Note: git does not track empty folders. Add a `.gitkeep` to any folder that must exist before it has files.
 
