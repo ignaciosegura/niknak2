@@ -5,7 +5,7 @@ Pending tasks not covered by an active plan. Each one gets its own plan in `docs
 ## Waiting for input
 - **Navigation, audio reels, Cavalry animations**: not designed yet (not in the mobile mockup).
 - **Gear and cables illustration** (`src/images/gear-and-cables.svg`): contains two embedded PNGs (mic and synth) by mistake; replace with the clean vector export when the user provides it.
-- **Buttons** ("Tell me more", "Prove it"): non-functional for now; decide destinations (sub-pages or anchors) and wire them up.
+- **Implementation button and video**: third service video (planned in [plans/service-videos.md](plans/service-videos.md)), pending the video itself.
 
 - **Microphone illustration** ("Creative sound design", desktop only): embedded PNG in the desktop mockup, used as a temporary WebP; replace with a clean vector export.
 - **Mockup fixes (user)**: mobile "How we work" label is 24 px (not 20); empty groups (`icon: sequencer`, `title: find us`, `subtitle: implementation`, `Synth icons`) in the desktop file; embedded rasters (microphone, gear-and-cables).
