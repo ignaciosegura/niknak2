@@ -1,5 +1,6 @@
 /* Nik Nak Studio. Mobile first: base styles match mockups/Mobile 360CSSpx.svg
-   (360 CSS px wide, 1 mockup unit = 1 px). Desktop rules come later with min-width queries. */
+   (360 CSS px wide, 1 mockup unit = 1 px). Desktop rules (from 1024 px) match
+   mockups/Desktop FullHD.svg at 1920 px and scale down with the viewport (--u). */
 
 /* ---------- Fonts (local test: original TTF files; release: subset WOFF2) ---------- */
 @font-face {
@@ -32,6 +33,7 @@
 :root {
   --blue: #0080ff;
   --orange: #ff5200;
+  --dark-orange: #9a3100;
   --grey: #d8d8d8;
   --black: #000;
   --white: #fff;
@@ -46,14 +48,17 @@
   --fs-body: 0.875rem;     /* 14 px (mockup: 12 px, too small) */
   --fs-button: 1rem;       /* 16 px */
   --fs-bubble: 1.25rem;    /* 20 px */
-  --fs-label: 1.25rem;     /* 20 px */
-  --fs-label-large: 1.5rem;/* 24 px */
+  --fs-label: 1.5rem;      /* 24 px */
+  --fs-contact: var(--fs-body);
   --fs-footer: 1rem;       /* 16 px */
 
   --gutter: 1.25rem;       /* 20 px */
   --icon-col: 2.5rem;      /* 40 px */
   --col-gap: 1.25rem;      /* 20 px */
   --radius: 0.3125rem;     /* 5 px */
+
+  /* Side padding of every section: 20 px gutter, content centered at most 640 px wide */
+  --pad-x: max(var(--gutter), (100% - 40rem) / 2);
 }
 
 /* ---------- Base ---------- */
@@ -119,7 +124,7 @@ strong { font-weight: 700; }
 
 .hero__content {
   position: relative;            /* above the media */
-  padding: 1.5rem var(--gutter) 2.5rem;
+  padding: 1.5rem var(--pad-x) 2.5rem;
 }
 
 .logo {
@@ -153,7 +158,7 @@ strong { font-weight: 700; }
   grid-template-columns: var(--icon-col) 1fr var(--icon-col);
   column-gap: var(--col-gap);
   align-items: start;
-  padding: 2.5rem var(--gutter);
+  padding: 2.5rem var(--pad-x);
 }
 .intro__text {
   font-size: var(--fs-intro);
@@ -165,7 +170,7 @@ strong { font-weight: 700; }
 /* ---------- Services ---------- */
 .services {
   background: var(--grey);
-  padding: 2.5rem var(--gutter) 3rem;
+  padding: 2.5rem var(--pad-x) 3rem;
 }
 
 .service {
@@ -176,33 +181,36 @@ strong { font-weight: 700; }
 }
 .service + .service { margin-top: 2.5rem; }
 
-/* Speech-bubble title; tail points down at the icon */
+/* Speech-bubble title; tail points down at the icon.
+   Sized in em so it scales with --fs-bubble (values: mobile mockup at 20 px). */
 .bubble {
   grid-column: 1 / -1;
   justify-self: start;
   position: relative;
-  margin: 0 0 1.625rem 2.125rem;   /* starts at x 54; 20 px tail + 6 px gap below */
-  padding: 0 0.75rem;
+  margin: 0 0 1.3em 1.7em;         /* starts at x 54; 20 px tail + 6 px gap below */
+  padding: 0 0.6em;
   background: var(--white);
-  border-radius: var(--radius);
+  border-radius: 0.25em;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-bubble);
-  line-height: 2.1875rem;          /* 35 px box */
+  line-height: 1.75em;             /* 35 px box */
   color: var(--blue);
 }
 .bubble::after {
   content: "";
   position: absolute;
   top: 100%;
-  left: 1rem;
-  width: 1.25rem;
-  height: 1.25rem;
+  left: 0.8em;
+  width: 1em;
+  height: 1em;
   background: var(--white);
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 .service__icon { width: var(--icon-col); }
+.service__icon img { width: 100%; }
+.service__mic { display: none; }   /* desktop only (no room on mobile) */
 
 .service__body p + p { margin-top: 0.75rem; }
 .service__lead { font-weight: 700; }
@@ -211,12 +219,13 @@ strong { font-weight: 700; }
   display: inline-block;
   margin-top: 1.25rem;
   padding: 0 0.625rem;
-  border: 2px solid var(--orange);
+  border: 2px solid var(--dark-orange);
   border-radius: 0.5rem;
+  background: var(--orange);
   font-size: var(--fs-button);
   font-weight: 700;
   line-height: 2rem;               /* 36 px with borders */
-  color: var(--orange);
+  color: var(--white);
   text-decoration: none;
 }
 
@@ -232,11 +241,10 @@ strong { font-weight: 700; }
   line-height: 2.5rem;             /* 40 px */
   color: var(--white);
 }
-.label--large { font-size: var(--fs-label-large); }
 
 /* ---------- How we work ---------- */
 .how {
-  padding: 3rem var(--gutter) 4.5rem;
+  padding: 3rem var(--pad-x) 4.5rem;
 }
 .how__header {
   display: grid;
@@ -265,7 +273,7 @@ strong { font-weight: 700; }
 /* ---------- How to find us ---------- */
 .contact {
   background: var(--grey);
-  padding: 1.625rem var(--gutter) 1.5rem;
+  padding: 1.625rem var(--pad-x) 1.5rem;
 }
 .contact__body {
   display: grid;
@@ -274,6 +282,7 @@ strong { font-weight: 700; }
   align-items: start;
   margin-top: 1rem;
 }
+.contact__text { font-size: var(--fs-contact); }
 .contact__text p + p { margin-top: 0.75rem; }
 .contact__image { width: 100%; }
 
@@ -285,7 +294,7 @@ strong { font-weight: 700; }
   font-weight: 500;
   font-size: var(--fs-footer);
   letter-spacing: 0.025em;
-  line-height: 1.375rem;
+  line-height: 1.375em;
   text-align: center;
 }
 .footer__email {
@@ -294,8 +303,192 @@ strong { font-weight: 700; }
 }
 .footer__email img {
   display: inline-block;
-  width: 1.3125rem;                /* 21 px */
+  width: 1.3125em;                 /* 21 px at 16 px */
   height: auto;
-  margin: 0 0.1875rem;
-  vertical-align: -0.3rem;
+  margin: 0 0.1875em;
+  vertical-align: -0.3em;
+}
+
+/* =====================================================================
+   Desktop, from 1024 px. Values are the mockup's at 1920 px, written as
+   calc(N * var(--u)): exact at 1920 and above, scaled down below 1920.
+   Text sizes have a minimum so they stay readable on smaller screens.
+   ===================================================================== */
+@media (min-width: 64em) {
+  :root {
+    --u: min(1px, 100vw / 1920);
+
+    --fs-tagline: calc(52 * var(--u));
+    --fs-hero: max(1.5rem, calc(48 * var(--u)));
+    --fs-intro: max(1.375rem, calc(48 * var(--u)));
+    --fs-body: max(1rem, calc(24 * var(--u)));
+    --fs-button: max(1rem, calc(20 * var(--u)));
+    --fs-bubble: max(1.25rem, calc(36 * var(--u)));
+    --fs-label: max(1.625rem, calc(48 * var(--u)));
+    --fs-contact: max(1.25rem, calc(36 * var(--u)));
+    --fs-step: max(1.5rem, calc(48 * var(--u)));
+    --fs-footer: max(1rem, calc(30 * var(--u)));
+
+    /* Content column: 1600 px max, 160 px side margins at 1920 */
+    --pad-x: max(calc(160 * var(--u)), (100% - 100rem) / 2);
+  }
+
+  /* ---------- Hero: fills the viewport height, max 1080 px ---------- */
+  .hero {
+    display: flex;
+    min-height: min(100vh, 1080px);
+    min-height: min(100svh, 1080px);
+  }
+  .hero__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(81 * var(--u));
+    padding-bottom: calc(96 * var(--u));
+  }
+  .logo { margin-top: 0; }
+  .logo img { width: calc(880 * var(--u)); }
+  .tagline { margin-bottom: calc(48 * var(--u)); }
+  .hero__text {
+    margin: auto 0 auto calc(320 * var(--u));   /* text at x 480, vertically centered */
+    max-width: 20em;
+  }
+  .hero__text p + p { margin-top: 1.75em; }
+
+  /* ---------- Intro ---------- */
+  .intro {
+    grid-template-columns: calc(160 * var(--u)) 1fr calc(160 * var(--u));
+    column-gap: calc(160 * var(--u));
+    align-items: center;
+    padding-top: calc(164 * var(--u));
+    padding-bottom: calc(161 * var(--u));
+  }
+  .intro__icon { width: 100%; }
+  .intro__text { max-width: 20em; }
+
+  /* ---------- Services: 3 columns ---------- */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: calc(80 * var(--u));
+    padding-top: calc(100 * var(--u));
+    padding-bottom: calc(75 * var(--u));
+  }
+  .service {
+    grid-template-columns: 1fr;
+    grid-template-rows: calc(290 * var(--u)) 1fr;   /* icon + bubble area, then text */
+  }
+  .service + .service { margin-top: 0; }
+  /* Bubble and icon share the top cell: bubble at the top, icon at the bottom */
+  .bubble,
+  .service__icon { grid-area: 1 / 1; }
+  .bubble { align-self: start; margin: 0; }
+  .service__icon { align-self: end; justify-self: start; }
+  .bubble { justify-self: end; white-space: nowrap; }   /* all bubbles end at the column's right edge */
+  .service--qa .service__icon { width: calc(246 * var(--u)); }
+  .service--impl .service__icon { width: calc(190 * var(--u)); }
+  .service--sound .service__icon {
+    display: flex;
+    align-items: flex-end;
+    gap: calc(37 * var(--u));
+    width: auto;
+  }
+  .service--sound .service__icon img { width: calc(190 * var(--u)); }
+  .service--sound .service__icon .service__mic { display: block; width: calc(83 * var(--u)); }
+
+  .service__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: calc(25 * var(--u));
+  }
+  .service__body p + p { margin-top: 0.5em; }
+  .service__body p:last-of-type { margin-bottom: 1.25em; }
+  .button {
+    margin-top: auto;              /* buttons line up at the bottom of the row */
+    padding: 0 0.75em;
+    border-width: 3px;
+    line-height: 2.05em;
+  }
+
+  /* ---------- Title labels ---------- */
+  .label {
+    padding: 0 0.35em;
+    border-radius: 0.2em;
+    line-height: 1.58em;           /* ~76 px box at 48 px */
+  }
+
+  /* ---------- How we work: workflow diagram ---------- */
+  .how {
+    padding-top: calc(60 * var(--u));
+    padding-bottom: calc(100 * var(--u));
+  }
+  .how__header { display: block; }
+  .how__header img { display: none; }   /* no sequencer icon on desktop */
+  .how__steps {
+    --circle: calc(87 * var(--u));
+    --steps-gap: calc(80 * var(--u));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--steps-gap);
+    row-gap: calc(60 * var(--u));
+    margin-top: calc(61 * var(--u));
+    padding-left: 0;
+  }
+  .how__steps li + li { margin-top: 0; }
+  /* Numbered circle, centered over the text column */
+  .how__steps li::before {
+    content: counter(step);
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--circle);
+    height: var(--circle);
+    margin: 0 auto calc(30 * var(--u));
+    border: max(3px, calc(6.7 * var(--u))) solid var(--blue);
+    border-radius: 50%;
+    background: var(--white);
+    font-size: var(--fs-step);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--blue);
+  }
+  /* Arrow from this circle to the next one */
+  .how__steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--circle) / 2 - 8 * var(--u));
+    left: calc(50% + var(--circle) / 2);
+    width: calc(100% + var(--steps-gap) - var(--circle));
+    height: calc(16 * var(--u));
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0L16 8L0 16Z' fill='%230080ff'/%3E%3C/svg%3E") right center / calc(16 * var(--u)) 100% no-repeat,
+      linear-gradient(var(--blue), var(--blue)) left center / calc(100% - 15 * var(--u)) max(2px, calc(4 * var(--u))) no-repeat;
+  }
+  .how__steps li:nth-child(3)::after { display: none; }   /* end of the first row in 3 x 2 */
+
+  /* ---------- How to find us ---------- */
+  .contact {
+    display: grid;
+    grid-template-columns: 560fr 1040fr;
+    grid-template-rows: auto 1fr;
+    padding-top: calc(84 * var(--u));
+    padding-bottom: calc(98 * var(--u));
+  }
+  .contact__body { display: contents; }
+  .contact .label { grid-area: 1 / 1; justify-self: start; align-self: start; }
+  .contact__text { grid-area: 2 / 1; margin-top: 1.4em; padding-right: 1em; }
+  .contact__text p { line-height: 1.25; }
+  .contact__text p + p { margin-top: 1.9em; }
+  .contact__image { grid-area: 1 / 2 / 3 / 3; margin-top: calc(38 * var(--u)); }
+
+  /* ---------- Footer ---------- */
+  .footer { padding: calc(79 * var(--u)) var(--gutter); }
+}
+
+/* 6 steps in one row from 1280 px */
+@media (min-width: 80em) {
+  .how__steps { grid-template-columns: repeat(6, 1fr); }
+  .how__steps li:nth-child(3)::after { display: block; }
 }
