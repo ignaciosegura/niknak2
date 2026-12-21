@@ -15,7 +15,7 @@ The buttons in the Services section ("Tell me more", "Prove it") open a showcase
 ### Hosting and files
 - Self-hosted on SiteGround in `src/video/`. No account, no tracking, no cookie banner, no external requests.
 - **Unlike the hero, these videos keep their audio** (the sound is the product).
-- One file per video: **MP4 / H.264, 1080p (16:9), about 4 Mb/s video, AAC 256 kb/s stereo, Network Optimization on** (moov atom first, so playback starts while downloading). Expect about 15-30 MB per video. Keep the source frame rate and a keyframe every ~2 s.
+- One file per video: **MP4 / H.264, 1080p (16:9), about 4 Mb/s video, AAC 256 kb/s stereo, Network Optimization on** (moov atom first, so playback starts while downloading). Expect about 15-30 MB per video. Exact settings in "Export settings (DaVinci Resolve)" below.
 - One **poster image per video** (WebP, `src/images/`), shown in the popup while the video loads.
 - File names include the resolution and change whenever the file changes (one-year `immutable` cache, as decided in AGENTS.md): e.g. `service-qa-1080.mp4`, `service-sound-design-1080.mp4`, `service-qa-poster.webp`.
 - If 1080p proves too heavy on mobile, add a 720p version and choose it by screen size when the popup opens. Not now.
@@ -33,10 +33,47 @@ The buttons in the Services section ("Tell me more", "Prove it") open a showcase
   - **iPhone / Safari:** no element fullscreen and no orientation lock. Use `video.webkitEnterFullscreen()` (Apple's native fullscreen player); it rotates with the device, so the user turns the phone. Landscape cannot be forced on iOS.
   - If the browser refuses either call, the popup simply stays as it is (no error shown).
   - **Leaving fullscreen on mobile closes the popup** and stops the video (otherwise the user would be left with a small popup to close by hand).
-- **Reduced motion:** the video never autoplays inside the popup for users with `prefers-reduced-motion: reduce`; it opens paused with the poster, and they press play. (Opening it is their explicit choice, but autoplay of motion still deserves respect.)
+- **Reduced motion (agreed):** the video never autoplays inside the popup for users with `prefers-reduced-motion: reduce`; it opens paused with the poster, and they press play.
+- **Captions (agreed):** none. The videos have no speech.
 
 ### Placeholder style (until the user's design)
 - Dark translucent backdrop, video centered at up to 90% of the viewport width/height keeping 16:9, plain close button (×, with `aria-label="Close video"`) in the top-right corner. Uses existing palette tokens only. Recorded as temporary in `docs/design-guidelines.md`.
+
+### Export settings (DaVinci Resolve)
+Deliver page → Render Settings → **Custom Export**.
+
+**Video tab**
+| Setting | Value |
+|---|---|
+| Format | MP4 |
+| Codec | H.264 (or H.264 hardware encoder if available; same settings) |
+| Resolution | 1920 × 1080 HD |
+| Frame rate | Same as the timeline (do not convert) |
+| Quality | **Restrict to 4000 Kb/s** |
+| Encoding profile | High |
+| Key frames | Every **48-60 frames** (about 2 s; 48 at 24 fps, 60 at 30 fps) |
+| Frame reordering | On (default) |
+| Network Optimization | **On** (in Advanced Settings on some versions) |
+| Data levels | Auto / Video |
+| Color space / gamma tag | Same as project. If the export looks washed out in Safari/QuickTime on a Mac, set the gamma tag to Rec.709-A and export again |
+
+**Audio tab**
+| Setting | Value |
+|---|---|
+| Export Audio | **On** |
+| Codec | AAC |
+| Data rate | **256 Kb/s** |
+| Sample rate | 48 kHz |
+| Output track | Main / Bus 1, **Stereo** (2 channels) |
+
+**File tab**
+- File names: `service-qa-1080.mp4`, `service-sound-design-1080.mp4` (later `service-implementation-1080.mp4`). A changed video gets a new name (e.g. `service-qa-1080-v2.mp4`).
+
+**Loudness (suggestion):** about **-16 LUFS integrated, true peak ≤ -1 dBTP**, the same for all videos, so they play at a comfortable, consistent level on laptops and phones and AAC encoding does not clip.
+
+**Expected size:** about 4.3 Mb/s total → ~16 MB for 30 s, ~32 MB for 1 min. If a file comes out much larger, check that "Restrict to" was applied.
+
+**Poster:** one still per video, from a representative frame (Resolve: right-click the viewer → Grab Still, then export it from the Gallery as PNG). It gets converted to WebP (1920 × 1080, quality ~80) when added to the site; file names `service-qa-poster.webp`, `service-sound-design-poster.webp`.
 
 ### Caching and compression
 - Nothing new: MP4 and WebP are already covered by the one-year `immutable` rule and are not compressed by `.htaccess`.
@@ -56,6 +93,4 @@ The buttons in the Services section ("Tell me more", "Prove it") open a showcase
 - DevTools network: no video bytes before the click; download stops on close. Throttled "Fast 4G": time to first frame.
 
 ## Open questions
-1. **Captions:** do the videos contain speech or narration? If so, they need WebVTT captions (`<track>`). If they are sound design only, a short text description next to the button may be enough.
-2. **Export:** is 1080p / ~4 Mb/s / AAC 256 kb/s acceptable, or do you prefer a smaller 720p file?
-3. **Reduced motion:** OK to open the video paused for those users (instead of playing right away)?
+None. (Captions: none, no speech. Export: 1080p settings above. Reduced motion: opens paused.)
