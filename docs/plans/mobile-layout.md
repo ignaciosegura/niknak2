@@ -1,6 +1,6 @@
 # Plan: mobile layout (from `mockups/Mobile 360CSSpx.svg`)
 
-**Status: IMPLEMENTED (2026-12-21).** Local proof of concept; see "Implementation notes" at the end.
+**Status: FINISHED (2026-12-21).** Local proof of concept; see "Implementation notes" at the end. Pending follow-ups moved to [`docs/backlog.md`](../backlog.md).
 
 Replaces the earlier plan based on `mockups/mobile.svg` (removed).
 
@@ -61,19 +61,10 @@ Ignore: `Synth icons` (empty group), `section background` rects (used only as se
 - Contrast and body font size: **deferred** (see "Deal with later").
 
 ## Deal with later
-Also tracked in `docs/status.md`.
-1. **Contrast (WCAG AA fails)**: orange button text on grey (~2.3:1); blue #0080FF text on white and white text on blue labels (~3.8:1) at small/medium sizes.
-2. ~~Body font size~~: **done**, body text is now 14 px (mockup: 12 px).
-3. **Email scrambling**: protect `banana@niknak.es` from scrapers (both occurrences) without hurting accessibility.
-4. **Buttons**: decide destinations (sub-pages or anchors) and wire them up.
-5. **Gear and cables illustration**: replace with the clean vector export (no embedded PNGs).
-6. **Reels** in the illustration: possibly animated (Cavalry) later.
-7. ~~Hero video~~: delivered, `src/video/nik-nak-hero-720.mp4` (3.7 MB, no audio, meets spec).
-8. **Fonts for release**: subset WOFF2, only used weights, originals out of `src/`.
-9. Navigation, audio reels, Cavalry animations, desktop mockup: not designed yet.
+Moved to [`docs/backlog.md`](../backlog.md).
 
 ## Approval
-Approved by the user on 2026-12-21. Implemented on 2026-12-21.
+Approved by the user on 2026-12-21. Implemented and closed on 2026-12-21.
 
 ## Implementation notes
 - Files: `src/index.html`, `src/css/style.css`, `src/llms.txt`, icons in `src/images/` (`icon-talking-speaker.svg`, `icon-speaker.svg`, `icon-speaker-headphones.svg`, `icon-synthesizer.svg`, `icon-tv.svg`, `icon-sequencer.svg`, `icon-cube.svg`, `gear-and-cables.svg`, `logo.svg`).

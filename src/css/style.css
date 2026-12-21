@@ -123,15 +123,14 @@ strong { font-weight: 700; }
 }
 
 .logo {
+  /* logo image at y 28 */
   margin-top: 0.25rem;
 }
 
-/* logo image at y 28 */
 .logo img {
+  /* 230 px; custom shapes from the mockup, not live text */
   width: 14.375rem;
 }
-
-/* 230 px; custom shapes from the mockup, not live text */
 
 .tagline {
   font-family: var(--font-tagline);

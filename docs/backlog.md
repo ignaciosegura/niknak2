@@ -1,0 +1,23 @@
+# Backlog
+
+Pending tasks not covered by an active plan. Each one gets its own plan in `docs/plans/` (and user approval) before it is implemented. Remove items here once they are planned or done.
+
+## Waiting for input
+- **Desktop layout**: blocked until the desktop mockup is delivered (`mockups/`, SVG, same group names as the mobile one).
+- **Navigation, audio reels, Cavalry animations**: not designed yet (not in the mobile mockup).
+- **Gear and cables illustration** (`src/images/gear-and-cables.svg`): contains two embedded PNGs (mic and synth) by mistake; replace with the clean vector export when the user provides it.
+- **Buttons** ("Tell me more", "Prove it"): non-functional for now; decide destinations (sub-pages or anchors) and wire them up.
+
+## Design / accessibility
+- **Contrast (WCAG AA fails)**: orange button text on grey (~2.3:1); blue `#0080FF` text on white and white text on blue labels (~3.8:1) at small/medium sizes.
+- **Hero height**: since `aspect-ratio` was removed, the hero is ~332 px tall at 360 px (mockup: 400 px). Possible fix: `min-height: 25rem` on `.hero`. Pending user decision.
+- **Reels in the illustration**: static for now; possibly animated (Cavalry) later.
+- **Email scrambling**: `banana@niknak.es` is plain text (contact section and footer); protect it from scrapers without hurting accessibility.
+
+## Before release
+- **Fonts**: convert to subset WOFF2 (Latin), keep only used weights (Righteous 400, Encode Sans Condensed 500/700, Open Sans Italic 400), add `<link rel="preload">` for the critical ones, move the original TTF/OTF files out of `src/`. All SIL OFL, no license issue.
+- **SVG optimization**: icons and logo were extracted from the mockup with nested transforms (synthesizer icon 60 KB raw, ~9 KB gzipped). Optimize (e.g. SVGO) without losing fidelity.
+- **`.htaccess`**: compression and cache headers as decided in AGENTS.md; verify with `curl -I` after the first deploy.
+
+## Notes
+- Hero video `src/video/nik-nak-hero-720.mp4` contains a harmless timecode track; remove it in a future export if Resolve allows (new file name if the file changes).

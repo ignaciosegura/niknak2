@@ -108,6 +108,7 @@ Record the final decisions here once agreed.
 - **Documentation lives in `docs/`** (repo root, outside `src/`, never deployed):
   - One plan document per task or feature (e.g. `docs/plans/hero-video.md`), stating goal, approach, files affected, open questions and approval status (draft / approved).
   - An implementation status document (e.g. `docs/status.md`) tracking what is planned, in progress and done. Update it as work progresses and whenever a plan is approved or completed.
+  - A backlog (`docs/backlog.md`) with pending tasks not covered by an active plan. When a plan is finished, its leftover items move there.
 - **Design information lives in `docs/design-guidelines.md`** (palette, typography, spacing, components). Record every future design decision there.
 - Keep plans and status in sync with `AGENTS.md`: decisions made in a plan are recorded here once agreed.
 
