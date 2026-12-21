@@ -318,7 +318,7 @@ strong { font-weight: 700; }
   :root {
     --u: min(1px, 100vw / 1920);
 
-    --fs-tagline: calc(52 * var(--u));
+    --fs-tagline: min(calc(52 * var(--u)), 540px * 52 / 880);   /* scales with the logo, capped with it */
     --fs-hero: max(1.5rem, calc(48 * var(--u)));
     --fs-intro: max(1.375rem, calc(48 * var(--u)));
     --fs-body: max(1rem, calc(24 * var(--u)));
@@ -343,12 +343,12 @@ strong { font-weight: 700; }
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding-top: calc(81 * var(--u));
+    padding-top: min(calc(81 * var(--u)), 540px * 81 / 880);   /* logo position capped with the logo */
     padding-bottom: calc(96 * var(--u));
   }
   .logo { margin-top: 0; }
-  .logo img { width: calc(880 * var(--u)); }
-  .tagline { margin-bottom: calc(48 * var(--u)); }
+  .logo img { width: min(calc(880 * var(--u)), 540px); }
+  .tagline { margin-bottom: min(calc(48 * var(--u)), 540px * 48 / 880); }
   .hero__text {
     margin: auto 0 auto calc(320 * var(--u));   /* text at x 480, vertically centered */
     max-width: 20em;

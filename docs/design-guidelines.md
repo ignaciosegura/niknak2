@@ -65,6 +65,7 @@ From `mockups/Desktop FullHD.svg` (1920 × 4463, 1 unit = 1 CSS px) and the user
 - **"How we work"**: a workflow diagram (numbered circles 1-6 joined by arrows) replaces the numeric bullets; six text boxes, one per step, in 6 columns of 200 px with 80 px gaps.
 - Services: 3 columns of 480 px with 80 px gaps.
 - Desktop sizes at 1920 (scaled by `--u = min(1px, 100vw / 1920)` below that, with minimums): tagline 52, hero text 48 (line 60), intro 48 bold blue, body 24 (line 30), buttons 20, bubbles 36, labels 48, contact text 36, workflow numbers 48 bold blue, footer 30.
+- **Logo capped at 540 px wide** (deviation from the mockup's 880 at 1920, which looked too big). The tagline (52 → ≈ 32 px), the gap under it (48 → ≈ 29 px) and the hero's top padding above the logo (81 → ≈ 50 px) scale with it and stop at the same point. The cap applies from ~1178 px viewport width up.
 - Icons: intro speakers 160 wide; headphones 246, synth 190 + mic 83, tv 190; gear-and-cables 1040.
 - Workflow circles 87 px, ~6.7 px blue border, white fill; arrows 4 px blue line with a 16 px head.
 - Speech bubbles right-aligned in their column on desktop.
