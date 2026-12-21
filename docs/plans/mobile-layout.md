@@ -1,6 +1,6 @@
 # Plan: mobile layout (from `mockups/Mobile 360CSSpx.svg`)
 
-**Status: APPROVED (2026-12-21).** No code written yet; implementation starts when the user asks.
+**Status: IMPLEMENTED (2026-12-21).** Local proof of concept; see "Implementation notes" at the end.
 
 Replaces the earlier plan based on `mockups/mobile.svg` (removed).
 
@@ -73,4 +73,14 @@ Also tracked in `docs/status.md`.
 9. Navigation, audio reels, Cavalry animations, desktop mockup: not designed yet.
 
 ## Approval
-Approved by the user on 2026-12-21. Coding not started; waiting for the user's go.
+Approved by the user on 2026-12-21. Implemented on 2026-12-21.
+
+## Implementation notes
+- Files: `src/index.html`, `src/css/style.css`, `src/llms.txt`, icons in `src/images/` (`icon-talking-speaker.svg`, `icon-speaker.svg`, `icon-speaker-headphones.svg`, `icon-synthesizer.svg`, `icon-tv.svg`, `icon-sequencer.svg`, `icon-cube.svg`, `gear-and-cables.svg`).
+- Icons were cut out of the mockup SVG with a throwaway script (ancestor transforms + referenced defs only, viewBox = Inkscape bounding box). Not optimized yet.
+- Checked in headless Chrome at 360 px against a render of the mockup (near pixel match) and at 320 px (reflows, no horizontal scroll).
+- Sizes measured from the mockup: logo 33 px (outlined in the mockup, rebuilt as Righteous text ~230 px wide), tagline 13 px, bubble titles 20 px, "How we work" label 20 px, "How to find us" label 24 px (as in the mockup; possibly unintended), footer 16 px.
+- Footer side padding is 12 px instead of 20 px so the 320 px line does not wrap at 360 px with Encode Sans Condensed Black; the e-mail part never breaks (`nowrap`), the rest wraps on narrower screens.
+- Footer cube image has `alt="@"`, so the accessible text is "banana@niknak.es".
+- Hero video: `src` is set by the inline script only without `prefers-reduced-motion: reduce`; otherwise (and without JS) only the static image loads.
+- Mockup copy typos kept as-is: "otherwordly", "whavever" (to confirm).

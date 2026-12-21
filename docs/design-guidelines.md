@@ -28,7 +28,21 @@ All fonts are SIL OFL. Local test uses the original TTF files in `src/fonts/`.
 | Open Sans Italic | Hero tagline |
 | Encode Sans Condensed (Medium 500, Bold 700, Black 900) | All other text (hero, intro, body, buttons, footer) |
 
-Sizes at 360 px (mockup): hero text 20 px, body text 12 px (**too small, deferred**: 14-16 px suggested). Gotham is no longer used.
+Sizes at 360 px (mockup), all with line-height 1.25 unless noted. Defined as custom properties in `src/css/style.css`:
+
+| Element | Font | Size |
+|---|---|---|
+| Logo "NIK NAK studio" | Righteous | 33 px (line-height 1) |
+| Tagline | Open Sans Italic | 13 px, orange |
+| Hero text | Encode Sans Condensed 500/700 | 20 px |
+| Intro text | Encode Sans Condensed 700 | 16 px, blue |
+| Body text, list | Encode Sans Condensed 500 (lead line 700) | 12 px (**too small, deferred**: 14-16 px suggested) |
+| Buttons | Encode Sans Condensed 700 | 16 px, orange |
+| Speech-bubble titles | Righteous | 20 px, blue |
+| Title labels | Righteous | 20 px ("How we work"), 24 px ("How to find us") |
+| Footer | Encode Sans Condensed 900 | 16 px, white |
+
+Gotham is no longer used.
 
 ## Layout (mobile, 360 px)
 
@@ -37,6 +51,14 @@ Sizes at 360 px (mockup): hero text 20 px, body text 12 px (**too small, deferre
 - Icon column 40 px (x 20-60), text column x 80-340.
 - Hero 360 × 400 (9:10), fallback image cropped centered.
 - Footer content horizontally centered, fixed width.
+- Spacing: paragraphs 12 px apart; sections ~40 px vertical padding; 40 px between service blocks.
+
+## Components (mobile)
+
+- **Speech bubble** (service titles): white box, 35 px tall, 12 px side padding, 5 px radius, starts at x 54. Tail: 20 × 20 right triangle below the box, vertical edge 16 px from the box's left edge, pointing down at the icon.
+- **Title label**: blue box, 40 px tall, 20 px side padding, 5 px radius, white Righteous text.
+- **Button**: 2 px orange border, 8 px radius, 36 px tall, 10 px side padding, orange bold text. Non-functional for now.
+- **Icons**: 40 px wide column, SVG files in `src/images/`, decorative (`alt=""`).
 
 ## Mockup rules (how to prepare SVG mockups)
 

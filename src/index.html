@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nik Nak Studio · Creative sound design for video games</title>
+  <meta name="description" content="Nik Nak Studio offers audio services for video games: quality check, creative sound design and music, and FMOD implementation. Starting January 2027.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__media">
+    <img class="hero__image" src="images/maschine+aloy.webp" alt="" width="1920" height="1280" fetchpriority="high">
+    <video class="hero__video" muted autoplay loop playsinline poster="images/maschine+aloy.webp" aria-hidden="true" hidden></video>
+  </div>
+  <script>
+    // Video only for users without reduced motion; it never downloads otherwise.
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var v = document.querySelector('.hero__video');
+      v.src = 'video/nik-nak-hero-720.mp4';
+      v.hidden = false;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    })();
+  </script>
+
+  <div class="hero__content">
+    <h1 class="logo">NIK NAK <span class="logo__studio">studio</span></h1>
+    <p class="tagline">Creative sound design for video games</p>
+
+    <div class="hero__text">
+      <p><strong>HOWDY!</strong> We are <strong>Nik Nak Studio</strong> and we offer audio related services for your upcoming video game.</p>
+      <p>Our company will start working in <strong>January 2027</strong>.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro" aria-label="Introduction">
+    <img class="intro__icon" src="images/icon-talking-speaker.svg" alt="" width="40" height="59">
+    <p class="intro__text">We cover the full path from idea to the finished product. Sound design and music, audio middleware, in-game code.</p>
+    <img class="intro__icon" src="images/icon-speaker.svg" alt="" width="40" height="59">
+  </section>
+
+  <section class="services" aria-labelledby="services-title">
+    <h2 id="services-title" class="visually-hidden">What we do</h2>
+
+    <article class="service">
+      <h3 class="bubble">Quality Check</h3>
+      <img class="service__icon" src="images/icon-speaker-headphones.svg" alt="" width="41" height="42" loading="lazy">
+      <div class="service__body">
+        <p class="service__lead">Are you sure it sounds as good as it should?</p>
+        <p>Indie teams and solo developers often create the sound and music themselves, but they often struggle with the technical side of sound. Is it balanced? Is it properly mixed? Does it sound properly on different systems?</p>
+        <p>We give your project a listen and send you a report on what's good and what needs improvement, with actionable suggestions that can be applied immediately.</p>
+        <a class="button">Tell me more <span aria-hidden="true">--&gt;</span></a>
+      </div>
+    </article>
+
+    <article class="service">
+      <h3 class="bubble">Creative sound design</h3>
+      <img class="service__icon" src="images/icon-synthesizer.svg" alt="" width="40" height="27" loading="lazy">
+      <div class="service__body">
+        <p class="service__lead">Anyone can give you the basics, we can give you an edge.</p>
+        <p>Handcrafted otherwordly sound effects combining synthesis and sampling for all the weird stuff that happens in your game, your imaginary futuristic racing cars, your dark witchcraft, your robot menace from outer space or whavever comes from your imagination. If it's weird, we're weird enough to know how it sounds.</p>
+        <a class="button">Prove it <span aria-hidden="true">--&gt;</span></a>
+      </div>
+    </article>
+
+    <article class="service">
+      <h3 class="bubble">Implementation</h3>
+      <img class="service__icon" src="images/icon-tv.svg" alt="" width="40" height="43" loading="lazy">
+      <div class="service__body">
+        <p class="service__lead">We put all the sounds in your game, ready to work.</p>
+        <p>Whether you already have the sounds or you need us to create them, we can also put them in your game. We build the whole audio system using FMOD Studio and putting it into your game, dealing with the in-engine coding side of the task too, properly mixed and balanced, so no matter what happens in your game, everything sounds on point.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <div class="how__header">
+      <img src="images/icon-sequencer.svg" alt="" width="40" height="40" loading="lazy">
+      <h2 id="how-title" class="label">How we work</h2>
+    </div>
+    <ol class="how__steps">
+      <li>We study your game and look for a sound style that fits.</li>
+      <li>We discuss our findings with the artistic director, to make sure we have "the style" right. We can't go further until we nail this stage.</li>
+      <li>We work on a list of the sound FX and interactive music that need to be done.</li>
+      <li>Production! We make our thing!</li>
+      <li>We put our stuff in FMOD and start testing in the game as soon as possible. Mixing is done in-game. We iterate this stage until it sounds right and it works right.</li>
+      <li>We deliver! All the assets, usually inside an FMOD build, ready to use.</li>
+    </ol>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="label label--large">How to find us</h2>
+    <div class="contact__body">
+      <div class="contact__text">
+        <p>Just throw us a good 'ole e-mail:</p>
+        <p>banana@niknak.es</p>
+      </div>
+      <img class="contact__image" src="images/gear-and-cables.svg" alt="" width="157" height="127" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Questions? Contact us at <span class="footer__email">banana<img src="images/icon-cube.svg" alt="@" width="21" height="21" loading="lazy">niknak.es</span></p>
+</footer>
+
+</body>
+</html>

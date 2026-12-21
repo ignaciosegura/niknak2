@@ -1,0 +1,24 @@
+# Nik Nak Studio
+
+> Nik Nak Studio is a creative sound design studio for video games. We offer audio services for upcoming games: quality checks, creative sound design and music, and audio implementation with FMOD. The studio starts working in January 2027.
+
+We cover the full path from idea to the finished product: sound design and music, audio middleware, and in-game code.
+
+## Services
+
+- **Quality Check**: Indie teams and solo developers often create the sound and music themselves but struggle with the technical side (balance, mixing, how it sounds on different systems). We listen to the project and send a report on what is good and what needs improvement, with actionable suggestions that can be applied immediately.
+- **Creative sound design**: Handcrafted, otherworldly sound effects combining synthesis and sampling: futuristic racing cars, dark witchcraft, robot menaces from outer space, or anything else a game needs.
+- **Implementation**: We build the whole audio system in FMOD Studio and integrate it into the game, including the in-engine coding, properly mixed and balanced.
+
+## How we work
+
+1. We study the game and look for a sound style that fits.
+2. We discuss our findings with the artistic director to get "the style" right before going further.
+3. We list the sound FX and interactive music that need to be done.
+4. Production.
+5. We put the work in FMOD and start testing in the game as soon as possible. Mixing is done in-game, iterating until it sounds right and works right.
+6. We deliver all the assets, usually inside an FMOD build, ready to use.
+
+## Contact
+
+- E-mail: banana@niknak.es
