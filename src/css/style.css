@@ -21,12 +21,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Encode Sans Condensed";
-  src: url("../fonts/EncodeSansCondensed-Black.ttf") format("truetype");
-  font-weight: 900;
-  font-display: swap;
-}
-@font-face {
   font-family: "Open Sans";
   src: url("../fonts/OpenSans-Italic.ttf") format("truetype");
   font-weight: 400;
@@ -46,11 +40,10 @@
   --font-text: "Encode Sans Condensed", "Arial Narrow", sans-serif;
   --font-tagline: "Open Sans", system-ui, sans-serif;
 
-  --fs-logo: 2.0625rem;    /* 33 px: logo ~230 px wide at 360 */
   --fs-tagline: 0.8125rem; /* 13 px */
   --fs-hero: 1.25rem;      /* 20 px */
   --fs-intro: 1rem;        /* 16 px */
-  --fs-body: 0.75rem;      /* 12 px (deferred: too small) */
+  --fs-body: 0.875rem;     /* 14 px (mockup: 12 px, too small) */
   --fs-button: 1rem;       /* 16 px */
   --fs-bubble: 1.25rem;    /* 20 px */
   --fs-label: 1.25rem;     /* 20 px */
@@ -82,6 +75,8 @@ h1, h2, h3, p, ol { margin: 0; }
 img, video { display: block; max-width: 100%; height: auto; }
 strong { font-weight: 700; }
 
+.nowrap { white-space: nowrap; }
+
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -95,7 +90,6 @@ strong { font-weight: 700; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  aspect-ratio: 9 / 10;          /* 360 x 400; grows if the text needs more room */
   color: var(--white);
   background: var(--black);
   overflow: hidden;
@@ -129,18 +123,21 @@ strong { font-weight: 700; }
 }
 
 .logo {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--fs-logo);
-  line-height: 1;
+  margin-top: 0.25rem;
 }
+
+/* logo image at y 28 */
+.logo img {
+  width: 14.375rem;
+}
+
+/* 230 px; custom shapes from the mockup, not live text */
 
 .tagline {
   font-family: var(--font-tagline);
   font-style: italic;
   font-size: var(--fs-tagline);
   line-height: 1.2;
-  margin-top: -0.125rem;
   color: var(--orange);
 }
 
@@ -286,8 +283,9 @@ strong { font-weight: 700; }
   padding: 2.25rem 0.75rem;        /* text is ~320 px wide; narrower padding avoids an early wrap */
   background: var(--black);
   color: var(--white);
-  font-weight: 900;
+  font-weight: 500;
   font-size: var(--fs-footer);
+  letter-spacing: 0.025em;
   line-height: 1.375rem;
   text-align: center;
 }

@@ -24,23 +24,23 @@ All fonts are SIL OFL. Local test uses the original TTF files in `src/fonts/`.
 
 | Font | Use |
 |---|---|
-| Righteous | Logo, speech-bubble titles, section title labels |
+| Righteous | Speech-bubble titles, section title labels (the logo is custom vector shapes based on it, not the font) |
 | Open Sans Italic | Hero tagline |
-| Encode Sans Condensed (Medium 500, Bold 700, Black 900) | All other text (hero, intro, body, buttons, footer) |
+| Encode Sans Condensed (Medium 500, Bold 700) | All other text (hero, intro, body, buttons, footer) |
 
 Sizes at 360 px (mockup), all with line-height 1.25 unless noted. Defined as custom properties in `src/css/style.css`:
 
 | Element | Font | Size |
 |---|---|---|
-| Logo "NIK NAK studio" | Righteous | 33 px (line-height 1) |
+| Logo "NIK NAK studio" | Custom shapes (modified Righteous), SVG `src/images/logo.svg`, never live text | 230 × 25 px |
 | Tagline | Open Sans Italic | 13 px, orange |
 | Hero text | Encode Sans Condensed 500/700 | 20 px |
 | Intro text | Encode Sans Condensed 700 | 16 px, blue |
-| Body text, list | Encode Sans Condensed 500 (lead line 700) | 12 px (**too small, deferred**: 14-16 px suggested) |
+| Body text, list | Encode Sans Condensed 500 (lead line 700) | 14 px (mockup has 12 px; enlarged for readability) |
 | Buttons | Encode Sans Condensed 700 | 16 px, orange |
 | Speech-bubble titles | Righteous | 20 px, blue |
 | Title labels | Righteous | 20 px ("How we work"), 24 px ("How to find us") |
-| Footer | Encode Sans Condensed 900 | 16 px, white |
+| Footer | Encode Sans Condensed 500, letter-spacing 0.025em | 16 px, white (900 in the mockup was hard to read) |
 
 Gotham is no longer used.
 
@@ -49,7 +49,7 @@ Gotham is no longer used.
 - 1 mockup unit = 1 CSS px. Text reflows; sizes are not scaled with `vw`.
 - Section backgrounds 100% wide. 20 px side gutters.
 - Icon column 40 px (x 20-60), text column x 80-340.
-- Hero 360 × 400 (9:10), fallback image cropped centered.
+- Hero 360 × 400 in the mockup, fallback image cropped centered. No `aspect-ratio` (too tall on wider devices); height comes from its content.
 - Footer content horizontally centered, fixed width.
 - Spacing: paragraphs 12 px apart; sections ~40 px vertical padding; 40 px between service blocks.
 

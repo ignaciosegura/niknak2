@@ -21,7 +21,7 @@ This file is the source of truth for project rules and decisions. Update it when
 ### Hero video delivery
 
 - **One video file**, 16:9 master (e.g. 1280×720 or 1920×1080). No separate mobile version.
-- Cropping is done purely in **CSS**: the hero container has responsive rules (a **9:10** container on mobile, 360 × 400 in the mockup; wider on desktop) and the `<video>` uses `object-fit: cover` with `object-position: center`, so the sides are cropped on small screens. Keep the important action in the center square of the frame.
+- Cropping is done purely in **CSS**: the hero container has responsive rules (360 × 400 in the mobile mockup; wider on desktop). **No `aspect-ratio` on the hero**: it made the hero too tall on slightly wider devices (Galaxy Note, iPad Mini); its height comes from its content and the `<video>` uses `object-fit: cover` with `object-position: center`, so the sides are cropped on small screens. Keep the important action in the center square of the frame.
 - The video is **20 seconds** long (loops). Size matters: target roughly 3-5 MB total (about 1.5-2 Mbps at 720p), and check it on throttled mobile connections.
 - Markup: `<video muted loop playsinline poster="...">` with the poster image so the hero paints immediately.
 - **Accessibility:** users with `prefers-reduced-motion: reduce` get a **static image** instead of the video (image supplied by the user, stored in `src/images/`). The video must not even download for them. A tiny inline script checks `matchMedia('(prefers-reduced-motion: reduce)')` before setting the video `src` and calling `play()`; otherwise only the static image is shown. Without JS, the static image is shown.

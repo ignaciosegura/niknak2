@@ -11,7 +11,6 @@
 
 ## Deal with later
 - **Contrast (WCAG AA)**: orange button text on grey (~2.3:1); blue #0080FF text on white and white on blue labels (~3.8:1).
-- **Body font size**: 12 px body text is small for mobile (14-16 px suggested).
 - **Email scrambling**: `banana@niknak.es` is plain text (contact section and footer); protect it from scrapers later.
 - **Buttons** ("Tell me more", "Prove it"): go nowhere for now; decide destinations.
 - **Gear and cables illustration**: contains two embedded PNGs by mistake; used as-is until the user provides a clean vector export.
