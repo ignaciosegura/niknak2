@@ -13,6 +13,7 @@ Extracted from `mockups/Mobile 360CSSpx.svg`.
 | Grey | `#D8D8D8` (rgb 216,216,216) | Services and "How to find us" backgrounds (was `#DBDCDE`) |
 | Black | `#000000` | Footer background, body text |
 | White | `#FFFFFF` | Hero text, speech-bubble backgrounds, section backgrounds, text on black/blue |
+| Dark Orange | `#9A3100` | (rgb 154,49,0) | Buttons' borders |
 
 Notes:
 - The hero background is a photo with a dark shade over it (CSS gradient).
