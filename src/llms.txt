@@ -8,6 +8,7 @@ We cover the full path from idea to the finished product: sound design and music
 
 - **Quality Check**: Indie teams and solo developers often create the sound and music themselves but struggle with the technical side (balance, mixing, how it sounds on different systems). We listen to the project and send a report on what is good and what needs improvement, with actionable suggestions that can be applied immediately.
 - **Creative sound design**: Handcrafted, otherworldly sound effects combining synthesis and sampling: futuristic racing cars, dark witchcraft, robot menaces from outer space, or anything else a game needs.
+  A showcase video (with sound) opens from the "Prove it" button: [sfx reel](video/sfx-reel-v1-720.mp4).
 - **Implementation**: We build the whole audio system in FMOD Studio and integrate it into the game, including the in-engine coding, properly mixed and balanced.
 
 ## How we work
