@@ -1,6 +1,6 @@
 # Plan: replace temporary raster illustrations with vectors
 
-**Status: APPROVED (2026-12-22).** Not implemented yet; code only when the user asks.
+**Status: DONE (2026-12-22).** Optimized sizes: gear-and-cables 41.6 KB, icon-synthesizer 15.3 KB, illustration-mic 6.3 KB raw; pixel-compared against the originals (only anti-aliasing differences, largest 0.13% on icon-tv).
 
 ## Goal
 The updated mockups (2026-12-22) contain no embedded rasters at all. Replace the temporary raster stand-ins on the site with clean vector SVGs extracted from the mockups, take the new synthesizer export (dotted line now a native SVG dash), and optimize all the SVG icons.

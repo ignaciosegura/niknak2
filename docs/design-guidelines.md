@@ -124,5 +124,9 @@ For each block, add a short "structure and behavior" note under a heading here, 
 ### 5. Measurements
 The SVG is the source for sizes and spacing. Take them from the file (artboard units); record the ones that become design tokens (font sizes, gaps, radii) in this document. Artboard width = viewport width unless stated otherwise.
 
+### 6. Export settings
+- Export at **72 DPI** so 1 unit = 1 CSS px (a 300 DPI export scales everything ×4.1667).
+- Dashed/dotted lines must be plain centered strokes with constant width so they export as `stroke-dasharray`, not as rasters or many small shapes.
+
 ### Block notes
 _(none yet; add them here as mockups are restructured)_

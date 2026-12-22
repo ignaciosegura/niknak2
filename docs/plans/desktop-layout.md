@@ -40,7 +40,7 @@ Buttons on desktop: **filled orange `#FF5200`, dark orange `#9A3100` border (~3 
 - **Checks**: headless Chrome screenshots at 1920 against a render of the mockup, plus the intermediate widths, and the mobile layout unchanged at 360/320.
 
 ## Files affected
-`src/index.html` (small structural additions only), `src/css/style.css`, `src/images/mic-temp.webp` (temporary), `docs/design-guidelines.md`, `docs/status.md`, `docs/backlog.md`, `AGENTS.md`.
+`src/index.html` (small structural additions only), `src/css/style.css`, `src/images/illustration-mic.svg`, `docs/design-guidelines.md`, `docs/status.md`, `docs/backlog.md`, `AGENTS.md`.
 
 ## Decisions (from user feedback, 2026-12-21)
 1. **Hero height**: fills the viewport height, max 1080 px (`height: min(100svh, 1080px)`, with a `100vh` fallback); no fixed ratio. On short screens the hero content must still fit: hero text sizes scale down with the viewport, and the hero never gets shorter than its content.
@@ -64,7 +64,7 @@ Approved by the user on 2026-12-21. Implemented and closed on 2026-12-21.
 - Services buttons line up at the bottom of the row (`margin-top: auto` in a flex column).
 - Workflow: `<ol>` kept; circles via `li::before` (CSS counter), arrows via `li::after` (line gradient + inline SVG arrowhead). The arrow after step 3 is hidden in the 3 × 2 layout.
 - Contact: `.contact__body` uses `display: contents` on desktop so the label, text and illustration share one 2-column grid (560 : 1040).
-- Microphone: `src/images/mic-temp.webp` (83 × 156, lossless, 6 KB), extracted from the mockup PNG; hidden on mobile (`display: none` + `loading="lazy"`, so it isn't downloaded).
+- Microphone: `src/images/illustration-mic.svg` (83 × 156, vector; replaced the temporary `mic-temp.webp` on 2026-12-22); hidden on mobile (`display: none` + `loading="lazy"`, so it isn't downloaded).
 - HTML changes: modifier classes `service--qa`, `service--sound`, `service--impl`; the synth icon and microphone are wrapped in `div.service__icon`; `label--large` removed (both labels 24 px on mobile).
 - Mobile changes: new button style (filled orange, dark orange border, white text), labels 24 px, content centered at max 640 px up to 1023 px.
 - Checked in headless Chrome at 1920 (against the mockup), 1366, 1280, 1024, 800, and 360/320 (via iframes, since headless Chrome windows can't be narrower than ~500 px).

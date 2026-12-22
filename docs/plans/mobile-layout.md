@@ -54,7 +54,7 @@ Ignore: `Synth icons` (empty group), `section background` rects (used only as se
 - Emails stay plain text (scrambling later).
 - `maschine+aloy.webp` is the hero fallback, cropped centered.
 - Reels in the gear illustration: static.
-- Raster images inside "gear and cables": used as-is; clean version to come.
+- "Gear and cables": replaced on 2026-12-22 by the clean vector export (see plans/vector-illustrations.md).
 - `Synth icons` group ignored.
 - Hidden `<h2>` "What we do" added.
 - Gotham dropped; Encode Sans Condensed replaces it (also in the footer). Open Sans Italic for the tagline.
