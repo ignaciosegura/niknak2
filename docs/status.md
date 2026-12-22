@@ -6,6 +6,7 @@
 | Desktop layout (from `mockups/Desktop FullHD.svg`) | [plans/desktop-layout.md](plans/desktop-layout.md) | Finished (2026-12-21): local proof of concept |
 | Hero video | - | Done in the mobile layout (video + reduced-motion/no-JS static image) |
 | Service videos (popup player) | [plans/service-videos.md](plans/service-videos.md) | Draft, awaiting approval |
+| Vector illustrations (replace temporary rasters, SVG optimization) | [plans/vector-illustrations.md](plans/vector-illustrations.md) | Approved (2026-12-22), not started |
 | Audio reels | - | Not in mobile mockup |
 | Cavalry animations | - | Not in mobile mockup |
 | Deploy script | - | Decided in AGENTS.md |
