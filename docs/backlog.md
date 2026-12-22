@@ -4,6 +4,8 @@ Pending tasks not covered by an active plan. Each one gets its own plan in `docs
 
 ## Waiting for input
 - **Navigation, audio reels, Cavalry animations**: not designed yet (not in the mobile mockup).
+- **Quality Check video**: wire the "Tell me more" button (`href` + `data-video`) once `service-qa-1080.mp4` exists; add posters (`data-poster`) for both videos; the sound design button currently uses the 720p `sfx-reel-v1-720.mp4`.
+- **Real-device tests** of the video popup (Android fullscreen/landscape, iPhone, keyboard).
 - **Implementation button and video**: third service video (planned in [plans/service-videos.md](plans/service-videos.md)), pending the video itself.
 
 - **Mockup fixes (user)**: mobile "How we work" label is 24 px (not 20); empty groups (`icon: sequencer`, `title: find us`, `subtitle: implementation`, `Synth icons`) in the desktop file.

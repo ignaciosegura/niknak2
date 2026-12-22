@@ -1,12 +1,13 @@
 # Plan: service videos (popup player)
 
-**Status: DRAFT (2026-12-21).** Awaiting user approval. No code until approved.
+**Status: APPROVED (2026-12-22).** Implemented as a local proof of concept: popup + mobile fullscreen in `src/index.html` and `src/css/style.css`. Only the Creative sound design button is wired (to `video/sfx-reel-v1-720.mp4`, 720p, no poster yet); the Quality Check button waits for its video. Real-device checks pending.
 
 ## Goal
 The buttons in the Services section ("Tell me more", "Prove it") open a showcase video in a popup. No YouTube, no Vimeo, no third-party player: the videos are self-hosted and played with the browser's native player.
 
 ## Decided with the user
-- **Popup** over the page. Its visual design comes later from the user; until then it gets a minimal, neutral placeholder style (see "Placeholder style").
+- **Popup** over the page, **desktop only**. Design: `mockups/video overlay.svg` (see "Overlay design"). On mobile there is no overlay: the video goes straight to fullscreen.
+- **Playhead/controls: the browser's default** (`<video controls>`), for now. No custom UI.
 - **Up to three videos**, two for now (Quality Check, Creative sound design). Implementation gets a button and a video later. Each is **30 s to 1 min**.
 - **Mobile:** the video tries to go **fullscreen in landscape**.
 
@@ -36,8 +37,16 @@ The buttons in the Services section ("Tell me more", "Prove it") open a showcase
 - **Reduced motion (agreed):** the video never autoplays inside the popup for users with `prefers-reduced-motion: reduce`; it opens paused with the poster, and they press play.
 - **Captions (agreed):** none. The videos have no speech.
 
-### Placeholder style (until the user's design)
-- Dark translucent backdrop, video centered at up to 90% of the viewport width/height keeping 16:9, plain close button (×, with `aria-label="Close video"`) in the top-right corner. Uses existing palette tokens only. Recorded as temporary in `docs/design-guidelines.md`.
+### Overlay design (from `mockups/video overlay.svg`, 1920 × 1080 viewport, desktop)
+- **Backdrop:** covers the whole viewport, dark at **90% opacity**, with **32 px rounded corners** (the mockup shows the rounded shape; as a `<dialog>` this is a full-viewport box with `border-radius: 32px`, the page visible only through the 10% transparency).
+- **Video area:** 16:9, **1720 × 967.5** at x=100, y=56.25, i.e. **inset 100 px left/right (~5.2% of width) and 56.25 px top/bottom (~5.2% of height)**, centered. Implemented as `width: min(calc(100vw - 200px), calc((100vh - 112.5px) * 16 / 9))` so it keeps 16:9 on any desktop window. Also drawn at 90% opacity (letterbox colour behind the video).
+- **Controls:** browser default, overlaid at the bottom of the video area (the mockup's grey bar is only a placeholder, 1680 × 40 at y=960).
+- **Backdrop and video-area colour:** black `#000000` (the SVG default fill, from the palette) at 90% opacity.
+- **Close button:** round, **40 px** diameter, orange `#FF5200` with a 2 px Dark Orange `#9A3100` outline and a white ×. Centre at (1880, 40) in the 1920 × 1080 mockup, i.e. **top-right corner of the overlay, outside the video area**, 40 px from the top and right edges. `aria-label="Close video"`. Positioned relative to the overlay, so it stays in the corner at any window size.
+
+### Desktop vs mobile
+- **Desktop** (`(pointer: fine)` or width ≥ 1024 px): the `<dialog>` overlay above.
+- **Mobile** (`(pointer: coarse) and (max-width: 1023px)`): the dialog is not shown. The click goes to the fullscreen path below, using a video element kept inside the (closed-looking) dialog or a hidden one; the implementation detail is decided while coding, the user-visible result is just the native fullscreen player.
 
 ### Export settings (DaVinci Resolve)
 Deliver page → Render Settings → **Custom Export**.
@@ -80,10 +89,10 @@ Deliver page → Render Settings → **Custom Export**.
 
 ## Files affected
 - `src/index.html`: button `href`/`data-*` attributes, the `<dialog>`, the script.
-- `src/css/style.css`: dialog placeholder styles.
+- `src/css/style.css`: dialog overlay styles (from the mockup).
 - `src/video/`, `src/images/`: the videos and posters (supplied by the user).
 - `src/llms.txt`: mention the showcase videos.
-- `docs/design-guidelines.md`, `docs/status.md`, `docs/backlog.md`, `AGENTS.md` (decisions, once approved).
+- `docs/design-guidelines.md` (overlay design above), `docs/status.md`, `docs/backlog.md`, `AGENTS.md` (decisions, once approved).
 
 ## Checks
 - Keyboard only: open with Enter, controls reachable with Tab, Esc closes, focus returns to the button.
