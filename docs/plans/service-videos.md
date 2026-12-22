@@ -38,10 +38,10 @@ The buttons in the Services section ("Tell me more", "Prove it") open a showcase
 - **Captions (agreed):** none. The videos have no speech.
 
 ### Overlay design (from `mockups/video overlay.svg`, 1920 × 1080 viewport, desktop)
-- **Backdrop:** covers the whole viewport, dark at **90% opacity**, with **32 px rounded corners** (the mockup shows the rounded shape; as a `<dialog>` this is a full-viewport box with `border-radius: 32px`, the page visible only through the 10% transparency).
-- **Video area:** 16:9, **1720 × 967.5** at x=100, y=56.25, i.e. **inset 100 px left/right (~5.2% of width) and 56.25 px top/bottom (~5.2% of height)**, centered. Implemented as `width: min(calc(100vw - 200px), calc((100vh - 112.5px) * 16 / 9))` so it keeps 16:9 on any desktop window. Also drawn at 90% opacity (letterbox colour behind the video).
+- **Backdrop:** covers the whole viewport, **opaque black**, with **32 px rounded corners** (the mockup shows the rounded shape; as a `<dialog>` this is a full-viewport box with `border-radius: 32px`).
+- **Video area:** 16:9, **1720 × 967.5** at x=100, y=56.25, i.e. **inset 100 px left/right (~5.2% of width) and 56.25 px top/bottom (~5.2% of height)**, centered. Implemented as `width: min(calc(100vw - 200px), calc((100vh - 112.5px) * 16 / 9))` so it keeps 16:9 on any desktop window. Also opaque black (letterbox colour behind the video).
 - **Controls:** browser default, overlaid at the bottom of the video area (the mockup's grey bar is only a placeholder, 1680 × 40 at y=960).
-- **Backdrop and video-area colour:** black `#000000` (the SVG default fill, from the palette) at 90% opacity.
+- **Backdrop and video-area colour:** black `#000000` (the SVG default fill, from the palette), **opaque** (translucency was distracting; changed 2026-12-22).
 - **Close button:** round, **40 px** diameter, orange `#FF5200` with a 2 px Dark Orange `#9A3100` outline and a white ×. Centre at (1880, 40) in the 1920 × 1080 mockup, i.e. **top-right corner of the overlay, outside the video area**, 40 px from the top and right edges. `aria-label="Close video"`. Positioned relative to the overlay, so it stays in the corner at any window size.
 
 ### Desktop vs mobile

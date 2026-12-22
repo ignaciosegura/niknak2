@@ -132,6 +132,6 @@ The SVG is the source for sizes and spacing. Take them from the file (artboard u
 _(none yet; add them here as mockups are restructured)_
 
 ## Service video overlay (desktop, from `mockups/video overlay.svg`)
-- Full-viewport overlay, black at 90% opacity, 32 px rounded corners. Video area 16:9, inset 100 px left/right and ~56 px top/bottom at 1920 × 1080, scaled to fit smaller windows. Browser-default video controls.
+- Full-viewport overlay, opaque black, 32 px rounded corners. Video area 16:9, inset 100 px left/right and ~56 px top/bottom at 1920 × 1080, scaled to fit smaller windows. Browser-default video controls.
 - Close button: 40 px circle, orange `#FF5200`, 2 px `#9A3100` outline, white ×, top-right corner of the overlay (40 px from top and right edges to its centre).
 - Mobile: no overlay; the video opens in native fullscreen.
