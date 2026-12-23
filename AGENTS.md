@@ -123,4 +123,4 @@ Record the final decisions here once agreed.
 - Performance: heavy media (video, audio, animations) must not block first render; lazy-load below the fold.
 - Keep dependencies minimal and justified.
 - Confirm with the user before major architectural decisions.
-- **Local server: whenever one is needed, use the npm `http-server`** (installed globally; not a project dependency): `http-server src -a 127.0.0.1 -p 8000 -c-1` (`-c-1` disables caching). Don't use Python's or other servers. The page needs a server: opened straight from disk, the Lottie JSON does not load.
+- **Local server: whenever one is needed, use the npm `http-server`** (installed globally; not a project dependency): run **`npm start`** (runs `http-server src -a 127.0.0.1 -p 8000 -c-1`; `-c-1` disables caching). Don't use Python's or other servers. The page needs a server: opened straight from disk, the Lottie JSON does not load.

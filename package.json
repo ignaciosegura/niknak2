@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "start": "http-server src -a 127.0.0.1 -p 8000 -c-1",
     "deploy": "node --env-file=.env scripts/deploy.js",
     "svg": "node scripts/optimize-svg.js"
   },
