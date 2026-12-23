@@ -41,7 +41,10 @@
   <section class="intro" aria-label="Introduction">
     <img class="intro__icon" src="images/icon-talking-speaker.svg" alt="" width="40" height="59">
     <p class="intro__text">We cover the full path from idea to the finished product. Sound design and music, audio middleware, in-game code.</p>
-    <img class="intro__icon" src="images/icon-speaker.svg" alt="" width="40" height="59">
+    <div class="intro__icon speaker" aria-hidden="true">
+      <img src="images/icon-speaker.svg" alt="" width="40" height="59">
+      <div class="speaker__anim"></div>
+    </div>
   </section>
 
   <section class="services" aria-labelledby="services-title">
@@ -118,6 +121,43 @@
   </button>
   <video class="video-dialog__video" controls playsinline preload="none"></video>
 </dialog>
+
+<script>
+  // Animated speaker: player and JSON load only near the viewport, never with reduced motion.
+  // The static image stays until the animation has rendered (and if anything fails).
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+    var box = document.querySelector('.speaker');
+    var visible = false, requested = false, ready = false, anim;
+
+    function load() {
+      var script = document.createElement('script');
+      script.src = 'js/lottie_light.min.js';
+      script.onload = function () {
+        anim = lottie.loadAnimation({
+          container: box.querySelector('.speaker__anim'),
+          renderer: 'svg',
+          loop: true,
+          autoplay: false,
+          path: 'animations/intro-speaker-v1.json'
+        });
+        anim.addEventListener('DOMLoaded', function () {
+          ready = true;
+          box.classList.add('speaker--ready');
+          anim.goToAndStop(80, true); // tweeter closed, like the static image
+          if (visible) anim.play();
+        });
+      };
+      document.head.appendChild(script);
+    }
+
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (visible && !requested) { requested = true; load(); }
+      if (ready) { if (visible) anim.play(); else anim.pause(); }
+    }, { rootMargin: '100px' }).observe(box);
+  })();
+</script>
 
 <script>
   // Service videos: popup on desktop, native fullscreen on mobile. Nothing downloads before a click.

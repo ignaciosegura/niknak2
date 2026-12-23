@@ -11,6 +11,7 @@ Pending tasks not covered by an active plan. Each one gets its own plan in `docs
 - **Mockup fixes (user)**: mobile "How we work" label is 24 px (not 20); empty groups (`icon: sequencer`, `title: find us`, `subtitle: implementation`, `Synth icons`) in the desktop file.
 
 ## Design / accessibility
+- **Animate the left (talking) speaker** in the intro section, later (user). Reuse the player and loader from [plans/intro-speaker-animation.md](plans/intro-speaker-animation.md); the script currently handles one animation.
 - **Contrast (WCAG AA fails)**: white button text on orange (~3.2:1, fails at the 16 px mobile size; OK at 20 px bold on desktop); blue `#0080FF` text on white and white text on blue labels (~3.8:1) at small/medium sizes.
 - **Hero height**: since `aspect-ratio` was removed, the hero is ~332 px tall at 360 px (mockup: 400 px). Possible fix: `min-height: 25rem` on `.hero`. Pending user decision.
 - **Reels in the illustration**: static for now; possibly animated (Cavalry) later.

@@ -167,6 +167,12 @@ strong { font-weight: 700; }
   color: var(--blue);
 }
 
+/* Animated speaker: the static image sizes the box, the animation sits on top. */
+.speaker { position: relative; }
+.speaker img { display: block; width: 100%; height: auto; }
+.speaker__anim { position: absolute; inset: 0; }
+.speaker--ready img { visibility: hidden; }
+
 /* ---------- Services ---------- */
 .services {
   background: var(--grey);
