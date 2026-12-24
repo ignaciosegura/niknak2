@@ -12,7 +12,7 @@
 
   Assets stay in src/: images/icon-talking-speaker.svg, images/icon-speaker.svg,
   animations/intro-talking-speaker-v1.json, animations/intro-speaker-v1.json,
-  js/lottie_light.min.js. The animation code ("Animated speakers") is still in
+  js/lottie_light.min.js. The animation code ("Lottie animations") is still in
   src/js/main.js. Opened from here, this page shows the static images only.
 -->
 <html lang="en">
@@ -43,10 +43,10 @@
 }
 
 /* Animated speaker: the static image sizes the box, the animation sits on top. */
-.speaker { position: relative; }
-.speaker img { display: block; width: 100%; height: auto; }
-.speaker__anim { position: absolute; inset: 0; }
-.speaker--ready img { visibility: hidden; }
+.lottie { position: relative; }
+.lottie img { display: block; width: 100%; height: auto; }
+.lottie__anim { position: absolute; inset: 0; }
+.lottie--ready img { visibility: hidden; }
 
 @media (min-width: 64em) {
   :root {
@@ -69,14 +69,14 @@
 <body>
 
   <section class="intro" aria-label="Introduction">
-    <div class="intro__icon speaker" aria-hidden="true" data-anim="animations/intro-talking-speaker-v1.json" data-frame="0">
+    <div class="intro__icon lottie" aria-hidden="true" data-anim="animations/intro-talking-speaker-v1.json" data-frame="0">
       <img src="../../src/images/icon-talking-speaker.svg" alt="" width="40" height="59">
-      <div class="speaker__anim"></div>
+      <div class="lottie__anim"></div>
     </div>
     <p class="intro__text">We cover the full path from idea to the finished product. Sound design and music, audio middleware, in-game code.</p>
-    <div class="intro__icon speaker" aria-hidden="true" data-anim="animations/intro-speaker-v1.json" data-frame="80">
+    <div class="intro__icon lottie" aria-hidden="true" data-anim="animations/intro-speaker-v1.json" data-frame="80">
       <img src="../../src/images/icon-speaker.svg" alt="" width="40" height="59">
-      <div class="speaker__anim"></div>
+      <div class="lottie__anim"></div>
     </div>
   </section>
 

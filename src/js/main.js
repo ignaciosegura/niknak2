@@ -8,7 +8,7 @@
   if (p && p.catch) p.catch(function () {});
 })();
 
-// Animated speakers: player and JSON load only near the viewport, never with reduced motion.
+// Lottie animations: player and JSON load only near the viewport, never with reduced motion.
 // The static image stays until the animation has rendered (and if anything fails).
 // data-frame is the frame that matches the static image.
 (function () {
@@ -24,12 +24,12 @@
     if (window.lottie) done(); else player.addEventListener('load', done);
   }
 
-  document.querySelectorAll('.speaker').forEach(function (box) {
+  document.querySelectorAll('.lottie').forEach(function (box) {
     var visible = false, requested = false, ready = false, anim;
 
     function start() {
       anim = lottie.loadAnimation({
-        container: box.querySelector('.speaker__anim'),
+        container: box.querySelector('.lottie__anim'),
         renderer: 'svg',
         loop: true,
         autoplay: false,
@@ -37,7 +37,7 @@
       });
       anim.addEventListener('DOMLoaded', function () {
         ready = true;
-        box.classList.add('speaker--ready');
+        box.classList.add('lottie--ready');
         anim.goToAndStop(Number(box.dataset.frame), true);
         if (visible) anim.play();
       });

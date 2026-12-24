@@ -196,6 +196,11 @@ strong { font-weight: 700; }
 .service__icon img { width: 100%; }
 .service__mic { display: none; }   /* desktop only (no room on mobile) */
 
+/* Lottie animation: the static image sizes the box, the animation sits on top. */
+.lottie { position: relative; }
+.lottie__anim { position: absolute; inset: 0; }
+.lottie--ready img { visibility: hidden; }
+
 .service__body p + p { margin-top: 0.75rem; }
 .service__lead { font-weight: 700; }
 
