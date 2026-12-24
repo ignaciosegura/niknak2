@@ -1,6 +1,6 @@
 # Plan: animated talking speaker in the intro section
 
-**Status: DRAFT (2026-12-24).** Lottie file exported and checked; page code awaits approval.
+**Status: DONE (2026-12-24).** Approved and implemented; not committed or deployed. Checked in headless Chrome at 500 and 1920 px: both boxes keep their size, one player load, nothing loads with reduced motion. Pause off screen and real devices not tested.
 
 ## Goal
 Replace the static left-hand speaker of the intro section (`src/images/icon-talking-speaker.svg`) with the looped Cavalry animation `raging speaker mouth short`.
@@ -15,7 +15,7 @@ The raw Cavalry export renders wrong, so the file was edited after export:
 
 A new export from Cavalry needs the same edits again.
 
-## Page changes (to approve)
+## Page changes
 - `src/index.html`: wrap the left icon like the right one (`div.intro__icon.speaker` with the static `<img>` and an empty `.speaker__anim`, `aria-hidden="true"`).
 - Same file, inline script: handle every `.speaker` instead of one. Each takes its JSON path and start frame from `data-` attributes (right: frame 80, left: frame 0). The player is loaded once and shared. Lazy loading, reduced motion, off-screen pause and static fallback stay as they are.
 - `src/css/style.css`: no change expected.
