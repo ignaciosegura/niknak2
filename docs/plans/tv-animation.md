@@ -1,6 +1,6 @@
 # Plan: animated TV in the Implementation service
 
-**Status: DONE (2026-12-24).** Approved and implemented; not committed or deployed.
+**Status: DONE (2026-12-24).** Approved, implemented, checked in Firefox by the user and committed; not deployed.
 
 ## Goal
 Replace the static TV icon (`src/images/icon-tv.svg`) with the looped Cavalry composition `scrambled TV`, as Lottie.
