@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  Stored section: Intro (two animated speakers around the intro text).
+  Removed from the site on 2026-12-24; kept for possible reuse.
+
+  To reuse:
+  1. Paste the <section> into src/index.html (it sat between the hero and
+     "services"), changing "../../src/images/" back to "images/".
+  2. Paste the rules in <style> into src/css/style.css (the @media rules go
+     inside the existing desktop block).
+  3. Add its text back to src/llms.txt.
+
+  Assets stay in src/: images/icon-talking-speaker.svg, images/icon-speaker.svg,
+  animations/intro-talking-speaker-v1.json, animations/intro-speaker-v1.json,
+  js/lottie_light.min.js. The animation code ("Animated speakers") is still in
+  src/js/main.js. Opened from here, this page shows the static images only.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stored section: Intro</title>
+  <!-- Preview only: fonts, tokens and base rules of the site -->
+  <link rel="stylesheet" href="../../src/css/style.css">
+  <style>
+:root {
+  --fs-intro: 1rem;        /* 16 px */
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: var(--icon-col) 1fr var(--icon-col);
+  column-gap: var(--col-gap);
+  align-items: start;
+  padding: 2.5rem var(--pad-x);
+}
+.intro__text {
+  font-size: var(--fs-intro);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--blue);
+}
+
+/* Animated speaker: the static image sizes the box, the animation sits on top. */
+.speaker { position: relative; }
+.speaker img { display: block; width: 100%; height: auto; }
+.speaker__anim { position: absolute; inset: 0; }
+.speaker--ready img { visibility: hidden; }
+
+@media (min-width: 64em) {
+  :root {
+    --fs-intro: max(1.375rem, calc(48 * var(--u)));
+  }
+
+  /* ---------- Intro ---------- */
+  .intro {
+    grid-template-columns: calc(160 * var(--u)) 1fr calc(160 * var(--u));
+    column-gap: calc(160 * var(--u));
+    align-items: center;
+    padding-top: calc(164 * var(--u));
+    padding-bottom: calc(161 * var(--u));
+  }
+  .intro__icon { width: 100%; }
+  .intro__text { max-width: 20em; }
+}
+  </style>
+</head>
+<body>
+
+  <section class="intro" aria-label="Introduction">
+    <div class="intro__icon speaker" aria-hidden="true" data-anim="animations/intro-talking-speaker-v1.json" data-frame="0">
+      <img src="../../src/images/icon-talking-speaker.svg" alt="" width="40" height="59">
+      <div class="speaker__anim"></div>
+    </div>
+    <p class="intro__text">We cover the full path from idea to the finished product. Sound design and music, audio middleware, in-game code.</p>
+    <div class="intro__icon speaker" aria-hidden="true" data-anim="animations/intro-speaker-v1.json" data-frame="80">
+      <img src="../../src/images/icon-speaker.svg" alt="" width="40" height="59">
+      <div class="speaker__anim"></div>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -115,6 +115,7 @@ Record the final decisions here once agreed.
   - One plan document per task or feature (e.g. `docs/plans/hero-video.md`), stating goal, approach, files affected, open questions and approval status (draft / approved).
   - An implementation status document (e.g. `docs/status.md`) tracking what is planned, in progress and done. Update it as work progresses and whenever a plan is approved or completed.
   - A backlog (`docs/backlog.md`) with pending tasks not covered by an active plan. When a plan is finished, its leftover items move there.
+- **Dropped sections live in `docs/sections/`**: storage for sections removed from the site that may be reused in a later version. One self-contained HTML file per section (e.g. `docs/sections/intro.html`) holding both its markup and its CSS (in a `<style>` block), with a header comment saying where it sat, how to put it back and which assets and scripts it uses. Their assets stay where they are unless the user says otherwise. Stored: `intro.html` (the two animated speakers and intro text, removed 2026-12-24; its assets and the speaker code in `main.js` are kept, the user has other uses planned for the assets).
 - **Design information lives in `docs/design-guidelines.md`** (palette, typography, spacing, components). Record every future design decision there.
 - Keep plans and status in sync with `AGENTS.md`: decisions made in a plan are recorded here once agreed.
 

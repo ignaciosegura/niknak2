@@ -9,6 +9,7 @@
 | Vector illustrations (replace temporary rasters, SVG optimization) | [plans/vector-illustrations.md](plans/vector-illustrations.md) | Finished (2026-12-22): mic, gear-and-cables and synth extracted as vectors; all SVGs optimized |
 | Intro speaker animation (Lottie) | [plans/intro-speaker-animation.md](plans/intro-speaker-animation.md) | Finished (2026-12-23): local, not deployed |
 | Intro talking speaker animation (Lottie) | [plans/intro-talking-speaker-animation.md](plans/intro-talking-speaker-animation.md) | Finished (2026-12-24): local, not deployed |
+| Intro section removal | - | Done (2026-12-24): stored in [sections/intro.html](sections/intro.html), assets kept; local, not deployed |
 | Audio reels | - | Not in mobile mockup |
 | Cavalry animations | - | Not in mobile mockup |
 | Deploy script | - | Decided in AGENTS.md |

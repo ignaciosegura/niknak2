@@ -8,7 +8,7 @@ Extracted from `mockups/Mobile 360CSSpx.svg`.
 
 | Name | Value | Use |
 |---|---|---|
-| Blue | `#0080FF` (rgb 0,128,255) | Illustrations, speech-bubble titles, intro text, title labels |
+| Blue | `#0080FF` (rgb 0,128,255) | Illustrations, speech-bubble titles, title labels |
 | Orange | `#FF5200` (rgb 255,82,0) | Illustration accents, tagline, buttons, footer cube icon |
 | Grey | `#D8D8D8` (rgb 216,216,216) | Services and "How to find us" backgrounds (was `#DBDCDE`) |
 | Black | `#000000` | Footer background, body text |
@@ -27,7 +27,7 @@ All fonts are SIL OFL. Local test uses the original TTF files in `src/fonts/`.
 |---|---|
 | Righteous | Speech-bubble titles, section title labels (the logo is custom vector shapes based on it, not the font) |
 | Open Sans Italic | Hero tagline |
-| Encode Sans Condensed (Medium 500, Bold 700) | All other text (hero, intro, body, buttons, footer) |
+| Encode Sans Condensed (Medium 500, Bold 700) | All other text (hero, body, buttons, footer) |
 
 Sizes at 360 px (mockup), all with line-height 1.25 unless noted. Defined as custom properties in `src/css/style.css`:
 
@@ -36,7 +36,6 @@ Sizes at 360 px (mockup), all with line-height 1.25 unless noted. Defined as cus
 | Logo "NIK NAK studio" | Custom shapes (modified Righteous), SVG `src/images/logo.svg`, never live text | 230 × 25 px |
 | Tagline | Open Sans Italic | 13 px, orange |
 | Hero text | Encode Sans Condensed 500/700 | 20 px |
-| Intro text | Encode Sans Condensed 700 | 16 px, blue |
 | Body text, list | Encode Sans Condensed 500 (lead line 700) | 14 px (mockup has 12 px; enlarged for readability) |
 | Buttons | Encode Sans Condensed 700 | 16 px mobile, 20 px desktop, white on orange |
 | Speech-bubble titles | Righteous | 20 px, blue |
@@ -64,12 +63,14 @@ From `mockups/Desktop FullHD.svg` (1920 × 4463, 1 unit = 1 CSS px) and the user
 - Microphone next to the synthesizer: desktop only.
 - **"How we work"**: a workflow diagram (numbered circles 1-6 joined by arrows) replaces the numeric bullets; six text boxes, one per step, in 6 columns of 200 px with 80 px gaps.
 - Services: 3 columns of 480 px with 80 px gaps.
-- Desktop sizes at 1920 (scaled by `--u = min(1px, 100vw / 1920)` below that, with minimums): tagline 52, hero text 48 (line 60), intro 48 bold blue, body 24 (line 30), buttons 20, bubbles 36, labels 48, contact text 36, workflow numbers 48 bold blue, footer 30.
+- Desktop sizes at 1920 (scaled by `--u = min(1px, 100vw / 1920)` below that, with minimums): tagline 52, hero text 48 (line 60), body 24 (line 30), buttons 20, bubbles 36, labels 48, contact text 36, workflow numbers 48 bold blue, footer 30.
 - **Logo capped at 540 px wide** (deviation from the mockup's 880 at 1920, which looked too big). The tagline (52 → ≈ 32 px), the gap under it (48 → ≈ 29 px) and the hero's top padding above the logo (81 → ≈ 50 px) scale with it and stop at the same point. The cap applies from ~1178 px viewport width up.
-- Icons: intro speakers 160 wide; headphones 246, synth 190 + mic 83, tv 190; gear-and-cables 1040.
+- Icons: headphones 246, synth 190 + mic 83, tv 190; gear-and-cables 1040.
 - Workflow circles 87 px, ~6.7 px blue border, white fill; arrows 4 px blue line with a 16 px head.
 - Speech bubbles right-aligned in their column on desktop.
 - Full measurement table: `docs/plans/desktop-layout.md`.
+
+The mockups still show an intro section (two speakers around a blue text); it was removed from the site on 2026-12-24 and is stored with its styles in `docs/sections/intro.html`.
 
 ## Components (mobile)
 

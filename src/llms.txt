@@ -2,8 +2,6 @@
 
 > Nik Nak Studio is a creative sound design studio for video games. We offer audio services for upcoming games: quality checks, creative sound design and music, and audio implementation with FMOD. The studio starts working in January 2027.
 
-We cover the full path from idea to the finished product: sound design and music, audio middleware, and in-game code.
-
 ## Services
 
 - **Quality Check**: Indie teams and solo developers often create the sound and music themselves but struggle with the technical side (balance, mixing, how it sounds on different systems). We listen to the project and send a report on what is good and what needs improvement, with actionable suggestions that can be applied immediately.
