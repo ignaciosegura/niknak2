@@ -14,6 +14,7 @@ Replace the static TV icon (`src/images/icon-tv.svg`) with the looped Cavalry co
 The raw export renders wrong in the site's player, so the file is edited after export (as with the talking speaker). The edits:
 - Invisible fills export as black: set their opacity to 0.
 - The screen mask scrolls with the waves: keep the layer still and move the waves inside it, with exact keyframes for the 144-frame cycle.
+- Layers end at frame 1001, so the TV vanished before the loop: extend every layer to 1008.
 - Wave strokes export thin (10 instead of 48.4).
 - Blue `#0075FF` becomes `#0080FF`.
 - Invisible 1 px strokes on the knobs and legs export as black: set their opacity to 0.
