@@ -24,7 +24,7 @@ This file is the source of truth for project rules and decisions. Update it when
 - Cropping is done purely in **CSS**: the hero container has responsive rules (360 × 400 in the mobile mockup; 1920 × 1080 in the desktop mockup, which keeps that height). **No `aspect-ratio` on the hero**: it made the hero too tall on slightly wider devices (Galaxy Note, iPad Mini); its height comes from its content and the `<video>` uses `object-fit: cover` with `object-position: center`, so the sides are cropped on small screens. Keep the important action in the center square of the frame.
 - The video is **20 seconds** long (loops). Size matters: target roughly 3-5 MB total (about 1.5-2 Mbps at 720p), and check it on throttled mobile connections.
 - Markup: `<video muted loop playsinline poster="...">` with the poster image so the hero paints immediately.
-- **Accessibility:** users with `prefers-reduced-motion: reduce` get a **static image** instead of the video (image supplied by the user, stored in `src/images/`). The video must not even download for them. A tiny inline script checks `matchMedia('(prefers-reduced-motion: reduce)')` before setting the video `src` and calling `play()`; otherwise only the static image is shown. Without JS, the static image is shown.
+- **Accessibility:** users with `prefers-reduced-motion: reduce` get a **static image** instead of the video (image supplied by the user, stored in `src/images/`). The video must not even download for them. A small script (in `src/js/main.js`) checks `matchMedia('(prefers-reduced-motion: reduce)')` before setting the video `src` and calling `play()`; otherwise only the static image is shown. Without JS, the static image is shown.
 - The same static image can double as the poster.
 - Images are served as **WebP, with no JPEG fallback** (supported by all current browsers; only very old ones like Safari before 14 / iOS before 14 lack it). The video `poster` attribute accepts a single URL anyway.
 - Encode with audio stripped (`-an`), H.264 MP4 for compatibility, tuned for small size since mobile downloads the same file. Optional WebM/AV1 can be added later via `<source type>`.
@@ -92,7 +92,7 @@ Note: git does not track empty folders. Add a `.gitkeep` to any folder that must
 
 Decided (audio):
 
-- **Audio reels use the native `<audio controls>` element**, no custom UI, no library. The reels are showcase files of the studio's work; nothing plays without an explicit user action (no autoplay). Use `preload="none"` (or `metadata` at most), and a small inline script pauses any other reel when one starts playing (only one at a time).
+- **Audio reels use the native `<audio controls>` element**, no custom UI, no library. The reels are showcase files of the studio's work; nothing plays without an explicit user action (no autoplay). Use `preload="none"` (or `metadata` at most), and a small script (in `src/js/`) pauses any other reel when one starts playing (only one at a time).
 
 Decided (caching and compression):
 
@@ -117,6 +117,10 @@ Record the final decisions here once agreed.
   - A backlog (`docs/backlog.md`) with pending tasks not covered by an active plan. When a plan is finished, its leftover items move there.
 - **Design information lives in `docs/design-guidelines.md`** (palette, typography, spacing, components). Record every future design decision there.
 - Keep plans and status in sync with `AGENTS.md`: decisions made in a plan are recorded here once agreed.
+
+## Code rules
+
+- **No inline JavaScript in HTML pages**: no `<script>` blocks with code and no `on*` attributes. All JavaScript lives in external files in `src/js/` (site code in `main.js`), loaded from `<head>` with `defer`. Tidiness is preferred over the speed gained by inlining.
 
 ## General guidelines
 
