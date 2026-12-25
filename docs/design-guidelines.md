@@ -137,3 +137,10 @@ _(none yet; add them here as mockups are restructured)_
 - Close button: 40 px circle, orange `#FF5200`, 2 px `#9A3100` outline, white ×, top-right corner of the overlay (40 px from top and right edges to its centre).
 - Open: 0.5 s, 90% → 100% size, 50% → 100% opacity, quadratic out; the video plays when it ends. Close: 0.5 s, 100% → 90% size, fading to 0%, quadratic out. None with reduced motion.
 - Mobile: no overlay; the video opens in native fullscreen.
+
+## Test your speakers (from `mockups/Test Mobile 360CSSpx.svg` and `mockups/Test Desktop FullHD.svg`)
+- Full-screen blue screens over a fixed black footer (60 px mobile, 80 px desktop). Next screen slides in from the right: 0.5 s, quadratic out; none with reduced motion.
+- Title Encode Sans Condensed 700, 30 / 64 px; text 500, 14 / 36 px; footer 700, 14 / 20 px.
+- Button: Open Sans Bold Italic, 18 / 46.6 px, white on orange, no border, with a separate orange triangle to its right. Sized in em.
+- Speaker outline `#E4E4E4`.
+- Desktop sizes scale with both window width and height, up to 1920 x 1080. Phones held sideways use the desktop arrangement.

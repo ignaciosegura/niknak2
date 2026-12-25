@@ -13,7 +13,7 @@
         <g id="Synth-icons" affinity:id="Synth icons">
         </g>
         <g id="Test-Mobile" affinity:id="Test Mobile" transform="matrix(0.333333,0,0,0.364583,0,9.599466)">
-            <rect x="0" y="0" width="1080" height="1920" style="fill:rgb(0,128,255);"/>
+            <rect x="0" y="0" width="1080" height="1920" style="fill:rgb(0,55,119);"/>
             <clipPath id="_clip1">
                 <rect x="0" y="0" width="1080" height="1920"/>
             </clipPath>

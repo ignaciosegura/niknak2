@@ -1,0 +1,280 @@
+/* Test your speakers. Mobile first: base styles match mockups/Test Mobile 360CSSpx.svg
+   (1 mockup unit = 1 px). The wide layout matches mockups/Test Desktop FullHD.svg at
+   1920 x 1080 and scales down with the width and height of the window (--u). */
+
+/* ---------- Fonts (local test: original TTF files; release: subset WOFF2) ---------- */
+@font-face {
+  font-family: "Encode Sans Condensed";
+  src: url("../fonts/EncodeSansCondensed-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Encode Sans Condensed";
+  src: url("../fonts/EncodeSansCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/OpenSans-Italic-Variable.ttf") format("truetype");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --blue: #0080ff;
+  --orange: #ff5200;
+  --black: #000;
+  --white: #fff;
+
+  --vh: 100vh;
+  --footer-h: 3.75rem;                       /* 60 px */
+  --fs-title: min(1.875rem, 8.33vw);         /* 30 px at 360 */
+  --fs-body: 0.875rem;                       /* 14 px */
+  --fs-go: 1.125rem;                         /* 18 px */
+  --fs-footer: 0.875rem;                     /* 14 px */
+}
+@supports (height: 100svh) {
+  :root { --vh: 100svh; }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--blue);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--white);
+  font-family: "Encode Sans Condensed", "Arial Narrow", sans-serif;
+  font-weight: 500;
+  font-size: var(--fs-body);
+  line-height: 1.25;
+}
+
+h1, h2, p { margin: 0; }
+img { display: block; }
+
+a:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* ---------- Screens ---------- */
+/* Without JS: one below the other */
+.screen {
+  display: flex;
+  min-height: calc(var(--vh) - var(--footer-h));
+}
+.screen__content {
+  width: 100%;
+  max-width: 42.5rem;                        /* 640 px + gutters, as on the main site */
+  margin: 0 auto;
+  padding: 2.1875rem 1.25rem 1.25rem;
+}
+
+/* With JS: side by side, the page itself never scrolls */
+.js body {
+  display: flex;
+  flex-direction: column;
+  height: var(--vh);
+  overflow: hidden;
+}
+.js .screens {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+.js .screens__strip {
+  display: flex;
+  height: 100%;
+}
+.js .screen {
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;                     /* only scrolls if the text cannot fit */
+}
+.js .screens__strip--live { transition: transform 0.5s cubic-bezier(0.5, 1, 0.89, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .js .screens__strip--live { transition: none; }
+}
+
+.title {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  word-spacing: 0.21em;
+  text-transform: uppercase;
+  outline: 0;                                /* focused by the script, not a control */
+}
+
+/* ---------- First screen ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+}
+.intro .title,
+.intro__text { grid-column: 1 / -1; }
+
+.intro__text {
+  margin-top: 3.375rem;
+  letter-spacing: 0.01em;
+}
+.intro__text p + p { margin-top: 0.5em; }
+.intro__text .intro__punch { margin-top: 2.25em; }
+
+.intro .go {
+  align-self: center;
+  justify-self: start;
+  margin-top: 1.75rem;                       /* a little above the speaker's centre */
+}
+.intro__speaker {
+  width: 6.125rem;                           /* 98 px */
+  height: auto;
+  margin-top: 2.6875rem;
+}
+
+/* ---------- Button with arrow (sized in em, same proportions in both mockups) ---------- */
+.go {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.215em;
+  font-family: "Open Sans", system-ui, sans-serif;
+  font-size: var(--fs-go);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.7em;
+  white-space: nowrap;
+  color: var(--white);
+  text-decoration: none;
+}
+.go__label {
+  min-width: 7.08em;
+  border-radius: 0.42em;
+  background: var(--orange);
+  text-align: center;
+}
+.go::after {
+  content: "";
+  width: 1.56em;
+  height: 1.56em;
+  background: var(--orange);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+/* Touch area at least 44 px tall */
+.go::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: max(100%, 2.75rem);
+  transform: translateY(-50%);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 1.125rem;
+  min-height: var(--footer-h);
+  padding: 0.25rem 1.25rem;
+  background: var(--black);
+  font-size: var(--fs-footer);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.footer__cube {
+  width: 1.5em;
+  height: auto;
+}
+.footer span { display: block; }
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.footer a:hover,
+.footer a:focus-visible { text-decoration: underline; }
+
+/* Very narrow (high zoom): no room for the speaker next to the button */
+@media (max-width: 18em) {
+  .intro__speaker { display: none; }
+}
+
+/* =====================================================================
+   Wide layout: desktop from 1024 px, and phones held sideways.
+   calc(N * var(--u)) is the mockup's value at 1920 x 1080.
+   ===================================================================== */
+@media (min-width: 64em), (orientation: landscape) and (max-height: 30em) {
+  :root {
+    /* min(1px, 100vw / 1920, 100vh / 1080), worked out x100 because Firefox rounds tiny lengths */
+    --u: min(100px, 100vw / 19.2, var(--vh) / 10.8) / 100;
+
+    --footer-h: max(2rem, calc(80 * var(--u)));
+    --fs-title: max(1.5rem, calc(64 * var(--u)));
+    --fs-body: max(0.875rem, calc(36 * var(--u)));
+    --fs-go: max(1.125rem, calc(46.6 * var(--u)));
+    --fs-footer: max(0.875rem, calc(20 * var(--u)));
+  }
+
+  .screen__content {
+    width: calc(1920 * var(--u));
+    max-width: 100%;
+    min-height: min(100%, calc(1000 * var(--u)));
+    margin: auto;
+    padding: calc(90 * var(--u)) calc(212 * var(--u)) calc(40 * var(--u)) calc(100 * var(--u));
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr;
+    column-gap: calc(60 * var(--u));
+  }
+  .intro .title,
+  .intro__text { grid-column: 1; }
+
+  .intro__text {
+    max-width: 22.5em;
+    margin-top: calc(79 * var(--u));
+  }
+  .intro__text p + p { margin-top: calc(20 * var(--u)); }
+  .intro__text .intro__punch { margin-top: calc(85 * var(--u)); }
+
+  .intro .go {
+    align-self: start;
+    margin: calc(112 * var(--u)) 0 0 calc(100 * var(--u));
+  }
+
+  .intro__speaker {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    width: calc(482 * var(--u));
+    margin-top: calc(102 * var(--u));
+  }
+
+  .footer {
+    gap: 1.9em;
+    padding-block: 0;
+  }
+  .footer__cube { width: 2.15em; }
+  .footer span { display: inline; }
+}
+
+/* Phones held sideways: texts are at their minimum size, so tighten the gaps */
+@media (orientation: landscape) and (max-height: 30em) {
+  .screen__content { padding-bottom: 0.5rem; }
+  .intro .go { margin-top: calc(80 * var(--u)); }
+}

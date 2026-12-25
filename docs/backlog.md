@@ -10,6 +10,11 @@ Pending tasks not covered by an active plan. Each one gets its own plan in `docs
 
 - **Mockup fixes (user)**: mobile "How we work" label is 24 px (not 20); empty groups (`icon: sequencer`, `title: find us`, `subtitle: implementation`, `Synth icons`) in the desktop file.
 
+## Test your speakers
+- **Next screens**: need mockups and a plan; the second screen is a placeholder.
+- **Before release**: replace the placeholder, add the page to `llms.txt`, set up the `testyourspeakers.niknak.es` redirect in SiteGround, include its bold italic (Open Sans) in the font conversion.
+- **Tablets held upright** use the phone sizes, so the page looks sparse there. Pending user decision.
+
 ## Design / accessibility
 - **Contrast (WCAG AA fails)**: white button text on orange (~3.2:1, fails at the 16 px mobile size; OK at 20 px bold on desktop); blue `#0080FF` text on white and white text on blue labels (~3.8:1) at small/medium sizes.
 - **Hero height**: since `aspect-ratio` was removed, the hero is ~332 px tall at 360 px (mockup: 400 px). Possible fix: `min-height: 25rem` on `.hero`. Pending user decision.

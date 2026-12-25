@@ -1,6 +1,6 @@
 # Plan: "Test your speakers" secondary site, initial implementation
 
-**Status: DRAFT (2026-12-25), waiting for approval.** No code written yet. Updated the same day with the revised mockups (Gotham removed) and the address.
+**Status: DONE (2026-12-25), local, not deployed.** Approved and built with a placeholder second screen. Checked in headless Chrome (all sizes and behaviours below) and Firefox (main sizes, slide, Back). Safari and real phones not tested.
 
 ## Goal
 A small full-screen site related to the studio's site, for testing **both speakers and headphones**. The name stays "Test your speakers". The page never scrolls: a button takes the visitor from one screen to the next with a sideways slide.
@@ -62,9 +62,9 @@ New:
 - `src/test-your-speakers/index.html`
 - `src/css/test-your-speakers.css`
 - `src/js/test-your-speakers.js`
-- `src/images/test-speaker.svg`, taken from the mockup and optimized with `npm run svg`
+- `src/images/test-speaker.svg`, taken from the mockup and written by hand as simple shapes (under 1 KB; `svgoptimizer/` was not on the machine)
 
-- `src/fonts/`: an Open Sans italic that includes bold. The mockup's button is heavier than `OpenSans-Italic.ttf`, the only one in the project (regular weight); its letter widths point to Bold Italic. Proposed: copy the variable Open Sans Italic already installed on the user's Mac for the local version, and cut it down to the bold letters needed when the fonts are converted for release.
+- `src/fonts/OpenSans-Italic-Variable.ttf`: an Open Sans italic that includes bold. The mockup's button is heavier than `OpenSans-Italic.ttf`, the only one in the project (regular weight); its letter widths point to Bold Italic. Proposed: copy the variable Open Sans Italic already installed on the user's Mac for the local version, and cut it down to the bold letters needed when the fonts are converted for release.
 
 Reused: Encode Sans Condensed 500 and 700, and `src/images/icon-cube.svg`.
 
@@ -94,7 +94,6 @@ Docs: `AGENTS.md` (the secondary site and its decisions) once approved; `docs/de
 - Address and short address as above.
 - One site for speakers and headphones.
 - Fonts: Encode Sans Condensed for text, Open Sans italic for the button.
-
 - The short address is spelled `testyourspeakers.niknak.es`. It redirects straight to the final address, not through `niknak.es`.
 - `niknakstudio.com` and `niknak.es` are the same site (`niknak.es` redirects permanently to `niknakstudio.com`), so the deploy settings stay as they are.
 
