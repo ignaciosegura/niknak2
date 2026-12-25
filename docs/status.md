@@ -12,6 +12,7 @@
 | Intro section removal | - | Done (2026-12-24): stored in [sections/intro.html](sections/intro.html), assets kept; local, not deployed |
 | TV animation (Lottie) | [plans/tv-animation.md](plans/tv-animation.md) | Finished (2026-12-24): local, not deployed |
 | Quality Check speaker animation (Lottie) | [plans/qa-speaker-animation.md](plans/qa-speaker-animation.md) | Finished (2026-12-25): local, not deployed |
+| Synth animation (Lottie) | [plans/synth-animation.md](plans/synth-animation.md) | Finished (2026-12-25): local, not deployed |
 | Audio reels | - | Not in mobile mockup |
 | Cavalry animations | - | Not in mobile mockup |
 | Deploy script | - | Decided in AGENTS.md |
