@@ -8,14 +8,14 @@ The overlay appears and the video starts at once, which is confusing. Animate th
 ## Behaviour
 | | Open | Close |
 |---|---|---|
-| Duration | 1 s | 1 s |
+| Duration | 0.5 s | 0.5 s |
 | Size | 80% → 100%, from the centre | 100% → 80% |
 | Opacity | 50% → 100% | 100% → 0%, then removed |
-| Easing | ease-out (fast start, soft landing) | ease-in (the opposite curve) |
+| Easing | quadratic out, `cubic-bezier(0.5, 1, 0.89, 1)` | the same |
 | Video | poster (or first frame, if there is none) shown, plays when the animation ends | pauses as soon as closing starts, last frame stays visible |
 
 - The whole overlay animates as one piece: black background, video and close button. The page stays visible around it.
-- **Loading starts at the click**, so the second of animation is also buffering time.
+- **Loading starts at the click**, so the animation time is also buffering time.
 - **Closing while it is still opening** goes back from the current point, without a jump, in the time spent so far, and the video never starts.
 - **All ways of closing** (close button, Esc, click on the black area) use the animation. A second Esc may close at once: browsers can force this.
 - **Clicks on the black area are ignored while opening**, so a double click on the service button does not close the overlay again. The close button and Esc still work.
@@ -29,7 +29,7 @@ Two Web Animations API animations on the `<dialog>` (`transform` and `opacity` o
 - `requestClose()` (new): pause the video, start the closing animation from the current state, call `dialog.close()` when it finishes. The close button, the black area and Esc (`cancel` event, default prevented) call it.
 - The existing `close` handler still does the cleanup (remove `src`, return focus), and also cancels the animation and restores `preload="none"`.
 
-**Playback:** browsers allow playback with sound only as a result of a click, and here `play()` comes a second later. If playback is refused, the overlay stays open, paused, and the visitor presses play. This is accepted (2026-12-25), so there is no workaround.
+**Playback:** browsers allow playback with sound only as a result of a click, and here `play()` comes half a second later. If playback is refused, the overlay stays open, paused, and the visitor presses play. This is accepted (2026-12-25), so there is no workaround.
 
 ## Files affected
 - `src/js/main.js`: the service videos block.

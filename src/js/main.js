@@ -57,7 +57,8 @@
   var video = dialog.querySelector('video');
   var mobile = matchMedia('(pointer: coarse) and (max-width: 1023px)');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  var DURATION = 1000;
+  var DURATION = 500;
+  var EASING = 'cubic-bezier(0.5, 1, 0.89, 1)';   // quadratic out
   var opener, opening, closing;   // the running animations, if any
 
   function animated() { return !reduced.matches && !mobile.matches && !!dialog.animate; }
@@ -74,7 +75,7 @@
     if (animated()) {
       opening = dialog.animate(
         [{ transform: 'scale(0.8)', opacity: 0.5 }, { transform: 'none', opacity: 1 }],
-        { duration: DURATION, easing: 'ease-out' }
+        { duration: DURATION, easing: EASING }
       );
       opening.onfinish = function () { opening = null; play(); };
     } else if (!reduced.matches) {
@@ -100,7 +101,7 @@
     if (opening) { opening.cancel(); opening = null; }
     closing = dialog.animate(
       [from, { transform: 'scale(0.8)', opacity: 0 }],
-      { duration: duration, easing: 'ease-in', fill: 'forwards' }
+      { duration: duration, easing: EASING, fill: 'forwards' }
     );
     closing.onfinish = function () { dialog.close(); };
   }

@@ -26,7 +26,7 @@ The buttons in the Services section ("Tell me more", "Prove it") open a showcase
 - One shared `<dialog>` at the end of `<body>`: a title (visually hidden or visible, depending on the final design), a close button, and an empty `<video controls playsinline preload="none">`.
 
 ### Behaviour (small vanilla JS, inline or `js/video-popup.js`, ~40 lines)
-- **Click on a button:** cancel the link, set the video `src` and `poster`, set the dialog's accessible name to the service name, `showModal()`, then `play()` (since 2026-12-25, after a 1 s opening animation on desktop; see [video-overlay-animation.md](video-overlay-animation.md)). Nothing downloads before the click. Because the click is a user action, playback with sound is allowed.
+- **Click on a button:** cancel the link, set the video `src` and `poster`, set the dialog's accessible name to the service name, `showModal()`, then `play()` (since 2026-12-25, after a 0.5 s opening animation on desktop; see [video-overlay-animation.md](video-overlay-animation.md)). Nothing downloads before the click. Because the click is a user action, playback with sound is allowed.
 - **Close:** close button, Esc (native in `<dialog>`) or click on the backdrop. Closing pauses the video, removes its `src` and calls `load()` so the download stops. Focus returns to the button that opened it (native in `<dialog>`).
 - **Only one thing plays at a time:** when a service video starts, any playing audio reel pauses, and vice versa (same rule as the audio reels, one shared `play` listener on the document).
 - **Mobile fullscreen landscape** (only on touch devices with a small screen, e.g. `matchMedia('(pointer: coarse) and (max-width: 1023px)')`):
