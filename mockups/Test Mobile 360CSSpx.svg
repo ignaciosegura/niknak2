@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 360 700" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g transform="matrix(1,0,0,1,0,-9.599466)">
+        <g id="subtitle:-creative-sound-design" affinity:id="subtitle: creative sound design">
+        </g>
+        <g id="subtitle:-implementation" affinity:id="subtitle: implementation">
+        </g>
+        <g id="icon:-sequencer" affinity:id="icon: sequencer">
+        </g>
+        <g id="title:-find-us" affinity:id="title: find us">
+        </g>
+        <g id="Synth-icons" affinity:id="Synth icons">
+        </g>
+        <g id="Test-Mobile" affinity:id="Test Mobile" transform="matrix(0.333333,0,0,0.364583,0,9.599466)">
+            <rect x="0" y="0" width="1080" height="1920" style="fill:rgb(0,128,255);"/>
+            <clipPath id="_clip1">
+                <rect x="0" y="0" width="1080" height="1920"/>
+            </clipPath>
+            <g clip-path="url(#_clip1)">
+                <g transform="matrix(1.602633,0,0,1.465265,884.05996,-258.202995)">
+                    <text kerning="0" x="-514.332px" y="293.183px" style="font-family:'EncodeSansCondensed-Bold', 'Encode Sans Condensed';font-weight:700;font-stretch:condensed;font-size:56.158px;font-kerning:none;fill:white;">TE<tspan style="letter-spacing:-1.52px">S</tspan>T  <tspan style="letter-spacing:-1.88px">Y</tspan>OUR  SP<tspan style="letter-spacing:-0.84px">E</tspan>AKE<tspan style="letter-spacing:-0.65px">R</tspan>S!</text>
+                </g>
+                <g transform="matrix(0.441366,0,0,0.403535,628.396918,744.0851)">
+                    <g transform="matrix(2.005573,0,0,2.005573,-899.050811,10.254958)">
+                        <path d="M800,160C844.153,160 880,195.847 880,240L880,560C880,604.153 844.153,640 800,640L640,640C595.847,640 560,604.153 560,560L560,240C560,195.847 595.847,160 640,160L800,160Z" style="fill:white;stroke:rgb(228,228,228);stroke-width:10.84px;"/>
+                    </g>
+                    <g transform="matrix(0.367716,0,0,0.367716,-1435.127401,-1681.272031)">
+                        <circle cx="5384.832" cy="6018.165" r="218.165" style="fill:white;stroke:black;stroke-width:108.78px;"/>
+                    </g>
+                    <g transform="matrix(-0.199835,-0,0,-0.044404,1621.041413,798.932887)">
+                        <circle cx="5384.832" cy="6018.165" r="218.165"/>
+                    </g>
+                    <g transform="matrix(0.971295,0,0,0.971295,-4685.300469,-4883.142343)">
+                        <circle cx="5384.832" cy="6018.165" r="218.165" style="fill:white;stroke:black;stroke-width:41.18px;"/>
+                    </g>
+                    <g transform="matrix(0.667278,0,0,0.667278,-3048.220473,-3053.518306)">
+                        <circle cx="5384.832" cy="6018.165" r="218.165" style="fill:none;stroke:rgb(0,128,255);stroke-width:87.27px;"/>
+                    </g>
+                </g>
+                <g>
+                    <g transform="matrix(1.181572,0,0,1.080295,-445.870617,241.995015)">
+                        <g>
+                            <g transform="matrix(1.048643,0,0,1.105171,-36.64435,-5636.128495)">
+                                <path d="M734.892,5742.77C745.07,5742.77 753.333,5750.61 753.333,5760.268L753.333,5795.264C753.333,5804.921 745.07,5812.762 734.892,5812.762L461.66,5812.762C451.482,5812.762 443.218,5804.921 443.218,5795.264L443.218,5760.268C443.218,5750.61 451.482,5742.77 461.66,5742.77L734.892,5742.77Z" style="fill:rgb(255,82,0);"/>
+                            </g>
+                            <g transform="matrix(1,0,0,1,1.648074,-5035.595602)">
+                                <text kerning="0" x="466.482px" y="5798.183px" style="font-family:'GothamNarrow-BlackItalic', 'Gotham Narrow';font-weight:450;font-style:italic;font-stretch:condensed;font-size:45.95px;font-kerning:none;fill:white;">G<tspan style="letter-spacing:-0.78px">O</tspan>, G<tspan style="letter-spacing:-0.78px">O</tspan>, G<tspan style="letter-spacing:-0.09px">O</tspan>!</text>
+                            </g>
+                            <g transform="matrix(0,1,-1,0,6565.22643,463.918547)">
+                                <path d="M285.372,5730.469L321.205,5802.134L249.54,5802.134L285.372,5730.469Z" style="fill:rgb(255,82,0);"/>
+                            </g>
+                        </g>
+                        <g>
+                            <g transform="matrix(1.048643,0,0,1.105171,-36.64435,-5636.128495)">
+                                <path d="M734.892,5742.77C745.07,5742.77 753.333,5750.61 753.333,5760.268L753.333,5795.264C753.333,5804.921 745.07,5812.762 734.892,5812.762L461.66,5812.762C451.482,5812.762 443.218,5804.921 443.218,5795.264L443.218,5760.268C443.218,5750.61 451.482,5742.77 461.66,5742.77L734.892,5742.77Z" style="fill:rgb(255,82,0);"/>
+                            </g>
+                            <g transform="matrix(1,0,0,1,1.648074,-5035.595602)">
+                                <text kerning="0" x="466.482px" y="5798.183px" style="font-family:'GothamNarrow-BlackItalic', 'Gotham Narrow';font-weight:450;font-style:italic;font-stretch:condensed;font-size:45.95px;font-kerning:none;fill:white;">G<tspan style="letter-spacing:-0.78px">O</tspan>, G<tspan style="letter-spacing:-0.78px">O</tspan>, G<tspan style="letter-spacing:-0.09px">O</tspan>!</text>
+                            </g>
+                            <g transform="matrix(0,1,-1,0,6565.22643,463.918547)">
+                                <path d="M285.372,5730.469L321.205,5802.134L249.54,5802.134L285.372,5730.469Z" style="fill:rgb(255,82,0);"/>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g transform="matrix(2.999997,0.003713,-0.004061,2.742855,-159.83201,-13939.169394)">
+                    <text kerning="0" x="80.5px" y="5212.945px" style="font-family:'GothamNarrow-Medium', 'Gotham Narrow';font-weight:350;font-stretch:condensed;font-size:14px;font-kerning:none;letter-spacing:0.14px;fill:white;">Can <tspan style="letter-spacing:-0.53px">Y</tspan>OU tru<tspan style="letter-spacing:0.03px">s</tspan>t <tspan style="letter-spacing:-0.24px">y</tspan>our spea<tspan style="letter-spacing:-0.14px">k</tspan>er<tspan style="letter-spacing:0px">s</tspan></text>
+                    <text kerning="0" x="80.5px" y="5237.445px" style="font-family:'GothamNarrow-Medium', 'Gotham Narrow';font-weight:350;font-stretch:condensed;font-size:14px;font-kerning:none;letter-spacing:0.14px;fill:white;">A<tspan style="letter-spacing:-0.1px">r</tspan>e th<tspan style="letter-spacing:-0.15px">e</tspan>y <tspan style="letter-spacing:-0.04px">t</tspan>elling <tspan style="letter-spacing:-0.24px">y</tspan>ou the trut<tspan style="letter-spacing:-0.24px">h</tspan><tspan style="letter-spacing:0px">?</tspan></text>
+                    <text kerning="0" x="80.5px" y="5261.945px" style="font-family:'GothamNarrow-Medium', 'Gotham Narrow';font-weight:350;font-stretch:condensed;font-size:14px;font-kerning:none;letter-spacing:0.14px;fill:white;">A<tspan style="letter-spacing:-0.1px">r</tspan>e th<tspan style="letter-spacing:-0.15px">e</tspan>y hiding some snea<tspan style="letter-spacing:-0.07px">k</tspan>y f<tspan style="letter-spacing:-0.1px">r</tspan>ecuencie<tspan style="letter-spacing:-0.31px">s</tspan><tspan style="letter-spacing:0px">?</tspan></text>
+                    <text kerning="0" x="80.5px" y="5286.445px" style="font-family:'GothamNarrow-Medium', 'Gotham Narrow';font-weight:350;font-stretch:condensed;font-size:14px;font-kerning:none;letter-spacing:0.14px;fill:white;">A<tspan style="letter-spacing:-0.1px">r</tspan>e th<tspan style="letter-spacing:-0.15px">e</tspan>y <tspan style="letter-spacing:-0.04px">t</tspan>elling <tspan style="letter-spacing:-0.24px">y</tspan>ou something is bigger o<tspan style="letter-spacing:0px">r</tspan></text>
+                    <text kerning="0" x="80.5px" y="5303.945px" style="font-family:'GothamNarrow-Medium', 'Gotham Narrow';font-weight:350;font-stretch:condensed;font-size:14px;font-kerning:none;letter-spacing:0.14px;fill:white;">smaller than it actually i<tspan style="letter-spacing:-0.31px">s</tspan><tspan style="letter-spacing:0px">?</tspan></text>
+                    <text kerning="0" x="80.5px" y="5352.945px" style="font-family:'GothamNarrow-Black', 'Gotham Narrow';font-weight:450;font-stretch:condensed;font-size:14px;font-kerning:none;letter-spacing:0.14px;fill:white;">Ma<tspan style="letter-spacing:-0.21px">k</tspan><tspan style="letter-spacing:0.03px">e</tspan>. Them. <tspan style="letter-spacing:-0.94px">T</tspan>ell. <tspan style="letter-spacing:-1.18px">Y</tspan>ou. The TRUTH<tspan style="letter-spacing:0px">!</tspan></text>
+                </g>
+                <g id="footer">
+                    <g id="section:-footer" affinity:id="section: footer" transform="matrix(1.000694,0,0,1.371429,-3981.473356,-8482.786882)">
+                        <rect x="3978.336" y="7465.365" width="1080" height="120"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,86.07973,0)">
+                        <g transform="matrix(1.288245,0,0,1.177824,-4884.382069,-7297.863759)">
+                            <text kerning="0" x="3931.303px" y="7745.365px" style="font-family:'EncodeSansCondensed-Bold', 'Encode Sans Condensed';font-weight:700;font-stretch:condensed;font-size:32.603px;font-kerning:none;letter-spacing:0.65px;fill:white;"><tspan style="letter-spacing:0.55px">T</tspan>his is a p<tspan style="letter-spacing:0.51px">r</tspan>oje<tspan style="letter-spacing:0.86px">c</tspan>t <tspan style="letter-spacing:0.33px">b</tspan>y Nik Nak <tspan style="letter-spacing:0.49px">S</tspan>tudi<tspan style="letter-spacing:0.28px">o</tspan><tspan style="letter-spacing:0px">,</tspan></text>
+                            <text kerning="0" x="3931.303px" y="7786.119px" style="font-family:'EncodeSansCondensed-Bold', 'Encode Sans Condensed';font-weight:700;font-stretch:condensed;font-size:32.603px;font-kerning:none;letter-spacing:0.65px;fill:white;">c<tspan style="letter-spacing:0.51px">r</tspan><tspan style="letter-spacing:0.6px">e</tspan>a<tspan style="letter-spacing:0.77px">t</tspan>i<tspan style="letter-spacing:0.42px">v</tspan>e sound design for vide<tspan style="letter-spacing:0.88px">o</tspan>game<tspan style="letter-spacing:0px">s</tspan></text>
+                        </g>
+                        <g transform="matrix(0.10929,0,0,0.099922,23.070912,1801.742282)">
+                            <g transform="matrix(1,0,0,1,599.3482,286.6585)">
+                                <path d="M0,-197.214L-232.969,-12.62L192.787,0L0,-197.214Z" style="fill:none;fill-rule:nonzero;stroke:rgb(255,82,0);stroke-width:35.36px;stroke-linecap:butt;stroke-miterlimit:2;"/>
+                            </g>
+                            <g transform="matrix(163.986404,-94.677597,-94.677597,-163.986404,666.145134,205.140102)">
+                                <path d="M0.361,-0.706L1,-0.293L-0,0.706L0.361,-0.706Z" style="fill:none;fill-rule:nonzero;stroke:rgb(255,82,0);stroke-width:0.19px;stroke-linecap:butt;stroke-miterlimit:2;"/>
+                            </g>
+                            <g transform="matrix(121.484985,0,0,-121.484985,792.135559,321.9817)">
+                                <path d="M0,0.291L1,-1.345L0.541,1.345L0,0.291Z" style="fill:none;fill-rule:nonzero;stroke:rgb(255,82,0);stroke-width:0.29px;stroke-linecap:butt;stroke-miterlimit:2;"/>
+                            </g>
+                            <g transform="matrix(1,0,0,1,385.2849,381.3088)">
+                                <path d="M0,141.976L214.064,249.246L-18.905,-107.27L0,141.976Z" style="fill:none;fill-rule:nonzero;stroke:rgb(255,82,0);stroke-width:35.36px;stroke-linecap:butt;stroke-miterlimit:2;"/>
+                            </g>
+                            <g transform="matrix(425.756073,0,0,-425.756073,366.379486,452.296942)">
+                                <path d="M0.547,-0.419L1,0.389L-0,0.419L0.547,-0.419Z" style="fill:none;fill-rule:nonzero;stroke:rgb(255,82,0);stroke-width:0.08px;stroke-linecap:butt;stroke-miterlimit:2;"/>
+                            </g>
+                            <g transform="matrix(177.181839,102.295982,102.295982,-177.181839,693.58175,457.359111)">
+                                <path d="M0.024,-0.963L1,0.419L0,0.963L0.024,-0.963Z" style="fill:none;fill-rule:nonzero;stroke:rgb(255,82,0);stroke-width:0.17px;stroke-linecap:butt;stroke-miterlimit:2;"/>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
