@@ -42,3 +42,40 @@
   // Back, Forward and a #name typed in the address bar
   addEventListener('popstate', function () { slideTo(indexFromAddress()); });
 })();
+
+// Speaker animation: loads only when its screen shows, never with reduced motion, and pauses
+// when the screen slides away. The static image stays until the animation has rendered (and if
+// anything fails). data-frame is the frame that matches the static image.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+  var box = document.querySelector('.intro__speaker');
+  var visible = false, requested = false, ready = false, anim;
+
+  function start() {
+    anim = lottie.loadAnimation({
+      container: box.querySelector('.intro__anim'),
+      renderer: 'svg',
+      loop: true,
+      autoplay: false,
+      path: box.dataset.anim
+    });
+    anim.addEventListener('DOMLoaded', function () {
+      ready = true;
+      box.classList.add('intro__speaker--ready');
+      anim.goToAndStop(Number(box.dataset.frame), true);
+      if (visible) anim.play();
+    });
+  }
+
+  new IntersectionObserver(function (entries) {
+    visible = entries[entries.length - 1].isIntersecting;
+    if (visible && !requested) {
+      requested = true;
+      var player = document.createElement('script');
+      player.src = '../js/lottie_light.min.js';
+      player.addEventListener('load', start);
+      document.head.appendChild(player);
+    }
+    if (ready) { if (visible) anim.play(); else anim.pause(); }
+  }).observe(box);
+})();

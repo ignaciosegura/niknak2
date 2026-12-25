@@ -123,6 +123,7 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 1fr auto;
   align-content: start;
+  overflow-y: clip;                          /* the animation's canvas must not cause scrolling */
 }
 .intro .title,
 .intro__text { grid-column: 1 / -1; }
@@ -140,10 +141,28 @@ a:focus-visible {
   margin-top: 1.75rem;                       /* a little above the speaker's centre */
 }
 .intro__speaker {
+  position: relative;
+  z-index: -1;                               /* the colour burst goes behind the text and button */
   width: 6.125rem;                           /* 98 px */
-  height: auto;
   margin-top: 2.6875rem;
 }
+.intro__speaker img {
+  width: 100%;
+  height: auto;
+}
+/* The animation's canvas (2400 x 2400) is larger than the speaker: this size makes both
+   speakers match, centred on the static image. */
+.intro__anim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 196.1%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.intro__anim svg { display: block; }
+.intro__speaker--ready img { visibility: hidden; }
 
 /* ---------- Button with arrow (sized in em, same proportions in both mockups) ---------- */
 .go {

@@ -54,6 +54,7 @@ Values measured from the mockups, in CSS px:
 
 ## Differences from the mockups
 - **Text corrections:** "frecuencies" → "frequencies"; the mobile version lacks the "?" after "Can YOU trust your speakers".
+- The speaker follows the Cavalry version (thinner rings, larger woofer, wider eye), not the mockup.
 - The button is drawn twice, one copy on top of the other. Only one is built.
 - "Nik Nak Studio" in the footer links to the main site (not shown in the mockups).
 
@@ -86,7 +87,7 @@ Docs: `AGENTS.md` (the secondary site and its decisions) once approved; `docs/de
 
 ## Not included
 - The following screens and any test sounds.
-- Speaker animation (Cavalry): static for now, easy to replace later.
+- Speaker animation (Cavalry): added afterwards, see [test-speaker-animation.md](test-speaker-animation.md).
 - Contrast: solved for the text by the dark blue background (about 11.6:1). White on the orange button is still about 3.2:1, as on the main site (backlog).
 
 ## Decided (2026-12-25)
