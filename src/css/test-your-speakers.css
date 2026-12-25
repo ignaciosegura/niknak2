@@ -25,7 +25,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --blue: #0080ff;
+  --background: #003777;
   --orange: #ff5200;
   --black: #000;
   --white: #fff;
@@ -45,7 +45,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  background: var(--blue);
+  background: var(--background);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

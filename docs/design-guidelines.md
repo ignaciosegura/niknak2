@@ -139,7 +139,8 @@ _(none yet; add them here as mockups are restructured)_
 - Mobile: no overlay; the video opens in native fullscreen.
 
 ## Test your speakers (from `mockups/Test Mobile 360CSSpx.svg` and `mockups/Test Desktop FullHD.svg`)
-- Full-screen blue screens over a fixed black footer (60 px mobile, 80 px desktop). Next screen slides in from the right: 0.5 s, quadratic out; none with reduced motion.
+- Background dark blue `#003777` (white text on it is about 11.6:1, passes AA). The speaker's ring keeps the brand blue `#0080FF`.
+- Full-screen screens over a fixed black footer (60 px mobile, 80 px desktop). Next screen slides in from the right: 0.5 s, quadratic out; none with reduced motion.
 - Title Encode Sans Condensed 700, 30 / 64 px; text 500, 14 / 36 px; footer 700, 14 / 20 px.
 - Button: Open Sans Bold Italic, 18 / 46.6 px, white on orange, no border, with a separate orange triangle to its right. Sized in em.
 - Speaker outline `#E4E4E4`.

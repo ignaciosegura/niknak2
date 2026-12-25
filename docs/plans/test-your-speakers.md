@@ -45,7 +45,7 @@ Values measured from the mockups, in CSS px:
 | Speaker | 98 × 145, right edge at x 339, y 318 | 482 × 716, x 1226, y 192 |
 | Footer | 60 tall, text 14 on two lines | 80 tall, text 20 on one line |
 
-- Colours are the existing ones: blue background, orange button and cube, black footer. New: light grey `#E4E4E4` for the speaker's outline.
+- Background: dark blue `#003777` (changed by the user after the build; it was `#0080FF`). The other colours are the existing ones: orange button and cube, black footer. New: light grey `#E4E4E4` for the speaker's outline.
 - **Mobile layout below 1024 px, desktop from 1024 px**, as on the main site.
 - **Desktop sizes scale with both width and height** (`min(1px, 100vw / 1920, 100svh / 1080)`), so everything fits in a laptop window without scrolling. Above 1920 × 1080 they stop growing and the content is centred.
 - **Phones held sideways** (under about 480 px tall) use the desktop arrangement with small sizes.
@@ -87,7 +87,7 @@ Docs: `AGENTS.md` (the secondary site and its decisions) once approved; `docs/de
 ## Not included
 - The following screens and any test sounds.
 - Speaker animation (Cavalry): static for now, easy to replace later.
-- Contrast: white on blue is about 3.8:1, below the AA accessibility level for the 14 px mobile text. Same known issue as the main site (backlog).
+- Contrast: solved for the text by the dark blue background (about 11.6:1). White on the orange button is still about 3.2:1, as on the main site (backlog).
 
 ## Decided (2026-12-25)
 - The following screens are left for later.
