@@ -57,21 +57,52 @@
   var video = dialog.querySelector('video');
   var mobile = matchMedia('(pointer: coarse) and (max-width: 1023px)');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  var opener;
+  var DURATION = 1000;
+  var opener, opening, closing;   // the running animations, if any
+
+  function animated() { return !reduced.matches && !mobile.matches && !!dialog.animate; }
 
   function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement; }
 
   function open(link) {
     opener = link;
+    video.preload = 'auto';        // buffers during the opening animation
     video.src = link.href;
     if (link.dataset.poster) video.poster = link.dataset.poster; else video.removeAttribute('poster');
     dialog.setAttribute('aria-label', link.dataset.video);
     dialog.showModal();
-    if (!reduced.matches) {
-      var p = video.play();
-      if (p && p.catch) p.catch(function () {});
+    if (animated()) {
+      opening = dialog.animate(
+        [{ transform: 'scale(0.8)', opacity: 0.5 }, { transform: 'none', opacity: 1 }],
+        { duration: DURATION, easing: 'ease-out' }
+      );
+      opening.onfinish = function () { opening = null; play(); };
+    } else if (!reduced.matches) {
+      play();
     }
     if (mobile.matches) goFullscreen();
+  }
+
+  // If the browser refuses (sound long after the click), the visitor presses play.
+  function play() {
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  // Animated close. While still opening, it goes back from the current point in the time spent so far.
+  function requestClose() {
+    if (closing) return;
+    video.pause();
+    if (!animated()) { dialog.close(); return; }
+    var now = getComputedStyle(dialog);
+    var from = { transform: now.transform, opacity: now.opacity };
+    var duration = opening ? opening.currentTime || 0 : DURATION;
+    if (opening) { opening.cancel(); opening = null; }
+    closing = dialog.animate(
+      [from, { transform: 'scale(0.8)', opacity: 0 }],
+      { duration: duration, easing: 'ease-in', fill: 'forwards' }
+    );
+    closing.onfinish = function () { dialog.close(); };
   }
 
   function goFullscreen() {
@@ -90,10 +121,16 @@
     a.addEventListener('click', function (e) { e.preventDefault(); open(a); });
   });
 
-  dialog.querySelector('.video-dialog__close').addEventListener('click', function () { dialog.close(); });
-  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.querySelector('.video-dialog__close').addEventListener('click', requestClose);
+  // Ignored while opening, so a double click on the service button does not close it.
+  dialog.addEventListener('click', function (e) { if (e.target === dialog && !opening) requestClose(); });
+  dialog.addEventListener('cancel', function (e) { e.preventDefault(); requestClose(); });   // Esc
   dialog.addEventListener('close', function () {
+    if (opening) opening.cancel();
+    if (closing) closing.cancel();
+    opening = closing = null;
     video.pause();
+    video.preload = 'none';
     video.removeAttribute('src');
     video.load();
     if (fsElement() && document.exitFullscreen) document.exitFullscreen().catch(function () {});
