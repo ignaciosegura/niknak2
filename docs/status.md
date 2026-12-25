@@ -14,6 +14,7 @@
 | Quality Check speaker animation (Lottie) | [plans/qa-speaker-animation.md](plans/qa-speaker-animation.md) | Finished (2026-12-25): local, not deployed |
 | Synth animation (Lottie) | [plans/synth-animation.md](plans/synth-animation.md) | Finished (2026-12-25): local, not deployed |
 | Video overlay open/close animation | [plans/video-overlay-animation.md](plans/video-overlay-animation.md) | Finished (2026-12-25): local, not deployed; Safari, Firefox and real devices not tested |
+| "Test your speakers" secondary site, first screen and slide mechanism | [plans/test-your-speakers.md](plans/test-your-speakers.md) | Draft (2026-12-25), waiting for approval |
 | Audio reels | - | Not in mobile mockup |
 | Cavalry animations | - | Not in mobile mockup |
 | Deploy script | - | Decided in AGENTS.md |
