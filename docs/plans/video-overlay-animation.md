@@ -9,7 +9,7 @@ The overlay appears and the video starts at once, which is confusing. Animate th
 | | Open | Close |
 |---|---|---|
 | Duration | 0.5 s | 0.5 s |
-| Size | 80% → 100%, from the centre | 100% → 80% |
+| Size | 90% → 100%, from the centre | 100% → 90% |
 | Opacity | 50% → 100% | 100% → 0%, then removed |
 | Easing | quadratic out, `cubic-bezier(0.5, 1, 0.89, 1)` | the same |
 | Video | poster (or first frame, if there is none) shown, plays when the animation ends | pauses as soon as closing starts, last frame stays visible |

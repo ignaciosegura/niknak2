@@ -135,5 +135,5 @@ _(none yet; add them here as mockups are restructured)_
 ## Service video overlay (desktop, from `mockups/video overlay.svg`)
 - Full-viewport overlay, opaque black, 32 px rounded corners. Video area 16:9, inset 100 px left/right and ~56 px top/bottom at 1920 × 1080, scaled to fit smaller windows. Browser-default video controls.
 - Close button: 40 px circle, orange `#FF5200`, 2 px `#9A3100` outline, white ×, top-right corner of the overlay (40 px from top and right edges to its centre).
-- Open: 0.5 s, 80% → 100% size, 50% → 100% opacity, quadratic out; the video plays when it ends. Close: 0.5 s, 100% → 80% size, fading to 0%, quadratic out. None with reduced motion.
+- Open: 0.5 s, 90% → 100% size, 50% → 100% opacity, quadratic out; the video plays when it ends. Close: 0.5 s, 100% → 90% size, fading to 0%, quadratic out. None with reduced motion.
 - Mobile: no overlay; the video opens in native fullscreen.

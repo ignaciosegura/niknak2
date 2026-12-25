@@ -59,6 +59,7 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   var DURATION = 500;
   var EASING = 'cubic-bezier(0.5, 1, 0.89, 1)';   // quadratic out
+  var SCALE = 0.9;                // size when opening starts and closing ends
   var opener, opening, closing;   // the running animations, if any
 
   function animated() { return !reduced.matches && !mobile.matches && !!dialog.animate; }
@@ -74,7 +75,7 @@
     dialog.showModal();
     if (animated()) {
       opening = dialog.animate(
-        [{ transform: 'scale(0.8)', opacity: 0.5 }, { transform: 'none', opacity: 1 }],
+        [{ transform: 'scale(' + SCALE + ')', opacity: 0.5 }, { transform: 'none', opacity: 1 }],
         { duration: DURATION, easing: EASING }
       );
       opening.onfinish = function () { opening = null; play(); };
@@ -100,7 +101,7 @@
     var duration = opening ? opening.currentTime || 0 : DURATION;
     if (opening) { opening.cancel(); opening = null; }
     closing = dialog.animate(
-      [from, { transform: 'scale(0.8)', opacity: 0 }],
+      [from, { transform: 'scale(' + SCALE + ')', opacity: 0 }],
       { duration: duration, easing: EASING, fill: 'forwards' }
     );
     closing.onfinish = function () { dialog.close(); };
