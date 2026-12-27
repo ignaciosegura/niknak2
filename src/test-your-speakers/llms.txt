@@ -1,0 +1,36 @@
+# Test your speakers!
+
+> A website that helps you find the limitations and possible flaws of your speakers or headphones, by listening to test sounds. No technical knowledge of audio or acoustics is needed. A project by Nik Nak Studio, creative sound design for video games.
+
+Address: https://niknakstudio.com/test-your-speakers/
+
+## What it is for
+
+It is a simple tool to test the speakers built into computers and similar everyday devices. Most standalone speakers are good enough to offer a decent range, although very few of them produce audible sound below 50 Hz.
+
+## What it checks
+
+- **Frequency range**: how deep and how high the sound can go on your gear. Frequency is how low or high a sound is (deep like thunder, high like a whistle). It is measured in hertz (Hz); 20,000 Hz is also written 20 kHz.
+- **Gaps**: parts in the middle of that range where the sound disappears. Only a gap that is deep enough can be noticed this way.
+
+The test covers the whole range of human hearing, from below 20 Hz to a bit above 20 kHz.
+
+## How the test works
+
+1. **Volume check.** The website plays a series of notes, from very low to very high, to make sure you can hear them at a comfortable level. Adjust the volume and try again until you hear them clearly, but not so loud that it is unpleasant.
+2. **The sweep.** The website plays one continuous sound that slowly rises from very deep to very high. Click as soon as you start hearing it, and click again when you stop hearing it. Leave the volume as it was set in the volume check: turning it up to catch the very low or very high end can hurt your ears or damage small speakers.
+3. **Your result.** The two clicks mark the range you can hear through your speakers or headphones.
+
+## Understanding the result
+
+The test assumes that the listener has perfect hearing. The result depends on both the gear and the ears of the person listening.
+
+- **A bit short of the full range**: this is usually expected. Very few adults hear all the way up to 20 kHz, so falling short at the high end is common even with good gear. Missing the deepest sounds is also normal: see "What it is for".
+- **Much of the range is missing**: there may be a problem with the speakers or headphones. Before blaming them, ask another person to run the test on the same gear, to be sure the cause is not the listener's hearing. It is normal to hear fewer high sounds as we get older.
+- **The sound disappears and then comes back (a gap)**: the speakers or headphones are probably damaged. With speakers, the room can also cause such a dip, so move to another spot and run the test again before concluding that they are damaged.
+
+The website gives recommendations for each of these cases.
+
+## Limits of the test
+
+It is a simple check done by ear, not a professional measurement. It does not replace a hearing test by a health professional. Not noticing a gap does not prove there is none, because a shallow gap can go unheard.

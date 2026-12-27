@@ -11,8 +11,9 @@ Pending tasks not covered by an active plan. Each one gets its own plan in `docs
 - **Mockup fixes (user)**: mobile "How we work" label is 24 px (not 20); empty groups (`icon: sequencer`, `title: find us`, `subtitle: implementation`, `Synth icons`) in the desktop file.
 
 ## Test your speakers
+- **Completion test**: [test-your-speakers-checklist.md](test-your-speakers-checklist.md).
 - **Next screens**: need mockups and a plan; the second screen is a placeholder.
-- **Before release**: replace the placeholder, add the page to `llms.txt`, set up the `testyourspeakers.niknak.es` redirect in SiteGround, include its bold italic (Open Sans) in the font conversion.
+- **Before release**: replace the placeholder, check both `llms.txt` files against the finished test (written 2026-12-27), set up the `testyourspeakers.niknak.es` redirect in SiteGround, include its bold italic (Open Sans) in the font conversion.
 - **Tablets held upright** use the phone sizes, so the page looks sparse there. Pending user decision.
 
 ## Design / accessibility

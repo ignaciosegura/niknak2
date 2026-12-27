@@ -21,3 +21,7 @@
 ## Contact
 
 - E-mail: banana@niknak.es
+
+## Projects
+
+- [Test your speakers!](test-your-speakers/llms.txt): a website to find the limitations and possible flaws of your speakers or headphones.
