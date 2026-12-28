@@ -1,6 +1,6 @@
 # Plan: service videos (popup player)
 
-**Status: APPROVED (2026-12-22).** Implemented as a local proof of concept: popup + mobile fullscreen in `src/index.html` and `src/css/style.css`. Only the Creative sound design button is wired (to `video/sfx-reel-v1-720.mp4`, 720p, no poster yet); the Quality Check button waits for its video. Real-device checks pending.
+**Status: APPROVED (2026-12-22).** Implemented as a local proof of concept: popup + mobile fullscreen in `src/index.html` and `src/css/style.css`. Both buttons are wired: Creative sound design to `video/sfx-reel-v1-720.mp4` and Quality Check to `video/qa-example-v1-720.mp4` (added 2026-12-28; 720p, H.264 + AAC 256 kb/s stereo, 98 s, 20.9 MB, moov first). No posters yet. Real-device checks pending.
 
 ## Goal
 The buttons in the Services section ("Tell me more", "Prove it") open a showcase video in a popup. No YouTube, no Vimeo, no third-party player: the videos are self-hosted and played with the browser's native player.

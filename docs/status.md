@@ -5,7 +5,7 @@
 | Mobile layout (from `mockups/Mobile 360CSSpx.svg`) | [plans/mobile-layout.md](plans/mobile-layout.md) | Finished (2026-12-21): local proof of concept, `src/index.html` + `src/css/style.css` |
 | Desktop layout (from `mockups/Desktop FullHD.svg`) | [plans/desktop-layout.md](plans/desktop-layout.md) | Finished (2026-12-21): local proof of concept |
 | Hero video | - | Done in the mobile layout (video + reduced-motion/no-JS static image) |
-| Service videos (popup player) | [plans/service-videos.md](plans/service-videos.md) | Approved and implemented locally (2026-12-22); QA video/posters and device tests pending |
+| Service videos (popup player) | [plans/service-videos.md](plans/service-videos.md) | Approved and implemented locally (2026-12-22); QA video wired (2026-12-28); posters and device tests pending |
 | Vector illustrations (replace temporary rasters, SVG optimization) | [plans/vector-illustrations.md](plans/vector-illustrations.md) | Finished (2026-12-22): mic, gear-and-cables and synth extracted as vectors; all SVGs optimized |
 | Intro speaker animation (Lottie) | [plans/intro-speaker-animation.md](plans/intro-speaker-animation.md) | Finished (2026-12-23): local, not deployed |
 | Intro talking speaker animation (Lottie) | [plans/intro-talking-speaker-animation.md](plans/intro-talking-speaker-animation.md) | Finished (2026-12-24): local, not deployed |
