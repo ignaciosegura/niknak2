@@ -101,6 +101,7 @@ Decided (caching and compression):
 - `src/.htaccess` enables brotli/gzip for text types only (HTML, CSS, JS, JSON, SVG, TXT). Video, audio, WebP and WOFF2 are already compressed and are left alone.
 - Cache lifetimes: HTML and `llms.txt` 1 hour; CSS, JS and Lottie JSON 1 week; fonts, images, video and audio 1 year with `immutable`. **A changed media file must get a new filename**, otherwise returning visitors keep the old one.
 - **No CDN for now.** Files rarely change; if a stale file ever needs clearing, purge the cache manually in SiteGround. Revisit if tests from far-away locations are slow.
+- **SiteGround server-side cache:** after a deploy that changes HTML, flush the **Dynamic Cache for both `niknak.es` and `niknakstudio.com`** (Site Tools → Speed → Caching); both domains must be flushed. Otherwise SiteGround can keep serving an old `index.html` for some encodings (seen on 2026-12-28: `gzip` got the old page, `br` the new one, which gave a blank page). It cannot be done from the deploy script (SFTP has no access to it). Check with `curl -s -H "Accept-Encoding: gzip" https://niknakstudio.com/ | gunzip | wc -c` and compare with the local file size. Dynamic Cache cannot be disabled in Site Tools (only flushed), so this is a manual step on every HTML-changing deploy.
 - After first deploy, verify with `curl -I -H "Accept-Encoding: br,gzip"` that compression and `Cache-Control` headers are actually sent.
 
 Open questions:

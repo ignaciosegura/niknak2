@@ -149,6 +149,10 @@ async function main() {
     console.log(
       `\nDone: ${uploaded} uploaded, ${skipped} unchanged, ${orphanFiles.length + orphanDirs.length} deleted.`,
     );
+    console.log(
+      '\nREMINDER: flush SiteGround Dynamic Cache for BOTH niknak.es and niknakstudio.com\n' +
+        '(Site Tools -> Speed -> Caching), or visitors may keep getting the old page.',
+    );
   } finally {
     await sftp.end();
   }
