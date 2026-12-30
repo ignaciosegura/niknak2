@@ -1,10 +1,72 @@
 # Plan: "Previous works" carousel
 
-**Status: APPROVED (2026-12-30), desktop implemented (2026-12-30).** Local, not committed or deployed. Checked in headless Chrome at 1920 and 1280: layout against the mockup, auto-advance and rewind, pause/play, marker clicks, touch swipe (snap, one slide max, no wrap), reduced motion. Not tested: Safari, Firefox, real touch devices, screen readers. Mobile layout waits for its mockup (a temporary stacked slide is in place).
+**Status: revision 4 DRAFT (2026-12-30), waiting for approval.** Revisions 1-3 were approved and the desktop carousel is implemented and committed (`57e812c`). Checked in headless Chrome at 1920 and 1280: layout against the mockup, auto-advance and rewind, pause/play, marker clicks, touch swipe (snap, one slide max, no wrap), reduced motion. Not tested: Safari, Firefox, real touch devices, screen readers. Mobile layout waits for its mockup (a temporary stacked slide is in place).
 
 - Revision 2: the tabs became carousel markers, the section is an auto-advancing carousel, texts and links settled.
 - Revision 3: markers moved below the slides (mockup updated); the current marker is the pause/play toggle; touch swipe.
-- Implementation notes: the viewport spans the full page width, so slides enter and leave at the screen edges (each slide keeps the section padding). Markers are buttons with an invisible 8 px hit area around the pill. The keyboard-focus pause only applies to keyboard focus (`:focus-visible`), not to a mouse click on the button. The capsule originals were moved to `originals/capsules/` (repo root, not deployed).
+- **Revision 4 (draft): both mockups updated.** Mobile gets the section as a plain list (no carousel); desktop markers are half as wide; every game gets a "what we did" credits line; desktop text drops from 30 to 24 px. Details in "Revision 4" below.
+- Implementation notes (revision 3): the viewport spans the full page width, so slides enter and leave at the screen edges (each slide keeps the section padding). Markers are buttons with an invisible 8 px hit area around the pill. The keyboard-focus pause only applies to keyboard focus (`:focus-visible`), not to a mouse click on the button. The capsule originals were moved to `originals/capsules/` (repo root, not deployed).
+
+## Revision 4 (draft)
+
+Sources: `mockups/Desktop FullHD.svg` (still 1920 × 5389) and `mockups/Mobile 360CSSpx.svg` (now 360 × 3477; section at y 1859-3132).
+
+### Credits line (new, both layouts)
+Under each game title, a line saying what we did, from the mobile mockup:
+
+| Game | Credits |
+|---|---|
+| Chromatic Memories | Sound FX, foley, music, trailer music, FMOD implementation |
+| Raven Quest | Music, trailer music |
+| Bouncerback | Sound FX, music, Howler implementation |
+
+(The desktop mockup's Bouncerback line says "Music" with a capital M; the mobile lowercase version is used.)
+
+- Light blue **`#70BAFF`** (rgb 112,186,255; new colour token `--light-blue`), Encode Sans Condensed Medium 500. Decided 2026-12-30 instead of the mockup's `#66B5FF`, for contrast; the user will update the mockups.
+- Markup: a `<p class="work__credits">` right after the `<h3>`, with a visually hidden "Our work: " prefix so screen readers get the meaning the colour gives sighted users.
+- Also added to `llms.txt`.
+
+### Desktop changes (at 1920)
+| Element | Before | Now |
+|---|---|---|
+| Markers | 80 × 20, 40 apart | **40 × 20**, 40 apart (x 160, 240, 320), fully rounded |
+| Title | top aligned with the image | unchanged (y 3400) |
+| Credits | - | 24 px (line 30), light blue, top 60 below the title's top (y 3460) |
+| Text | 30 px / 37.5, about 88 below the image top | **24 px / 30** (the site's body size, `--fs-body`), top at y 3520 (60 below the credits); **no bold first sentence**: all text in one weight |
+| Button, section, image, markers' position | | unchanged |
+
+`--fs-work-text` is dropped (the text uses `--fs-body`).
+
+### Mobile layout (new, from the mockup at 360)
+A plain list: the three games one below another, **no carousel, no markers, no auto-advance, no swipe**. All three are always visible.
+
+| Element | Value |
+|---|---|
+| Section | full width, dark blue, label at 32 from the top |
+| Title label | existing `.label` (24 px) |
+| Item | image full content width (320 × 183 at 360), 20 below the label |
+| Game title | Righteous 20, white, 12 below the image |
+| Credits | light blue, 6 below the title |
+| Text | white, about 20 below the credits; Encode Sans Condensed |
+| Button | existing `.button`, **standard mobile size** (36 px, 16 px text; not the mockup's 27 px), about 16 below the text |
+| Between items / bottom | **40** (the mockup's 28 / 39 / 31 were set by eye) |
+
+Following the existing rules for mobile text (design guidelines): the mockup's 12 px Regular (400) text and credits are set at **14 px Medium (500)**, the site's normal body size and weight (Regular is not loaded).
+
+### Carousel only on desktop
+- The carousel runs only from 1024 px (`min-width: 64em`, the desktop breakpoint), checked with `matchMedia`. Below it, `main.js` leaves the list alone: no `inert`, no transform, no timer, markers hidden.
+- When the window crosses the breakpoint (resizing, tablet rotation), the carousel is set up or taken down live: taking it down clears the timer, transform and `inert`; setting it up starts again on the first game.
+- Touch swipe stays, for touch screens 1024 px and wider (e.g. a tablet in landscape). The revision 3 "mobile swipe" is no longer needed on phones.
+- Without JS: unchanged (list on every width).
+
+### Contrast
+- Light blue `#70BAFF` on `#004483`: about **4.7:1**, passes WCAG AA for normal text on both layouts. (The mockup's `#66B5FF` was about 4.4:1, just under.)
+
+### Decisions (revision 4, 2026-12-30)
+1. **No bold**: the game text is all in one weight (Medium 500, the site's normal body weight), on both layouts. The `<strong>` on the first sentence is removed (revisions 1-3 had it).
+2. **Mobile button**: standard size.
+3. **Mobile spacing**: 40 px between items and at the bottom of the section.
+4. **Credits colour**: `#70BAFF`.
 
 ## Goal
 A new section that shows three games we have worked on: **Chromatic Memories** (out on Steam), **Raven Quest** (coming soon on Steam) and **Bouncerback** (out on itch.io). It is a carousel that moves to the next game every 10 seconds. Each slide shows the game's capsule image, title, a short text and a button that opens its release page in a new tab. The section shows our work; it does not promote the games, so every slide has the same button text.
@@ -28,7 +90,7 @@ A new section that shows three games we have worked on: **Chromatic Memories** (
 Sizes scale with `--u` like the rest of the desktop layout. New custom properties: `--dark-blue`, `--fs-work-title` (48), `--fs-work-text` (30; the body text elsewhere is 24).
 
 ## Content
-Order as in the mockup. Steam texts are the Steam short descriptions (their length matches the Bouncerback text), grammar fixed, first sentence bold. The Bouncerback text is the itch.io one (same as the mockup).
+Order as in the mockup. Steam texts are the Steam short descriptions (their length matches the Bouncerback text), grammar fixed. (Revisions 1-3 had the first sentence bold; dropped in revision 4.) The Bouncerback text is the itch.io one (same as the mockup).
 
 | Game | Link | Text |
 |---|---|---|
@@ -135,4 +197,4 @@ The three constants sit together at the top of the carousel code in `main.js`; t
 - Keyboard: Tab reaches the current slide's button, then the three markers; Enter/Space activates them.
 
 ## Open questions
-1. **Mobile layout**: waiting for the mockup; the temporary stacked slide is used until then.
+See "Open questions (revision 4)" above.

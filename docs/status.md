@@ -14,7 +14,7 @@
 | Quality Check speaker animation (Lottie) | [plans/qa-speaker-animation.md](plans/qa-speaker-animation.md) | Finished (2026-12-25): local, not deployed |
 | Synth animation (Lottie) | [plans/synth-animation.md](plans/synth-animation.md) | Finished (2026-12-25): local, not deployed |
 | Video overlay open/close animation | [plans/video-overlay-animation.md](plans/video-overlay-animation.md) | Finished (2026-12-25): local, not deployed; Safari, Firefox and real devices not tested |
-| Previous works carousel (desktop) | [plans/previous-works.md](plans/previous-works.md) | Desktop implemented (2026-12-30): local, not deployed; mobile waits for its mockup |
+| Previous works carousel (desktop) | [plans/previous-works.md](plans/previous-works.md) | Desktop implemented (2026-12-30); revision 4 (mobile list, credits, desktop tweaks) drafted, waiting for approval |
 | Audio reels | - | Not in mobile mockup |
 | Cavalry animations | - | Not in mobile mockup |
 | Deploy script | - | Decided in AGENTS.md |
