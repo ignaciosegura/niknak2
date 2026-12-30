@@ -32,6 +32,7 @@
 /* ---------- Tokens ---------- */
 :root {
   --blue: #0080ff;
+  --dark-blue: #004483;
   --orange: #ff5200;
   --dark-orange: #9a3100;
   --grey: #d8d8d8;
@@ -49,6 +50,9 @@
   --fs-bubble: 1.25rem;    /* 20 px */
   --fs-label: 1.5rem;      /* 24 px */
   --fs-contact: var(--fs-body);
+  --fs-work-title: 1.5rem;
+    /* 24 px (temporary, no mobile mockup yet) */
+    --fs-work-text: var(--fs-body);
   --fs-footer: 1rem;       /* 16 px */
 
   --gutter: 1.25rem;       /* 20 px */
@@ -259,6 +263,120 @@ strong { font-weight: 700; }
 }
 .how__steps li + li { margin-top: 0.75rem; }
 
+/* ---------- Previous works (carousel) ----------
+   Mobile layout is temporary (stacked slide) until the mobile mockup arrives.
+   Without JS the slides are stacked and the markers hidden; main.js adds .works--js. */
+.works {
+  padding: 2.5rem var(--pad-x);
+  background: var(--dark-blue);
+  color: var(--white);
+}
+
+.works__viewport {
+  margin-top: 1.5rem;
+}
+
+.work+.work {
+  margin-top: 2.5rem;
+}
+
+.work__image {
+  width: 100%;
+}
+
+.work__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 1rem;
+}
+
+.work__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-work-title);
+  line-height: 1;
+}
+
+.work__body p {
+  margin-top: 0.75rem;
+  font-size: var(--fs-work-text);
+  letter-spacing: 0.06ex;
+  line-height: 1.4;
+}
+
+/* Carousel (JS). The viewport spans the full page width, so slides enter and
+   leave at the screen edges; each slide keeps the section's side padding. */
+.works--js .works__viewport {
+  margin-inline: calc(-1 * var(--pad-x));
+  overflow: hidden;
+  touch-action: pan-y;
+  /* vertical scrolling stays native; horizontal is the swipe */
+}
+
+.works--js .works__track {
+  display: flex;
+  transition: transform var(--slide-time, 0.3s) ease-in-out;
+  /* time set by main.js */
+}
+
+.works--js .work {
+  flex: 0 0 100%;
+  padding-inline: var(--pad-x);
+}
+
+.works--js .work+.work {
+  margin-top: 0;
+}
+
+/* Markers: pill drawn by ::before; the button around it is a bigger hit area */
+.works__markers {
+  --marker-w: 3rem;
+  --marker-h: 0.75rem;
+  --marker-gap: 1.5rem;
+  display: flex;
+  gap: calc(var(--marker-gap) - 1rem);
+  margin: 0.5rem 0 0 -0.5rem;
+  /* hit area padding sits outside the pill */
+}
+
+.works__markers[hidden] {
+  display: none;
+}
+
+.works__markers button {
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.works__markers button::before {
+  content: "";
+  display: block;
+  width: var(--marker-w);
+  height: var(--marker-h);
+  border-radius: calc(var(--marker-h) / 2);
+  background: var(--white);
+}
+
+.works__markers button[aria-current="true"]::before {
+  background: var(--orange);
+}
+
+.works__markers button:focus-visible {
+  outline: none;
+}
+
+.works__markers button:focus-visible::before {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
 /* ---------- How to find us ---------- */
 .contact {
   background: var(--grey);
@@ -315,6 +433,8 @@ strong { font-weight: 700; }
     --fs-label: max(1.625rem, calc(48 * var(--u)));
     --fs-contact: max(1.25rem, calc(36 * var(--u)));
     --fs-step: max(1.5rem, calc(48 * var(--u)));
+    --fs-work-title: max(1.625rem, calc(48 * var(--u)));
+      --fs-work-text: max(1.0625rem, calc(24 * var(--u)));
     --fs-footer: max(1rem, calc(30 * var(--u)));
 
     /* Content column: 1600 px max, 160 px side margins at 1920 */
@@ -445,6 +565,45 @@ strong { font-weight: 700; }
   }
   .how__steps li:nth-child(3)::after { display: none; }   /* end of the first row in 3 x 2 */
 
+                                                                                                                                /* ---------- Previous works: image 1040 + 80 gap + text 480 ---------- */
+                                                                                                                                .works {
+                                                                                                                                  padding-top: calc(64 * var(--u));
+                                                                                                                                  padding-bottom: calc(60 * var(--u));
+                                                                                                                                }
+                                                                
+                                                                                                                                .works__viewport {
+                                                                                                                                  margin-top: calc(60 * var(--u));
+                                                                                                                                }
+                                                                
+                                                                                                                                .work {
+                                                                                                                                  display: grid;
+                                                                                                                                  grid-template-columns: 1040fr 480fr;
+                                                                                                                                  column-gap: calc(80 * var(--u));
+                                                                                                                                  align-items: start;
+                                                                                                                                }
+                                                                
+                                                                                                                                .work__body {
+                                                                                                                                  align-self: stretch;
+                                                                                                                                  margin-top: 0;
+                                                                                                                                }
+                                                                
+                                                                                                                                .work__body p {
+                                                                                                                                  margin: calc(40 * var(--u)) 0 1em;
+                                                                                                                                  line-height: 1.25;
+                                                                                                                                  /* 37.5 px at 30 px */
+                                                                                                                                }
+                                                                
+                                                                                                                                .work .button {
+                                                                                                                                  margin-top: auto;
+                                                                                                                                }
+                                                                
+                                                                                                                                /* bottom aligned with the image */
+                                                                                                                                .works__markers {
+                                                                                                                                  --marker-w: calc(80 * var(--u));
+                                                                                                                                  --marker-h: calc(20 * var(--u));
+                                                                                                                                  --marker-gap: calc(40 * var(--u));
+                                                                                                                                  margin-top: calc(24 * var(--u) - 0.5rem);
+                                                                                                                                }
   /* ---------- How to find us ---------- */
   .contact {
     display: grid;

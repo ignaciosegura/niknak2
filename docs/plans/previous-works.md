@@ -1,9 +1,10 @@
 # Plan: "Previous works" carousel
 
-**Status: DRAFT, revision 3 (2026-12-30).** Desktop layout from the mockup; mobile layout waits for its mockup, but the mobile swipe behaviour is decided. Not approved.
+**Status: APPROVED (2026-12-30), desktop implemented (2026-12-30).** Local, not committed or deployed. Checked in headless Chrome at 1920 and 1280: layout against the mockup, auto-advance and rewind, pause/play, marker clicks, touch swipe (snap, one slide max, no wrap), reduced motion. Not tested: Safari, Firefox, real touch devices, screen readers. Mobile layout waits for its mockup (a temporary stacked slide is in place).
 
 - Revision 2: the tabs became carousel markers, the section is an auto-advancing carousel, texts and links settled.
 - Revision 3: markers moved below the slides (mockup updated); the current marker is the pause/play toggle; touch swipe.
+- Implementation notes: the viewport spans the full page width, so slides enter and leave at the screen edges (each slide keeps the section padding). Markers are buttons with an invisible 8 px hit area around the pill. The keyboard-focus pause only applies to keyboard focus (`:focus-visible`), not to a mouse click on the button. The capsule originals were moved to `originals/capsules/` (repo root, not deployed).
 
 ## Goal
 A new section that shows three games we have worked on: **Chromatic Memories** (out on Steam), **Raven Quest** (coming soon on Steam) and **Bouncerback** (out on itch.io). It is a carousel that moves to the next game every 10 seconds. Each slide shows the game's capsule image, title, a short text and a button that opens its release page in a new tab. The section shows our work; it does not promote the games, so every slide has the same button text.

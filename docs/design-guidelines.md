@@ -14,6 +14,7 @@ Extracted from `mockups/Mobile 360CSSpx.svg`.
 | Black | `#000000` | Footer background, body text |
 | White | `#FFFFFF` | Hero text, speech-bubble backgrounds, section backgrounds, text on black/blue |
 | Dark Orange | `#9A3100` (rgb 154,49,0) | Button borders (desktop mockup) |
+| Dark Blue | `#004483` (rgb 0,68,131) | "Previous works" background (desktop mockup) |
 
 Notes:
 - The hero background is a photo with a dark shade over it (CSS gradient).
@@ -131,6 +132,13 @@ The SVG is the source for sizes and spacing. Take them from the file (artboard u
 
 ### Block notes
 _(none yet; add them here as mockups are restructured)_
+
+## Previous works carousel (desktop, from `mockups/Desktop FullHD.svg`)
+- Section 900 tall at 1920, dark blue, white text. Label at 64 from the top; slide 60 below the label; markers 24 below the image; 60 below the markers.
+- Slide: capsule image 1040 wide (16:9-ish, 616 × 353 source) + 80 gap + text column 480. Title Righteous 48, text Encode Sans Condensed 30 / 37.5, first sentence bold; button bottom aligned with the image.
+- Markers: 80 × 20 pills, 40 apart, white; current one orange. The current marker is the pause/play toggle (no icon yet); another marker slides to its game.
+- Motion: 10 s per slide; 0.3 s ease-in-out slide left; last → first slides right in 0.3 s; constants at the top of the carousel code in `src/js/main.js`. Touch swipe snaps to the closest slide. Reduced motion: starts paused, no sliding.
+- Mobile: not designed yet (temporary stacked slide).
 
 ## Service video overlay (desktop, from `mockups/video overlay.svg`)
 - Full-viewport overlay, opaque black, 32 px rounded corners. Video area 16:9, inset 100 px left/right and ~56 px top/bottom at 1920 × 1080, scaled to fit smaller windows. Browser-default video controls.

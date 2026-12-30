@@ -51,6 +51,144 @@
   });
 })();
 
+// Previous works carousel (docs/plans/previous-works.md).
+// Auto-advances; the current marker is the pause/play toggle; touch swipe snaps to whole slides.
+(function () {
+  var CAROUSEL_INTERVAL_MS = 10000;   // time on each slide
+  var CAROUSEL_SLIDE_MS = 300;        // slide to a neighbour, marker click, swipe snap
+  var CAROUSEL_REWIND_MS = 300;       // last slide back to the first (covers two slides)
+
+  var section = document.querySelector('.works');
+  if (!section) return;
+  var viewport = section.querySelector('.works__viewport');
+  var track = section.querySelector('.works__track');
+  var slides = track.querySelectorAll('.work');
+  var markerBox = section.querySelector('.works__markers');
+  var markers = markerBox.querySelectorAll('button');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  var last = slides.length - 1;
+  var index = 0;
+  var playing = !reduced.matches;     // the toggle; reduced motion starts paused
+  var onScreen = !window.IntersectionObserver;
+  var keyboardFocus = false;          // keyboard focus inside the current slide
+  var timer;
+
+  section.classList.add('works--js');
+  markerBox.hidden = false;
+
+  function moveTo(i, ms) {
+    track.style.setProperty('--slide-time', (reduced.matches ? 0 : ms) + 'ms');
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    index = i;
+    slides.forEach(function (s, n) { s.inert = n !== i; });
+    update();
+  }
+
+  function update() {
+    markers.forEach(function (m, n) {
+      var title = slides[n].querySelector('.work__title').textContent;
+      if (n === index) {
+        m.setAttribute('aria-current', 'true');
+        m.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' carousel (showing ' + title + ')');
+      } else {
+        m.removeAttribute('aria-current');
+        m.setAttribute('aria-label', 'Show ' + title);
+      }
+    });
+  }
+
+  // Restarts the full interval whenever nothing holds it back.
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && onScreen && !keyboardFocus && !document.hidden) timer = setTimeout(next, CAROUSEL_INTERVAL_MS);
+  }
+
+  function next() {
+    track.setAttribute('aria-live', 'off');   // no announcement on every auto-advance
+    if (index === last) moveTo(0, CAROUSEL_REWIND_MS); else moveTo(index + 1, CAROUSEL_SLIDE_MS);
+    schedule();
+  }
+
+  markers.forEach(function (m, n) {
+    m.addEventListener('click', function () {
+      if (n === index) {
+        playing = !playing;
+        update();
+      } else {
+        playing = true;
+        track.setAttribute('aria-live', 'polite');
+        moveTo(n, CAROUSEL_SLIDE_MS);
+      }
+      schedule();
+    });
+  });
+
+  // Pause while the keyboard is on the slide's button, or the slide would move away under it.
+  track.addEventListener('focusin', function (e) {
+    keyboardFocus = e.target.matches(':focus-visible');
+    schedule();
+  });
+  track.addEventListener('focusout', function (e) {
+    if (!track.contains(e.relatedTarget)) { keyboardFocus = false; schedule(); }
+  });
+
+  document.addEventListener('visibilitychange', schedule);
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      // Off-screen slides would otherwise only load as they slide in.
+      if (onScreen) slides.forEach(function (s) { s.querySelector('img').loading = 'eager'; });
+      schedule();
+    }).observe(section);
+  }
+
+  // Touch swipe: the track follows the finger, then snaps to the closest slide (one at most).
+  // decided: undefined = no touch, null = not known yet, true = horizontal swipe, false = vertical scroll
+  var startX, startY, dx, dragging, decided, dragged;
+  viewport.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    startX = e.clientX; startY = e.clientY; dx = 0;
+    dragging = dragged = false;
+    decided = null;
+  });
+  viewport.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'touch' || decided === undefined || decided === false) return;
+    var x = e.clientX - startX, y = e.clientY - startY;
+    if (decided === null) {
+      if (Math.abs(x) < 8 && Math.abs(y) < 8) return;   // still a tap
+      decided = Math.abs(x) > Math.abs(y);
+      if (!decided) return;                              // vertical: the page scrolls
+      dragging = dragged = true;
+      viewport.setPointerCapture(e.pointerId);
+      clearTimeout(timer);
+      track.style.setProperty('--slide-time', '0ms');
+    }
+    var w = viewport.clientWidth;
+    dx = Math.max(-w, Math.min(w, x));
+    if ((index === 0 && dx > 0) || (index === last && dx < 0)) dx /= 3;   // no wrap: held back at the ends
+    track.style.transform = 'translateX(calc(' + (-100 * index) + '% + ' + dx + 'px))';
+  });
+  function release() {
+    if (!dragging) { decided = undefined; return; }
+    dragging = false; decided = undefined;
+    var target = Math.round(index - dx / viewport.clientWidth);
+    target = Math.max(0, Math.min(last, Math.max(index - 1, Math.min(index + 1, target))));
+    track.setAttribute('aria-live', playing ? 'off' : 'polite');
+    moveTo(target, CAROUSEL_SLIDE_MS);
+    schedule();
+  }
+  viewport.addEventListener('pointerup', release);
+  viewport.addEventListener('pointercancel', release);
+  // A swipe that ends on the button must not open the link.
+  viewport.addEventListener('click', function (e) {
+    if (dragged) { e.preventDefault(); dragged = false; }
+  }, true);
+
+  moveTo(0, 0);
+  schedule();
+})();
+
 // Service videos: popup on desktop, native fullscreen on mobile. Nothing downloads before a click.
 (function () {
   var dialog = document.getElementById('video-dialog');

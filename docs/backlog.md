@@ -10,7 +10,11 @@ Pending tasks not covered by an active plan. Each one gets its own plan in `docs
 
 - **Mockup fixes (user)**: mobile "How we work" label is 24 px (not 20); empty groups (`icon: sequencer`, `title: find us`, `subtitle: implementation`, `Synth icons`) in the desktop file.
 
+- **Previous works, mobile**: layout from the mobile mockup (a temporary stacked slide is in place); swipe is already implemented.
+- **Previous works, capsules**: 616 × 353 originals shown up to 1040 wide; replace with bigger ones (about 2080 × 1192) if available. New files get new names (`-v2`).
+
 ## Design / accessibility
+- **Carousel pause/play icon** on the current marker: no icon yet, so the toggle has no visual clue (screen readers hear "Pause/Play carousel").
 - **Contrast (WCAG AA fails)**: white button text on orange (~3.2:1, fails at the 16 px mobile size; OK at 20 px bold on desktop); blue `#0080FF` text on white and white text on blue labels (~3.8:1) at small/medium sizes.
 - **Hero height**: since `aspect-ratio` was removed, the hero is ~332 px tall at 360 px (mockup: 400 px). Possible fix: `min-height: 25rem` on `.hero`. Pending user decision.
 - **Reels in the illustration**: static for now; possibly animated (Cavalry) later.

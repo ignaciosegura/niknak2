@@ -19,6 +19,14 @@
 5. We put the work in FMOD and start testing in the game as soon as possible. Mixing is done in-game, iterating until it sounds right and works right.
 6. We deliver all the assets, usually inside an FMOD build, ready to use.
 
+## Previous works
+
+Games we have worked on:
+
+- **Chromatic Memories** (Perla Oculta, released 2024 on Steam): a visual novel about grief, memory and acceptance. Nayara is a painter of memories who realizes she has altered her own memory. https://store.steampowered.com/app/2779280/
+- **Raven Quest** (Eufrasio, coming soon on Steam): a little adventure on an island where a terrible curse is turning everyone into crows. https://store.steampowered.com/app/1215970/
+- **Bouncerback** (released on itch.io): a retro-inspired 2D game of speed, precision and concurrent attention, built on the lessons of old arcade machines and hand-held consoles. https://manfromspacemusic.itch.io/bouncerback
+
 ## Contact
 
 - E-mail: banana@niknak.es
