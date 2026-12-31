@@ -527,10 +527,10 @@ strong { font-weight: 700; }
   .works__markers {
     display: flex;
     gap: calc(40 * var(--u) - 1rem);
-    margin: calc(24 * var(--u) - 0.5rem) 0 0 -0.5rem;   /* hit area padding sits outside the pill */
+    margin: 0;
   }
   .works__markers button {
-    padding: 0.5rem;
+    padding: 0.5rem 0.5rem 0 0;
     border: 0;
     background: none;
     cursor: pointer;
