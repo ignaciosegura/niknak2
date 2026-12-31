@@ -10,7 +10,6 @@ Pending tasks not covered by an active plan. Each one gets its own plan in `docs
 
 - **Mockup fixes (user)**: mobile "How we work" label is 24 px (not 20); empty groups (`icon: sequencer`, `title: find us`, `subtitle: implementation`, `Synth icons`) in the desktop file.
 
-- **Previous works, mobile**: layout from the mobile mockup (a temporary stacked slide is in place); swipe is already implemented.
 - **Previous works, capsules**: 616 × 353 originals shown up to 1040 wide; replace with bigger ones (about 2080 × 1192) if available. New files get new names (`-v2`).
 
 ## Design / accessibility

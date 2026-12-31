@@ -51,7 +51,8 @@
   });
 })();
 
-// Previous works carousel (docs/plans/previous-works.md).
+// Previous works carousel (docs/plans/previous-works.md). Desktop only (from 1024 px);
+// below that, and without JS, the games stay a plain list.
 // Auto-advances; the current marker is the pause/play toggle; touch swipe snaps to whole slides.
 (function () {
   var CAROUSEL_INTERVAL_MS = 10000;   // time on each slide
@@ -65,16 +66,36 @@
   var slides = track.querySelectorAll('.work');
   var markerBox = section.querySelector('.works__markers');
   var markers = markerBox.querySelectorAll('button');
+  var desktop = matchMedia('(min-width: 64em)');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   var last = slides.length - 1;
+  var active = false;                 // carousel set up (desktop width)
   var index = 0;
-  var playing = !reduced.matches;     // the toggle; reduced motion starts paused
+  var playing = false;                // the toggle
   var onScreen = !window.IntersectionObserver;
   var keyboardFocus = false;          // keyboard focus inside the current slide
   var timer;
 
-  section.classList.add('works--js');
-  markerBox.hidden = false;
+  function setUp() {
+    active = true;
+    section.classList.add('works--js');
+    markerBox.hidden = false;
+    playing = !reduced.matches;       // reduced motion starts paused
+    track.setAttribute('aria-live', 'off');
+    moveTo(0, 0);
+    schedule();
+  }
+
+  function takeDown() {
+    active = false;
+    clearTimeout(timer);
+    section.classList.remove('works--js');
+    markerBox.hidden = true;
+    track.style.removeProperty('transform');
+    track.style.removeProperty('--slide-time');
+    track.removeAttribute('aria-live');
+    slides.forEach(function (s) { s.inert = false; });
+  }
 
   function moveTo(i, ms) {
     track.style.setProperty('--slide-time', (reduced.matches ? 0 : ms) + 'ms');
@@ -100,7 +121,7 @@
   // Restarts the full interval whenever nothing holds it back.
   function schedule() {
     clearTimeout(timer);
-    if (playing && onScreen && !keyboardFocus && !document.hidden) timer = setTimeout(next, CAROUSEL_INTERVAL_MS);
+    if (active && playing && onScreen && !keyboardFocus && !document.hidden) timer = setTimeout(next, CAROUSEL_INTERVAL_MS);
   }
 
   function next() {
@@ -111,6 +132,7 @@
 
   markers.forEach(function (m, n) {
     m.addEventListener('click', function () {
+      if (!active) return;
       if (n === index) {
         playing = !playing;
         update();
@@ -138,7 +160,7 @@
     new IntersectionObserver(function (entries) {
       onScreen = entries[entries.length - 1].isIntersecting;
       // Off-screen slides would otherwise only load as they slide in.
-      if (onScreen) slides.forEach(function (s) { s.querySelector('img').loading = 'eager'; });
+      if (onScreen && active) slides.forEach(function (s) { s.querySelector('img').loading = 'eager'; });
       schedule();
     }).observe(section);
   }
@@ -147,13 +169,13 @@
   // decided: undefined = no touch, null = not known yet, true = horizontal swipe, false = vertical scroll
   var startX, startY, dx, dragging, decided, dragged;
   viewport.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    if (!active || e.pointerType !== 'touch' || !e.isPrimary) return;
     startX = e.clientX; startY = e.clientY; dx = 0;
     dragging = dragged = false;
     decided = null;
   });
   viewport.addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'touch' || decided === undefined || decided === false) return;
+    if (!active || e.pointerType !== 'touch' || decided === undefined || decided === false) return;
     var x = e.clientX - startX, y = e.clientY - startY;
     if (decided === null) {
       if (Math.abs(x) < 8 && Math.abs(y) < 8) return;   // still a tap
@@ -172,6 +194,7 @@
   function release() {
     if (!dragging) { decided = undefined; return; }
     dragging = false; decided = undefined;
+    if (!active) return;
     var target = Math.round(index - dx / viewport.clientWidth);
     target = Math.max(0, Math.min(last, Math.max(index - 1, Math.min(index + 1, target))));
     track.setAttribute('aria-live', playing ? 'off' : 'polite');
@@ -185,8 +208,10 @@
     if (dragged) { e.preventDefault(); dragged = false; }
   }, true);
 
-  moveTo(0, 0);
-  schedule();
+  // Set up or take down live when the window crosses the breakpoint (resize, tablet rotation).
+  function onBreakpoint() { if (desktop.matches && !active) setUp(); else if (!desktop.matches && active) takeDown(); }
+  desktop.addEventListener('change', onBreakpoint);
+  onBreakpoint();
 })();
 
 // Service videos: popup on desktop, native fullscreen on mobile. Nothing downloads before a click.

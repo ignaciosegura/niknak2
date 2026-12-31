@@ -1,13 +1,13 @@
 # Plan: "Previous works" carousel
 
-**Status: revision 4 DRAFT (2026-12-30), waiting for approval.** Revisions 1-3 were approved and the desktop carousel is implemented and committed (`57e812c`). Checked in headless Chrome at 1920 and 1280: layout against the mockup, auto-advance and rewind, pause/play, marker clicks, touch swipe (snap, one slide max, no wrap), reduced motion. Not tested: Safari, Firefox, real touch devices, screen readers. Mobile layout waits for its mockup (a temporary stacked slide is in place).
+**Status: revision 4 APPROVED and implemented (2026-12-30).** Local, not committed or deployed. Checked in headless Chrome at 360, 1280 and 1920 (layout against both mockups, carousel, breakpoint crossing). Not tested: Safari, Firefox, real devices, screen readers. Revisions 1-3 were approved and the desktop carousel is implemented and committed (`57e812c`). Checked in headless Chrome at 1920 and 1280: layout against the mockup, auto-advance and rewind, pause/play, marker clicks, touch swipe (snap, one slide max, no wrap), reduced motion. Not tested: Safari, Firefox, real touch devices, screen readers. Mobile layout waits for its mockup (a temporary stacked slide is in place).
 
 - Revision 2: the tabs became carousel markers, the section is an auto-advancing carousel, texts and links settled.
 - Revision 3: markers moved below the slides (mockup updated); the current marker is the pause/play toggle; touch swipe.
-- **Revision 4 (draft): both mockups updated.** Mobile gets the section as a plain list (no carousel); desktop markers are half as wide; every game gets a "what we did" credits line; desktop text drops from 30 to 24 px. Details in "Revision 4" below.
+- **Revision 4: both mockups updated.** Mobile gets the section as a plain list (no carousel); desktop markers are half as wide; every game gets a "what we did" credits line; desktop text drops from 30 to 24 px. Details in "Revision 4" below.
 - Implementation notes (revision 3): the viewport spans the full page width, so slides enter and leave at the screen edges (each slide keeps the section padding). Markers are buttons with an invisible 8 px hit area around the pill. The keyboard-focus pause only applies to keyboard focus (`:focus-visible`), not to a mouse click on the button. The capsule originals were moved to `originals/capsules/` (repo root, not deployed).
 
-## Revision 4 (draft)
+## Revision 4
 
 Sources: `mockups/Desktop FullHD.svg` (still 1920 × 5389) and `mockups/Mobile 360CSSpx.svg` (now 360 × 3477; section at y 1859-3132).
 
@@ -61,6 +61,11 @@ Following the existing rules for mobile text (design guidelines): the mockup's 1
 
 ### Contrast
 - Light blue `#70BAFF` on `#004483`: about **4.7:1**, passes WCAG AA for normal text on both layouts. (The mockup's `#66B5FF` was about 4.4:1, just under.)
+
+### Implementation notes (revision 4)
+- The long Chromatic Memories credits line wraps to two lines on both layouts (the mockups only show it on mobile at 12 px, where it fits one line); the text below moves down with it.
+- Desktop section is 908 tall at 1920 (mockup 900): the bottom padding is 60 plus the markers' 8 px hit area, as left in the committed CSS.
+- The user's committed tweaks to the game text (letter-spacing 0.06ex, mobile line height 1.4) are kept.
 
 ### Decisions (revision 4, 2026-12-30)
 1. **No bold**: the game text is all in one weight (Medium 500, the site's normal body weight), on both layouts. The `<strong>` on the first sentence is removed (revisions 1-3 had it).

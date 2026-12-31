@@ -79,7 +79,7 @@ Content is organized by type:
 
 Deployment tooling lives outside the site, in `scripts/`.
 
-`mockups/` (repo root, outside `src/`, never deployed) holds the design mockups as **SVG** (not PDF): one for mobile (`Mobile 360CSSpx.svg`, delivered; 360 × 2232, 1 unit = 1 CSS px; objects named by function via Affinity IDs) and one for desktop (`Desktop FullHD.svg`, delivered; 1920 × 5389 since the "Previous works" section was added, 1 unit = 1 CSS px; content column max 1600 px wide). Use them as the visual reference once they arrive. The hero photo is left out of the mockups to keep them small; the site keeps its own hero image. The mockups contain no embedded rasters except where noted. Mockup preparation rules (layer/group naming, live text, structure notes) are in `docs/design-guidelines.md`.
+`mockups/` (repo root, outside `src/`, never deployed) holds the design mockups as **SVG** (not PDF): one for mobile (`Mobile 360CSSpx.svg`, delivered; 360 × 3477 since the "Previous works" section was added, 1 unit = 1 CSS px; objects named by function via Affinity IDs) and one for desktop (`Desktop FullHD.svg`, delivered; 1920 × 5389 since the "Previous works" section was added, 1 unit = 1 CSS px; content column max 1600 px wide). Use them as the visual reference once they arrive. The hero photo is left out of the mockups to keep them small; the site keeps its own hero image. The mockups contain no embedded rasters except where noted. Mockup preparation rules (layer/group naming, live text, structure notes) are in `docs/design-guidelines.md`.
 
 Note: git does not track empty folders. Add a `.gitkeep` to any folder that must exist before it has files.
 
@@ -106,7 +106,7 @@ Decided (caching and compression):
 
 Decided (previous works carousel, `docs/plans/previous-works.md`):
 
-- "Previous works" is a hand-written carousel in `main.js` (no library): 10 s per slide, 0.3 s ease-in-out slides, constants `CAROUSEL_INTERVAL_MS`, `CAROUSEL_SLIDE_MS`, `CAROUSEL_REWIND_MS`. The current marker is the pause/play toggle; touch swipe snaps to whole slides; reduced motion starts paused with no sliding; without JS the slides are stacked.
+- "Previous works" is a plain list on mobile and a hand-written carousel on desktop (from 1024 px; set up and taken down live when the width crosses it) in `main.js` (no library): 10 s per slide, 0.3 s ease-in-out slides, constants `CAROUSEL_INTERVAL_MS`, `CAROUSEL_SLIDE_MS`, `CAROUSEL_REWIND_MS`. The current marker is the pause/play toggle; touch swipe snaps to whole slides; reduced motion starts paused with no sliding; without JS it is the list on every width. Each game has a credits line (what we did).
 - The section shows our work, not promotion: same button text ("Show me the game -->") on every game; links open in a new tab.
 - Image originals that must not be deployed (e.g. the capsule sources) live in `originals/` at the repo root.
 
